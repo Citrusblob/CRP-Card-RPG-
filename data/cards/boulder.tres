@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cbfnl5btwlgcf"]
+
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="1_rk5c0"]
+[ext_resource type="PackedScene" uid="uid://cnufysme4qpof" path="res://run/abilities/boulder.tscn" id="2_b171v"]
+[ext_resource type="Script" uid="uid://b6qmy2ucbkguj" path="res://effects/meteor_effect.gd" id="3_o6d7x"]
+[ext_resource type="Script" uid="uid://bkbefchlmhhxd" path="res://effects/delay_draw_effect.gd" id="4_q2j1u"]
+[ext_resource type="Texture2D" uid="uid://dwwx5qfqkstby" path="res://assets/cards/boulder.svg" id="5_6vw4e"]
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="6_2jptd"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="7_5len5"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("3_o6d7x")
+scene = ExtResource("2_b171v")
+count = 1
+damage = 130.0
+blast_radius = 170.0
+fall_time = 0.7
+aim_at_groups = true
+color = Color(0.8509804, 0.78039217, 0.6392157, 1)
+shake = 11.0
+
+[sub_resource type="Resource" id="effect_2"]
+script = ExtResource("4_q2j1u")
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("7_5len5")
+property = "damage"
+amount = 35.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("7_5len5")
+property = "blast_radius"
+amount = 10.0
+label = "Radius"
+
+[sub_resource type="Resource" id="upgrade_3"]
+script = ExtResource("7_5len5")
+property = "seconds"
+amount = -0.1
+label = "Extra draw delay"
+
+[resource]
+script = ExtResource("6_2jptd")
+id = "boulder"
+display_name = "Boulder"
+rarity = 1
+description = "Crushes a large area for {damage} damage. Your next draw takes {seconds} seconds longer."
+icon = ExtResource("5_6vw4e")
+tint = Color(0.2901961, 0.25882354, 0.21960784, 1)
+effects = Array[ExtResource("1_rk5c0")]([SubResource("effect_1"), SubResource("effect_2")])
+upgrades = Array[ExtResource("7_5len5")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])

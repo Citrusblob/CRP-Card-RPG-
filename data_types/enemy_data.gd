@@ -21,6 +21,9 @@ enum Behavior {
 @export_range(0.0, 1.0) var knockback_resistance: float = 0.0
 @export var death_color: Color = Color.WHITE
 
+## Value of the XP gem it drops. 0 = no gem.
+@export var xp: int = 1
+
 @export_group("Coins")
 @export_range(0.0, 1.0) var coin_chance: float = 0.3
 @export var coin_value: int = 1

@@ -4,12 +4,26 @@
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="2"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://d1wasfaica3kf" path="res://assets/cards/crimson_pact.svg" id="4"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="5_0mx30"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("2")
 stat = 2
 amount = 0.06
 duration = 10.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("5_0mx30")
+property = "duration"
+amount = 2.0
+label = "Seconds"
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("5_0mx30")
+property = "amount"
+amount = 0.01
+label = "Lifesteal"
+as_percent = true
 
 [resource]
 script = ExtResource("1")
@@ -20,3 +34,4 @@ description = "For {duration} seconds, {amount%}% of the damage you deal restore
 icon = ExtResource("4")
 tint = Color(0.3373, 0.102, 0.1569, 1)
 effects = Array[ExtResource("3")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("5_0mx30")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

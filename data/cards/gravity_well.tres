@@ -5,11 +5,23 @@
 [ext_resource type="Script" uid="uid://em7xlqnewcor" path="res://effects/gravity_well_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://qe5cjk2jkplx" path="res://assets/cards/gravity_well.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_5ayyy"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
 scene = ExtResource("2")
 damage = 80.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_5ayyy")
+property = "damage"
+amount = 20.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_5ayyy")
+property = "pull_radius"
+amount = 20.0
+label = "Pull radius"
 
 [resource]
 script = ExtResource("1")
@@ -20,3 +32,4 @@ description = "Drags a crowd together, then implodes for {damage} damage."
 icon = ExtResource("5")
 tint = Color(0.2078, 0.1608, 0.3686, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_5ayyy")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

@@ -7,19 +7,44 @@ extends Resource
 @export var draw_interval: float = 2.0
 ## Seconds before the first draw of a run.
 @export var first_draw_delay: float = 0.8
+## Cards cannot make the time between draws shorter than this.
+@export var min_draw_interval: float = 1.0
+## Cards that can be drawn instantly between two timed draws. This is what stops
+## Inner Sight when it keeps drawing itself.
+@export var max_instant_draws: int = 5
 ## Seconds between a cast and its echo.
 @export var echo_delay: float = 0.35
 ## Enemies further away than this are not targeted.
 @export var targeting_range: float = 620.0
 
+@export_group("Experience")
+## XP from level 1 to level 2.
+@export var base_xp: int = 5
+## Extra XP needed per level already gained.
+@export var xp_per_level: float = 4.0
+## Extra growth with the square of the levels gained.
+@export var xp_per_level_squared: float = 0.5
+## Cards to choose from after a level-up.
+@export_range(1, 3) var upgrade_choices: int = 3
+## HP restored by a level-up when every card in the deck is fully upgraded.
+@export var maxed_level_heal: float = 20.0
+
 @export_group("Player")
 @export var max_hp: float = 100.0
+## Cards cannot take maximum HP below this.
+@export var min_max_hp: float = 10.0
 @export var move_speed: float = 190.0
 @export var radius: float = 13.0
 ## Seconds without damage after a hit.
 @export var hit_invulnerability: float = 0.45
 ## Seconds without damage after a revive.
 @export var revive_invulnerability: float = 2.0
+## Coins and XP gems closer than this fly to the player.
 @export var pickup_radius: float = 85.0
 ## Most HP per second that lifesteal can restore.
 @export var lifesteal_cap_per_second: float = 8.0
+
+
+func xp_for_next_level(level: int) -> int:
+	var gained := level - 1
+	return maxi(roundi(base_xp + xp_per_level * gained + xp_per_level_squared * gained * gained), 1)

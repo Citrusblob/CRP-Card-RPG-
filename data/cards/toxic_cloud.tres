@@ -5,12 +5,23 @@
 [ext_resource type="Script" uid="uid://b6p80mcu2pamw" path="res://effects/cloud_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://f2tf0h41pfu4" path="res://assets/cards/toxic_cloud.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_1oao3"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
 scene = ExtResource("2")
 damage = 12.0
 radius = 135.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_1oao3")
+property = "damage"
+amount = 3.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_1oao3")
+property = "radius"
+amount = 12.0
 
 [resource]
 script = ExtResource("1")
@@ -21,3 +32,4 @@ description = "A cloud on the thickest crowd deals {damage} damage every {tick_i
 icon = ExtResource("5")
 tint = Color(0.2, 0.2863, 0.1216, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_1oao3")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

@@ -34,3 +34,20 @@ func seeded_rng(value: int = 1) -> RandomNumberGenerator:
 
 func new_profile() -> PlayerProfile:
 	return PlayerProfile.create_new(Game.deck_rules)
+
+
+## A run that only moves when the test calls step().
+func start_run(deck: Dictionary[String, int]) -> Run:
+	var run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
+	run.deck_override = deck
+	run.leave_when_finished = false
+	host.add_child(run)
+	# Has to come after add_child(), because _ready() turns processing on.
+	run.set_process(false)
+	run.rng.seed = 11
+	return run
+
+
+func end_run(run: Run) -> void:
+	run.queue_free()
+	await host.get_tree().process_frame

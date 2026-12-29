@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dfk8evigrr8we"]
+
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="1_enru4"]
+[ext_resource type="Script" uid="uid://b5f0f5wfdse6u" path="res://effects/draw_cards_effect.gd" id="2_fvanm"]
+[ext_resource type="Texture2D" uid="uid://by6m2r6xv6" path="res://assets/cards/inner_sight.svg" id="3_rjndj"]
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="4_bw3e5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="5_qnqoq"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("2_fvanm")
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("5_qnqoq")
+property = "count"
+label = "Cards drawn"
+
+[resource]
+script = ExtResource("4_bw3e5")
+id = "inner_sight"
+display_name = "Inner Sight"
+rarity = 3
+description = "Instantly draws and plays the next card in your deck. Cards drawn: {count}."
+icon = ExtResource("3_rjndj")
+tint = Color(0.18431373, 0.10980392, 0.36078432, 1)
+effects = Array[ExtResource("1_enru4")]([SubResource("effect_1")])
+max_upgrade_level = 2
+upgrades = Array[ExtResource("5_qnqoq")]([SubResource("upgrade_1")])

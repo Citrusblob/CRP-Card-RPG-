@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bmx6t1m13d8v5" path="res://effects/beam_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://dlmdtp6fujggl" path="res://assets/cards/solar_beam.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_lgmdt"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -12,12 +13,24 @@ scene = ExtResource("2")
 damage = 26.0
 hit_interval = 0.2
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_lgmdt")
+property = "damage"
+amount = 6.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_lgmdt")
+property = "width"
+amount = 6.0
+label = "Beam width"
+
 [resource]
 script = ExtResource("1")
 id = "solar_beam"
 display_name = "Solar Beam"
 rarity = 3
-description = "Two beams sweep around you for {duration} seconds and burn for {damage} damage every {hit_interval} seconds."
+description = "For {duration} seconds, two beams sweep around you. Each hit burns for {damage} damage."
 icon = ExtResource("5")
 tint = Color(0.4196, 0.2902, 0.0863, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_lgmdt")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

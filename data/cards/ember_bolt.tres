@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cnoeobxwgjr70" path="res://effects/projectile_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://doyu7nv5y5jhd" path="res://assets/cards/ember_bolt.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_21yej"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -15,6 +16,17 @@ speed = 520.0
 burst_interval = 0.14
 splash_radius = 52.0
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_21yej")
+property = "damage"
+amount = 4.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_21yej")
+property = "count"
+every_levels = 2
+label = "Bolts"
+
 [resource]
 script = ExtResource("1")
 id = "ember_bolt"
@@ -23,3 +35,4 @@ description = "Fires {count} bolts in quick succession. Each explodes for {damag
 icon = ExtResource("5")
 tint = Color(0.3529, 0.1647, 0.1333, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_21yej")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

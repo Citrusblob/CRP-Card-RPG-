@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="2"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://ciqkkgm8y71ai" path="res://assets/cards/quickstep.svg" id="4"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="5_ylti5"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("2")
@@ -17,6 +18,20 @@ stat = 3
 amount = 1.0
 duration = 2.5
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("5_ylti5")
+property = "duration"
+amount = 0.4
+label = "Seconds"
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("5_ylti5")
+property = "amount"
+amount = 0.1
+effect_index = 0
+label = "Speed bonus"
+as_percent = true
+
 [resource]
 script = ExtResource("1")
 id = "quickstep"
@@ -25,3 +40,4 @@ description = "Move {amount%}% faster and take no damage for {duration} seconds.
 icon = ExtResource("4")
 tint = Color(0.1098, 0.2902, 0.3216, 1)
 effects = Array[ExtResource("3")]([SubResource("effect_1"), SubResource("effect_2")])
+upgrades = Array[ExtResource("5_ylti5")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

@@ -1,5 +1,13 @@
 extends TestCase
 
+## Written by the version before levels, when a deck held up to 3 copies.
+const OLD_SAVE := """{"best_time": 207.886659666689, "coins": 46, "collection": {
+"ember_bolt": 3, "frost_nova": 3, "knife_fan": 2, "mend": 1, "phoenix_soul": 1,
+"returning_axe": 3, "spike_trap": 1, "stone_ward": 2, "toxic_cloud": 1}, "deck": {
+"ember_bolt": 3, "frost_nova": 2, "knife_fan": 2, "phoenix_soul": 1, "returning_axe": 2,
+"spike_trap": 1, "stone_ward": 1, "toxic_cloud": 1}, "packs_opened": 1, "runs_played": 3,
+"total_kills": 612, "version": 1}"""
+
 
 func _write(text: String) -> void:
 	var file := FileAccess.open(TEST_SAVE, FileAccess.WRITE)
@@ -50,6 +58,18 @@ func test_save_round_trip() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_SAVE))
 	check_equal(int(raw["version"]), SaveStore.VERSION, "version in the file")
 	check(not FileAccess.file_exists(TEST_SAVE + ".tmp"), "no temporary file is left")
+
+
+func test_older_save_still_loads() -> void:
+	_write(OLD_SAVE)
+	var old: Dictionary = JSON.parse_string(OLD_SAVE)
+	var profile := SaveStore.new(TEST_SAVE).load_profile()
+	profile.repair(Game.cards, Game.deck_rules)
+	check_equal(profile.coins, 46, "coins")
+	check_equal(profile.runs_played, 3, "runs")
+	check_equal(profile.collection.size(), 9, "different cards")
+	for id: String in old["deck"]:
+		check_equal(profile.deck.get(id, 0), int(old["deck"][id]), "%s in the deck" % id)
 
 
 func test_missing_save_gives_nothing() -> void:

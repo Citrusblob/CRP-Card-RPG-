@@ -4,6 +4,8 @@ extends Ability
 
 const SPIN_SPEED := 18.0
 const CATCH_DISTANCE := 26.0
+## Hit radius that matches the size of the sprite in the scene.
+const SPRITE_RADIUS := 34.0
 
 var _effect: BoomerangEffect
 var _direction: Vector2
@@ -20,6 +22,7 @@ func launch(effect: BoomerangEffect) -> void:
 	_returning = false
 	_return_speed = 0.0
 	_hits.clear()
+	scale = Vector2.ONE * effect.hit_radius / SPRITE_RADIUS
 
 
 func tick(delta: float) -> bool:

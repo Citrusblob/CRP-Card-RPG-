@@ -43,6 +43,15 @@ func heal(amount: float) -> float:
 	return hp - before
 
 
+## Lowers the maximum, but not below the floor. HP above the new maximum is lost.
+## Returns how much the maximum went down.
+func lower_max_hp(amount: float, lowest: float) -> float:
+	var before := max_hp
+	max_hp = clampf(max_hp - amount, minf(lowest, max_hp), max_hp)
+	hp = minf(hp, max_hp)
+	return before - max_hp
+
+
 ## Shields add up. The longest remaining duration applies to all of it.
 func add_shield(amount: float, duration: float) -> void:
 	shield += amount

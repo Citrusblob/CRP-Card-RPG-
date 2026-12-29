@@ -2,9 +2,14 @@ class_name Hud
 extends CanvasLayer
 ## Reads the state of the run every frame and shows it.
 
+const RING_COLOR := Color("f2c14e")
+const DELAYED_RING_COLOR := Color("d98a5a")
+
 @export var buff_icon_scene: PackedScene
+@export var small_card_scene: PackedScene
 
 var _shown_seconds: int = -1
+var _last_was_echo: bool = false
 
 @onready var _run: Run = owner as Run
 @onready var _hp_bar: ProgressBar = %HpBar
@@ -12,10 +17,14 @@ var _shown_seconds: int = -1
 @onready var _shield_label: Label = %ShieldLabel
 @onready var _buffs: HBoxContainer = %Buffs
 @onready var _time_label: Label = %TimeLabel
+@onready var _xp_bar: ProgressBar = %XpBar
+@onready var _level_label: Label = %LevelLabel
 @onready var _coin_label: Label = %CoinLabel
 @onready var _kill_label: Label = %KillLabel
 @onready var _last_card: CardView = %LastCard
+@onready var _earlier_cards: HBoxContainer = %EarlierCards
 @onready var _echo_label: Label = %EchoLabel
+@onready var _delay_label: Label = %DelayLabel
 @onready var _timer_ring: TextureProgressBar = %TimerRing
 @onready var _timer_label: Label = %TimerLabel
 @onready var _pile_label: Label = %PileLabel
@@ -60,15 +69,22 @@ func _refresh() -> void:
 	_hp_label.text = "%d / %d" % [ceili(vitals.hp), roundi(vitals.max_hp)]
 	_shield_label.visible = vitals.shield > 0.0
 	_shield_label.text = "+%d shield" % ceili(vitals.shield)
+	_xp_bar.max_value = _run.experience.needed()
+	_xp_bar.value = _run.experience.xp
+	_level_label.text = "Level %d" % _run.experience.level
 	_coin_label.text = str(_run.coins)
 	_kill_label.text = str(_run.kills)
 	if floori(_run.elapsed) != _shown_seconds:
 		_shown_seconds = floori(_run.elapsed)
 		_time_label.text = RunSummary.format_time(_run.elapsed)
-	_timer_ring.max_value = _run.balance.draw_interval
-	_timer_ring.value = _run.balance.draw_interval - _run.draw_timer
+	var wait := _run.draw_interval() + _run.draw_delay
+	_timer_ring.max_value = wait
+	_timer_ring.value = wait - _run.draw_timer
+	_timer_ring.tint_progress = DELAYED_RING_COLOR if _run.draw_delay > 0.0 else RING_COLOR
+	_delay_label.visible = _run.draw_delay > 0.0
+	_delay_label.text = "Delayed +%.1f s" % _run.draw_delay
 	_timer_label.text = "%.1f" % maxf(_run.draw_timer, 0.0)
-	_pile_label.text = "Draw pile %d\nDiscard %d" % [
+	_pile_label.text = "Draw every %.1f s\nDraw pile %d\nDiscard %d" % [_run.draw_interval(),
 			_run.pile.draw_count(), _run.pile.discard_count()]
 	_echo_label.visible = _run.echo_charges > 0
 	_echo_label.text = "Echo x%d" % _run.echo_charges
@@ -91,10 +107,40 @@ func _refresh_buffs() -> void:
 
 
 func _on_card_played(card: CardData, is_echo: bool) -> void:
+	_remember_last_card()
 	_last_card.set_face_down(false)
-	_last_card.show_card(card)
-	_last_card.set_badge("ECHO" if is_echo else "")
+	_show_card(_last_card, card, is_echo)
+	_last_was_echo = is_echo
 	_last_card.pop()
+
+
+## Cards that were drawn instantly would replace each other within a frame, so the
+## ones before the last card stay visible next to it until the next timed draw.
+func _remember_last_card() -> void:
+	if _run.instant_draws == 0:
+		for child: Control in _earlier_cards.get_children():
+			child.hide()
+		return
+	var small: Control
+	if _earlier_cards.get_child_count() <= _run.balance.max_instant_draws:
+		small = small_card_scene.instantiate() as Control
+		_earlier_cards.add_child(small)
+	else:
+		small = _earlier_cards.get_child(-1) as Control
+	# Newest first, right next to the last card.
+	_earlier_cards.move_child(small, 0)
+	small.show()
+	_show_card(small.get_node(^"%CardView") as CardView, _last_card.card, _last_was_echo)
+
+
+func _show_card(view: CardView, card: CardData, is_echo: bool) -> void:
+	view.show_card(card)
+	var badges := PackedStringArray()
+	if is_echo:
+		badges.append("ECHO")
+	if card.upgrade_level > 0:
+		badges.append("+%d" % card.upgrade_level)
+	view.set_badge(" ".join(badges))
 
 
 func _on_boss_spawned(data: EnemyData) -> void:

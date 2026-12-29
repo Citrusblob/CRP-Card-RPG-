@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://bbq2nxwq6upf8" path="res://assets/cards/frost_nova.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_5y5a1"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -15,6 +16,22 @@ slow = 0.5
 slow_duration = 2.5
 color = Color(0.5608, 0.902, 1, 1)
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_5y5a1")
+property = "damage"
+amount = 6.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_5y5a1")
+property = "radius"
+amount = 14.0
+
+[sub_resource type="Resource" id="upgrade_3"]
+script = ExtResource("6_5y5a1")
+property = "slow_duration"
+amount = 0.3
+label = "Slow seconds"
+
 [resource]
 script = ExtResource("1")
 id = "frost_nova"
@@ -23,3 +40,4 @@ description = "A ring of ice deals {damage} damage and slows enemies by {slow%}%
 icon = ExtResource("5")
 tint = Color(0.1216, 0.2627, 0.3451, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_5y5a1")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])

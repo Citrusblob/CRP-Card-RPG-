@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="4"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="5"]
 [ext_resource type="Texture2D" uid="uid://cy7heb70js5j7" path="res://assets/cards/war_cry.svg" id="6"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="7_xwwj3"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -21,6 +22,19 @@ script = ExtResource("4")
 amount = 0.6
 duration = 10.0
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("7_xwwj3")
+property = "amount"
+amount = 0.12
+label = "Damage bonus"
+as_percent = true
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("7_xwwj3")
+property = "duration"
+amount = 0.8
+label = "Seconds"
+
 [resource]
 script = ExtResource("1")
 id = "war_cry"
@@ -30,3 +44,4 @@ description = "Throws enemies back. You deal {amount%}% more damage for {duratio
 icon = ExtResource("6")
 tint = Color(0.3608, 0.2078, 0.1255, 1)
 effects = Array[ExtResource("5")]([SubResource("effect_1"), SubResource("effect_2")])
+upgrades = Array[ExtResource("7_xwwj3")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

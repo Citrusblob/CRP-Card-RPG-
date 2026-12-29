@@ -5,11 +5,23 @@
 [ext_resource type="Script" uid="uid://s6s2ay0nu6u2" path="res://effects/boomerang_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://c23pb1vur8blp" path="res://assets/cards/returning_axe.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_w63qu"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
 scene = ExtResource("2")
 damage = 20.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_w63qu")
+property = "damage"
+amount = 7.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_w63qu")
+property = "hit_radius"
+amount = 4.0
+label = "Axe size"
 
 [resource]
 script = ExtResource("1")
@@ -19,3 +31,4 @@ description = "Throws an axe that cuts through everything for {damage} damage, o
 icon = ExtResource("5")
 tint = Color(0.2902, 0.2353, 0.1569, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_w63qu")]([SubResource("upgrade_1"), SubResource("upgrade_2")])
