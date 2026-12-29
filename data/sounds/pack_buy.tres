@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://br10x2uu5du18"]
+
+[ext_resource type="Script" uid="uid://br6w33gb10owd" path="res://data_types/sound_data.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://bt3hqlfh452eo" path="res://assets/sounds/pack_buy.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+streams = Array[AudioStream]([ExtResource("2")])
+pitch_variation = 0.0
+max_voices = 1
+important = true

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://de1nb2jr0awig"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://bi3xeqnd7vk3f" path="res://data/sounds/phoenix.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://cea0ksj5wei17" path="res://run/abilities/nova.tscn" id="2"]
 [ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="4"]
@@ -30,4 +31,5 @@ rarity = 3
 description = "Fire erupts for {damage} damage. If you die within {1.duration} seconds, you revive with {1.amount%}% HP."
 icon = ExtResource("6")
 tint = Color(0.4196, 0.1843, 0.0863, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("5")]([SubResource("effect_1"), SubResource("effect_2")])

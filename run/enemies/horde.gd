@@ -4,6 +4,8 @@ extends Node2D
 ## hits use a grid instead of the physics engine to stay fast with hundreds.
 
 signal enemy_died(enemy: Enemy)
+## Only for hits that the enemy survives.
+signal enemy_hit(enemy: Enemy)
 
 const CELL_SIZE := 64.0
 const GRID_COLUMNS := 48
@@ -77,6 +79,8 @@ func damage(enemy: Enemy, amount: float, knockback: Vector2) -> float:
 		_alive_count -= 1
 		enemy.hide()
 		enemy_died.emit(enemy)
+	elif amount > 0.0:
+		enemy_hit.emit(enemy)
 	return dealt
 
 

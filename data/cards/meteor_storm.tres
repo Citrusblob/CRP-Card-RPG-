@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cfa0qvg3lwe40"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dugas0cq0lf75" path="res://data/sounds/meteor.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://bffaj2d51hhcf" path="res://run/abilities/meteor.tscn" id="2"]
 [ext_resource type="Script" uid="uid://b6qmy2ucbkguj" path="res://effects/meteor_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
@@ -20,4 +21,5 @@ rarity = 2
 description = "{count} meteors fall on enemies. Each explodes for {damage} damage."
 icon = ExtResource("5")
 tint = Color(0.3529, 0.149, 0.1255, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("4")]([SubResource("effect_1")])

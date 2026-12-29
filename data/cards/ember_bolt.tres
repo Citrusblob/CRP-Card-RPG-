@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://kt5sa0s16w2q"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://bp1vsxvn1utep" path="res://data/sounds/fire_bolt.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://b8f0t3f83nnrh" path="res://run/abilities/ember_bolt.tscn" id="2"]
 [ext_resource type="Script" uid="uid://cnoeobxwgjr70" path="res://effects/projectile_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
@@ -22,4 +23,5 @@ display_name = "Ember Bolt"
 description = "Fires {count} bolts in quick succession. Each explodes for {damage} damage."
 icon = ExtResource("5")
 tint = Color(0.3529, 0.1647, 0.1333, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("4")]([SubResource("effect_1")])

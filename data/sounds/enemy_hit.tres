@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://dh4greu0q43fo"]
+
+[ext_resource type="Script" uid="uid://br6w33gb10owd" path="res://data_types/sound_data.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://b1ga2arknqjhd" path="res://assets/sounds/enemy_hit_1.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://bmdwxtu830win" path="res://assets/sounds/enemy_hit_2.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://brlqsh0u7eknx" path="res://assets/sounds/enemy_hit_3.wav" id="4"]
+
+[resource]
+script = ExtResource("1")
+streams = Array[AudioStream]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+volume_db = -16.0
+pitch_variation = 0.12
+cooldown = 0.07
