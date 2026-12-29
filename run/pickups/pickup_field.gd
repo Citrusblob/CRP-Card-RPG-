@@ -8,6 +8,9 @@ const MAX_PICKUPS := 250
 const COLLECT_DISTANCE := 16.0
 
 @export var pickup_scene: PackedScene
+## What happens on a full field, when the pickup furthest away makes room for a
+## new one. On = the new one gets its value too. Off = its value is lost.
+@export var keeps_value: bool = true
 
 var run: Run
 
@@ -21,9 +24,8 @@ func count() -> int:
 
 func drop(value: int, at: Vector2) -> void:
 	if _active.size() >= MAX_PICKUPS:
-		# Reuses the one the player left furthest behind. Its value is kept.
 		var furthest := _furthest_from(run.player.position)
-		furthest.setup(furthest.value + value, at)
+		furthest.setup(value + (furthest.value if keeps_value else 0), at)
 		return
 	var pickup: Pickup
 	if _pool.is_empty():

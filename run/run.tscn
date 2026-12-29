@@ -55,6 +55,7 @@ region_rect = Rect2(0, 0, 4096, 3072)
 unique_name_in_owner = true
 script = ExtResource("6")
 pickup_scene = ExtResource("7")
+keeps_value = false
 
 [node name="Gems" type="Node2D" parent="."]
 unique_name_in_owner = true

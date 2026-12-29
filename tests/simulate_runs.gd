@@ -6,7 +6,7 @@ extends Node
 
 const RUN_SCENE := preload("res://run/run.tscn")
 const STEP := 1.0 / 30.0
-const RUNS := 8
+const RUNS := 16
 const TIME_LIMIT := 900.0
 
 
@@ -14,8 +14,16 @@ func _ready() -> void:
 	Game.use_store(SaveStore.new("user://simulation_save.json"))
 	print("deck          time (min / median / max)   median kills   median coins   median level")
 	_report("starter", Game.deck_rules.starter_counts())
-	_report("mixed", _deck([Rarity.Tier.COMMON, Rarity.Tier.RARE], 14))
-	_report("strong", _deck([Rarity.Tier.RARE, Rarity.Tier.SUPER_RARE, Rarity.Tier.MYTHIC], 12))
+	# Named one by one, so the results stay comparable when cards are added.
+	_report("mixed", _one_of_each(["ember_bolt", "frost_nova", "knife_fan", "mend", "quickstep",
+			"returning_axe", "spike_trap", "stone_ward", "chain_lightning", "gravity_well",
+			"orbit_blades", "spirit_wolves", "toxic_cloud", "war_cry"]))
+	_report("strong", _one_of_each(["chain_lightning", "gravity_well", "orbit_blades",
+			"spirit_wolves", "toxic_cloud", "war_cry", "crimson_pact", "echo_rune", "meteor_storm",
+			"stasis", "phoenix_soul", "solar_beam"]))
+	_report("new cards", _one_of_each(["ember_bolt", "chain_lightning", "orbit_blades",
+			"spirit_wolves", "meteor_storm", "solar_beam", "echo_rune", "boulder", "inner_sight",
+			"healthy_sacrifice"]))
 	# Five copies of one card and the smallest deck around it.
 	_report("5 ember", _five_of("ember_bolt"))
 	_report("5 lightning", _five_of("chain_lightning"))
@@ -29,13 +37,10 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-func _deck(tiers: Array[Rarity.Tier], size: int) -> Dictionary[String, int]:
-	var pool := Game.cards.all.filter(
-			func(card: CardData) -> bool: return tiers.has(card.rarity))
+func _one_of_each(ids: Array[String]) -> Dictionary[String, int]:
 	var deck: Dictionary[String, int] = {}
-	for i: int in size:
-		var id: String = pool[i % pool.size()].id
-		deck[id] = deck.get(id, 0) + 1
+	for id: String in ids:
+		deck[id] = 1
 	return deck
 
 

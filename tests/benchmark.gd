@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 		while field.count() < PickupField.MAX_PICKUPS:
 			var offset := Vector2.from_angle(randf() * TAU) * randf_range(200.0, 750.0)
 			field.drop(1, _run.player.position + offset)
-	_run.player.vitals.hp = _run.player.vitals.max_hp
+	_run.player.vitals.invulnerable_time = 100.0
 	var before := Time.get_ticks_usec()
 	_run.step(minf(delta, Run.MAX_STEP), Vector2.from_angle(_time * 0.5))
 	if _time > WARM_UP:

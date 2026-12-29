@@ -199,14 +199,19 @@ func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void
 	if amount <= 0.0:
 		horde.damage(enemy, 0.0, knockback)
 		return
-	var multiplier := 1.0 + player.buffs.total(BuffTracker.Stat.DAMAGE)
-	if horde.is_frozen():
-		multiplier += horde.frozen_bonus_damage
-	var total := amount * multiplier
+	var total := amount * damage_multiplier()
 	var dealt := horde.damage(enemy, total, knockback)
 	if dealt > 0.0:
 		fx.number(enemy.position + Vector2(0.0, -enemy.radius), total)
 		player.on_damage_dealt(dealt)
+
+
+## Applies to all damage the player deals. The bonuses are added up.
+func damage_multiplier() -> float:
+	var multiplier := 1.0 + player.buffs.total(BuffTracker.Stat.DAMAGE)
+	if horde.is_frozen():
+		multiplier += horde.frozen_bonus_damage
+	return multiplier
 
 
 ## Damages everything in a circle and shows a flash.

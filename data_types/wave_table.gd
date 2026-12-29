@@ -10,18 +10,18 @@ extends Resource
 ## Enemies per second at the start.
 @export var base_spawn_rate: float = 1.1
 ## Added per minute.
-@export var spawn_rate_per_minute: float = 1.2
+@export var spawn_rate_per_minute: float = 1.0
 ## Extra growth with the square of the minutes played.
-@export var spawn_rate_per_minute_squared: float = 0.35
+@export var spawn_rate_per_minute_squared: float = 0.38
 
 @export_group("Strength")
 ## +0.3 means 30% more HP per minute.
-@export var hp_growth_per_minute: float = 0.15
+@export var hp_growth_per_minute: float = 0.08
 ## Extra growth with the square of the minutes played. Upgraded cards get
 ## stronger the longer a run lasts, and this is what catches up with them.
-@export var hp_growth_per_minute_squared: float = 0.06
-@export var damage_growth_per_minute: float = 0.04
-@export var damage_growth_per_minute_squared: float = 0.03
+@export var hp_growth_per_minute_squared: float = 0.1
+@export var damage_growth_per_minute: float = 0.0
+@export var damage_growth_per_minute_squared: float = 0.035
 
 @export_group("Boss")
 @export var boss: EnemyData
