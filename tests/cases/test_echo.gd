@@ -155,7 +155,7 @@ func _stronger(id: String, once: Dictionary, echoed: Dictionary) -> bool:
 		"inner_sight":
 			return echoed["plays"] > once["plays"]
 		"frost_nova":
-			return echoed["damage"] > once["damage"] and echoed["slow"] > once["slow"]
+			return echoed["damage"] > once["damage"] and echoed["slow"] > once["slow"] + 1.5
 		"echo_rune":
 			return true
 		_:
@@ -246,6 +246,33 @@ func test_echoed_buffs_and_stasis_stack() -> void:
 	_wait(run, 0.5)
 	check(run.horde.freeze_time > freeze + 2.0, "stasis freeze adds")
 	check_near(run.horde.frozen_bonus_damage, 1.0, 0.001, "stasis bonus stacks")
+	await end_run(run)
+
+
+func test_echoed_frost_nova_extends_slow() -> void:
+	var run := _start()
+	var enemies := _surround(run)
+	_play(run, "frost_nova")
+	_wait(run, 0.4)
+	check(enemies[0].slow_time > 1.5, "first nova slowed")
+	run.echo_charges = 1
+	_play(run, "frost_nova")
+	_wait(run, 0.9)
+	# A refresh cannot leave more than the 2.5 s slow. A stacked echo can.
+	check(enemies[0].slow_time > 3.0, "echo slow adds duration")
+	check_near(enemies[0].slow, 0.5, 0.001, "slow amount stays at 50%")
+	await end_run(run)
+
+
+func test_recast_without_echo_still_refreshes_slow() -> void:
+	var run := _start()
+	var enemies := _surround(run)
+	_play(run, "frost_nova")
+	_wait(run, 0.4)
+	_play(run, "frost_nova")
+	_wait(run, 0.4)
+	check(enemies[0].slow_time < 2.6, "a later Frost Nova still refreshes the slow")
+	check_near(enemies[0].slow, 0.5, 0.001, "slow amount stays at 50%")
 	await end_run(run)
 
 
