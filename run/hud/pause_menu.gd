@@ -29,6 +29,7 @@ func set_open(open: bool) -> void:
 	visible = open
 	get_tree().paused = open
 	if open:
+		Sfx.play(&"pause")
 		_end_button.text = "End run and keep %d coins" % _run.coins
 		_resume_button.grab_focus()
 

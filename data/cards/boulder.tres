@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bkbefchlmhhxd" path="res://effects/delay_draw_effect.gd" id="4_q2j1u"]
 [ext_resource type="Texture2D" uid="uid://dwwx5qfqkstby" path="res://assets/cards/boulder.svg" id="5_6vw4e"]
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="6_2jptd"]
+[ext_resource type="Resource" uid="uid://dtrkefqf7bqw3" path="res://data/sounds/boulder.tres" id="sound"]
 [ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="7_5len5"]
 
 [sub_resource type="Resource" id="effect_1"]
@@ -47,5 +48,6 @@ rarity = 1
 description = "Crushes a large area for {damage} damage. Your next draw takes {seconds} seconds longer."
 icon = ExtResource("5_6vw4e")
 tint = Color(0.2901961, 0.25882354, 0.21960784, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("1_rk5c0")]([SubResource("effect_1"), SubResource("effect_2")])
 upgrades = Array[ExtResource("7_5len5")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])
