@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cea0ksj5wei17" path="res://run/abilities/nova.tscn" id="2"]
 [ext_resource type="Script" uid="uid://djgiknaam2k7i" path="res://run/run.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://b1g2tfe7eqhmn" path="res://ui/volume_control.tscn" id="volume"]
+[ext_resource type="Script" uid="uid://c7e1g8gfrckiy" path="res://run/run_sounds.gd" id="sounds"]
 [ext_resource type="PackedScene" uid="uid://btl0gdxosw5jj" path="res://run/abilities/blast.tscn" id="4"]
 [ext_resource type="Texture2D" uid="uid://dijjs1sql2f5i" path="res://assets/world/ground.svg" id="5"]
 [ext_resource type="Script" uid="uid://bbmjqew1x1kad" path="res://run/pickups/coin_field.gd" id="6"]
@@ -19,8 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="17"]
 [ext_resource type="Texture2D" uid="uid://b10aydigdgly6" path="res://assets/ui/timer_ring.svg" id="18"]
 [ext_resource type="Script" uid="uid://dpdwfaxok81u0" path="res://run/hud/pause_menu.gd" id="19"]
-[ext_resource type="PackedScene" uid="uid://b1g2tfe7eqhmn" path="res://ui/volume_control.tscn" id="volume"]
-[ext_resource type="Script" uid="uid://c7e1g8gfrckiy" path="res://run/run_sounds.gd" id="sounds"]
 
 [sub_resource type="Resource" id="revive_nova"]
 script = ExtResource("1")
