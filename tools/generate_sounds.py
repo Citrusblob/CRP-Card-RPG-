@@ -301,10 +301,11 @@ def echo():
 
 @sound()
 def boulder():
+    # The boulder falls for 0.7 seconds before it lands.
     grit = noise(0.7, 90.0, 700.0)
     rolling = 0.65 + 0.35 * np.sin(2.0 * np.pi * 11.0 * time(0.7)) ** 2
-    return room(mix(swell(grit * rolling, 0.45) * 0.7, (0.5, thump(105.0, 36.0, 0.6) * 1.6),
-                    (0.5, fade(noise(0.5, 60.0, 900.0), 0.004, 0.45))), 0.4)
+    return room(mix(swell(grit * rolling, 0.65) * 0.7, (0.7, thump(105.0, 36.0, 0.6) * 1.6),
+                    (0.7, fade(noise(0.5, 60.0, 900.0), 0.004, 0.45))), 0.4)
 
 
 @sound()
@@ -407,6 +408,11 @@ def upgrade_choose():
 
 
 # --- Menus -------------------------------------------------------------------
+
+
+@sound()
+def pause():
+    return mix(thump(480.0, 330.0, 0.06) * 0.8, (0.07, thump(330.0, 230.0, 0.08)))
 
 
 @sound()

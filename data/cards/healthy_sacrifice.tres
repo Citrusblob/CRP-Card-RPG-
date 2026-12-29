@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bxkw31sw0bga" path="res://effects/sacrifice_effect.gd" id="2_1gxst"]
 [ext_resource type="Texture2D" uid="uid://d2ywgtqxtvrjv" path="res://assets/cards/healthy_sacrifice.svg" id="3_id8qb"]
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="4_kqcsg"]
+[ext_resource type="Resource" uid="uid://cqkgsmbwashac" path="res://data/sounds/healthy_sacrifice.tres" id="sound"]
 [ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="5_rm1gi"]
 
 [sub_resource type="Resource" id="effect_1"]
@@ -29,6 +30,7 @@ rarity = 2
 description = "Leaves the deck for this run. Draws are {seconds_saved} s faster, but maximum HP drops by {max_hp_cost}."
 icon = ExtResource("3_id8qb")
 tint = Color(0.2901961, 0.08627451, 0.13333334, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("1_ggxxj")]([SubResource("effect_1")])
 leaves_deck = true
 upgrades = Array[ExtResource("5_rm1gi")]([SubResource("upgrade_1"), SubResource("upgrade_2")])
