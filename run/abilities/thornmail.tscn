@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://run/abilities/thornmail.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/fx/thorn_ring.svg" id="2"]
+
+[node name="Thornmail" type="Node2D" node_paths=PackedStringArray("ring")]
+script = ExtResource("1")
+ring = NodePath("Ring")
+
+[node name="Ring" type="Sprite2D" parent="."]
+texture = ExtResource("2")

@@ -73,7 +73,7 @@ func test_every_sound_of_the_list_exists() -> void:
 
 func test_every_card_makes_one_sound() -> void:
 	_listen()
-	check_equal(Game.cards.all.size(), 23, "cards")
+	check_equal(Game.cards.all.size(), 27, "cards")
 	for card: CardData in Game.cards.all:
 		check(card.cast_sound != null, "%s has no sound of its own" % card.id)
 		_forget()

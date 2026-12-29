@@ -55,6 +55,7 @@ func take_hit(amount: float) -> void:
 		run.equipment.on_shield_hit(run, shield_before - vitals.shield)
 	shake(5.0)
 	damaged.emit()
+	run.retaliate_thorns()
 	if not vitals.is_dead():
 		return
 	var revive := buffs.consume(BuffTracker.Stat.REVIVE)
@@ -109,6 +110,8 @@ func _update_look(direction: Vector2) -> void:
 		aura.modulate = Color(1.0, 0.15, 0.3, 0.7)
 	elif buffs.total(BuffTracker.Stat.DAMAGE) > 0.0:
 		aura.modulate = Color(1.0, 0.45, 0.2, 0.6)
+	elif buffs.total(BuffTracker.Stat.THORNS) > 0.0:
+		aura.modulate = Color(0.85, 0.75, 0.35, 0.65)
 	else:
 		aura.visible = false
 	health_bar.max_value = vitals.max_hp

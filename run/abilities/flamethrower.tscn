@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://run/abilities/flamethrower.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/fx/flame_cone.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="4"]
+
+[node name="Flamethrower" type="Node2D" node_paths=PackedStringArray("cone", "glow")]
+script = ExtResource("1")
+cone = NodePath("Cone")
+glow = NodePath("Glow")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = ExtResource("2")
+modulate = Color(1, 0.55, 0.18, 0.7)
+texture = ExtResource("4")
+
+[node name="Cone" type="Sprite2D" parent="."]
+material = ExtResource("2")
+centered = false
+offset = Vector2(0, -80)
+texture = ExtResource("3")

@@ -7,6 +7,7 @@ const DELAYED_RING_COLOR := Color("d98a5a")
 
 @export var buff_icon_scene: PackedScene
 @export var small_card_scene: PackedScene
+@export var boss_bar_scene: PackedScene
 
 var _shown_seconds: int = -1
 var _last_was_echo: bool = false
@@ -33,6 +34,10 @@ var _last_was_echo: bool = false
 @onready var _stasis_tint: ColorRect = %StasisTint
 @onready var _debug_label: Label = %DebugLabel
 @onready var _hint: Label = %Hint
+@onready var _boss_bars: VBoxContainer = %BossBars
+@onready var _time_label_home := Vector2(_time_label.offset_top, _time_label.offset_bottom)
+@onready var _level_label_home := Vector2(_level_label.offset_top, _level_label.offset_bottom)
+@onready var _announcement_home := Vector2(_announcement.offset_top, _announcement.offset_bottom)
 
 
 func _ready() -> void:
@@ -90,6 +95,7 @@ func _refresh() -> void:
 	_echo_label.text = "Echo x%d" % _run.echo_charges
 	_stasis_tint.visible = _run.horde.is_frozen()
 	_refresh_buffs()
+	_refresh_boss_bars()
 	if _debug_label.visible:
 		_debug_label.text = "%d FPS\n%d enemies" % [
 				Engine.get_frames_per_second(), _run.horde.alive_count()]
@@ -141,6 +147,37 @@ func _show_card(view: CardView, card: CardData, is_echo: bool) -> void:
 	if card.upgrade_level > 0:
 		badges.append("+%d" % card.upgrade_level)
 	view.set_badge(" ".join(badges))
+
+
+func shown_boss_bars() -> Array[BossBar]:
+	var bars: Array[BossBar] = []
+	for child: Node in _boss_bars.get_children():
+		var bar := child as BossBar
+		if bar != null and bar.visible:
+			bars.append(bar)
+	return bars
+
+
+func _refresh_boss_bars() -> void:
+	var bosses := _run.horde.living_bosses()
+	while _boss_bars.get_child_count() < bosses.size():
+		_boss_bars.add_child(boss_bar_scene.instantiate())
+	for i: int in _boss_bars.get_child_count():
+		var bar := _boss_bars.get_child(i) as BossBar
+		bar.visible = i < bosses.size()
+		if bar.visible:
+			bar.show_boss(bosses[i])
+			bar.tick(get_process_delta_time())
+	_boss_bars.visible = not bosses.is_empty()
+	var shift := 0.0
+	if not bosses.is_empty():
+		shift = 18.0 + bosses.size() * 42.0
+	_time_label.offset_top = _time_label_home.x + shift
+	_time_label.offset_bottom = _time_label_home.y + shift
+	_level_label.offset_top = _level_label_home.x + shift
+	_level_label.offset_bottom = _level_label_home.y + shift
+	_announcement.offset_top = _announcement_home.x + shift
+	_announcement.offset_bottom = _announcement_home.y + shift
 
 
 func _on_boss_spawned(data: EnemyData) -> void:

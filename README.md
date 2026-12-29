@@ -24,6 +24,14 @@ From a terminal: `godot --path .`
 | Esc | Pause, or go back |
 | F3 | Show FPS and enemy count |
 
+While a boss is alive, a wide health bar at the top of the screen shows its name
+and remaining HP. The bar flashes when the boss is hit and goes away when it dies.
+If two bosses are alive, both bars are shown.
+
+Bosses rotate: The Warden charges, The Anvil slams a marked circle, The Broodmother
+calls gnats, and The Prism fires a spread. Each one shows a warning on the ground
+before the hit. Later appearances are tougher, because enemy strength grows with time.
+
 The save is `save.json` in the user data folder (**Project > Open User Data Folder**).
 Delete it to start over.
 
@@ -42,7 +50,8 @@ Delete it to start over.
      screen comes from these entries. **Max Upgrade Level** limits them.
    - **Leaves Deck**: on for a card that can be played once per run and copy.
 3. Run the game. Every card in `data/cards/` is found automatically and can appear in packs.
-4. Change the expected card counts in `tests/cases/test_cards.gd`.
+4. Change the expected card counts in `tests/cases/test_cards.gd` and
+   `tests/cases/test_sounds.gd`.
 
 For a new kind of effect, add a script to `effects/` that extends `CardEffect`,
 exports its numbers, and implements `cast()`. `effects/heal_effect.gd` is the

@@ -213,6 +213,17 @@ func spawn(scene: PackedScene, at: Vector2) -> Ability:
 	return ability
 
 
+## Thornmail answers a hit on the player. Overlapping casts use the strongest one.
+func retaliate_thorns() -> void:
+	var best: Thornmail = null
+	for ability: Ability in _abilities:
+		var mail := ability as Thornmail
+		if mail != null and (best == null or mail.damage() > best.damage()):
+			best = mail
+	if best != null:
+		best.retaliate()
+
+
 func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void:
 	if amount <= 0.0:
 		horde.damage(enemy, 0.0, knockback)
@@ -327,7 +338,7 @@ func _tick_abilities(delta: float) -> void:
 func _spawn_enemies(delta: float) -> void:
 	for data: EnemyData in _director.tick(delta, elapsed, horde.alive_count()):
 		horde.spawn(data, random_spawn_point())
-		if data == waves.boss:
+		if data.is_boss:
 			boss_spawned.emit(data)
 
 

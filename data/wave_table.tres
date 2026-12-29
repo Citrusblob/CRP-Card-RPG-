@@ -8,6 +8,10 @@
 [ext_resource type="Resource" uid="uid://qwxrpar4npkx" path="res://data/enemies/hexer.tres" id="6"]
 [ext_resource type="Resource" uid="uid://bb8eikr44u2sq" path="res://data/enemies/ooze.tres" id="7"]
 [ext_resource type="Resource" uid="uid://bqnybcmeitwm0" path="res://data/enemies/warden.tres" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/anvil.tres" id="9"]
+[ext_resource type="Resource" path="res://data/enemies/broodmother.tres" id="10"]
+[ext_resource type="Resource" path="res://data/enemies/prism.tres" id="11"]
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="12"]
 
 [sub_resource type="Resource" id="spawn_husk"]
 script = ExtResource("2")
@@ -42,3 +46,4 @@ weight = 3.0
 script = ExtResource("1")
 entries = Array[ExtResource("2")]([SubResource("spawn_husk"), SubResource("spawn_gnat"), SubResource("spawn_brute"), SubResource("spawn_hexer"), SubResource("spawn_ooze")])
 boss = ExtResource("8")
+bosses = Array[ExtResource("12")]([ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11")])

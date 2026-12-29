@@ -24,9 +24,19 @@ extends Resource
 @export var damage_growth_per_minute_squared: float = 0.035
 
 @export_group("Boss")
+## First boss, kept so older references still find a boss. The roster rotates.
 @export var boss: EnemyData
+## One boss per appearance, in order. Empty = always use boss.
+@export var bosses: Array[EnemyData] = []
 ## Seconds between bosses. 0 = no bosses.
 @export var boss_interval: float = 120.0
+
+
+## Boss for this appearance, counting from 0. Later appearances wrap around.
+func boss_for(appearance: int) -> EnemyData:
+	if bosses.is_empty():
+		return boss
+	return bosses[appearance % bosses.size()]
 
 
 func spawn_rate(time: float) -> float:

@@ -17,11 +17,11 @@ func _total_hp(run: Run) -> float:
 
 
 func test_cards_have_the_planned_rarities() -> void:
-	check_equal(Game.cards.all.size(), 23, "cards")
-	check_equal(Game.cards.with_rarity(Rarity.Tier.COMMON).size(), 8, "common")
-	check_equal(Game.cards.with_rarity(Rarity.Tier.RARE).size(), 7, "rare")
-	check_equal(Game.cards.with_rarity(Rarity.Tier.SUPER_RARE).size(), 5, "super rare")
-	check_equal(Game.cards.with_rarity(Rarity.Tier.MYTHIC).size(), 3, "mythic")
+	check_equal(Game.cards.all.size(), 27, "cards")
+	check_equal(Game.cards.with_rarity(Rarity.Tier.COMMON).size(), 9, "common")
+	check_equal(Game.cards.with_rarity(Rarity.Tier.RARE).size(), 8, "rare")
+	check_equal(Game.cards.with_rarity(Rarity.Tier.SUPER_RARE).size(), 6, "super rare")
+	check_equal(Game.cards.with_rarity(Rarity.Tier.MYTHIC).size(), 4, "mythic")
 
 
 func test_card_data_is_complete() -> void:

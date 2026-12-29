@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/anvil.svg" id="2"]
+[ext_resource type="Resource" uid="uid://dpuvguvhlr2ue" path="res://data/equipment_drops/boss.tres" id="equipment_drops"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Anvil"
+texture = ExtResource("2")
+max_hp = 760.0
+speed = 48.0
+contact_damage = 22.0
+radius = 52.0
+sprite_size = 136.0
+knockback_resistance = 0.98
+death_color = Color(0.5529, 0.4784, 0.3843, 1)
+xp = 50
+coin_chance = 1.0
+coin_value = 40
+coin_count = 8
+equipment_drops = ExtResource("equipment_drops")
+is_boss = true
+mechanic = 2
+mechanic_interval = 4.6
+warning_time = 1.15
+mechanic_damage = 30.0
+mechanic_range = 150.0

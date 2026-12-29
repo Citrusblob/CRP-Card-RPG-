@@ -6,6 +6,7 @@ var _table: WaveTable
 var _rng: RandomNumberGenerator
 var _budget: float = 1.0
 var _next_boss: float
+var _bosses_spawned: int = 0
 
 
 func _init(table: WaveTable, rng: RandomNumberGenerator) -> void:
@@ -16,9 +17,11 @@ func _init(table: WaveTable, rng: RandomNumberGenerator) -> void:
 
 func tick(delta: float, time: float, alive: int) -> Array[EnemyData]:
 	var spawns: Array[EnemyData] = []
-	if _table.boss != null and _table.boss_interval > 0.0 and time >= _next_boss:
+	var next_boss := _table.boss_for(_bosses_spawned)
+	if next_boss != null and _table.boss_interval > 0.0 and time >= _next_boss:
 		_next_boss += _table.boss_interval
-		spawns.append(_table.boss)
+		_bosses_spawned += 1
+		spawns.append(next_boss)
 	if alive >= _table.max_alive:
 		return spawns
 	_budget += _table.spawn_rate(time) * delta

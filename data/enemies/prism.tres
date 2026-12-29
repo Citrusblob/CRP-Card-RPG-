@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/prism.svg" id="2"]
+[ext_resource type="Resource" uid="uid://dpuvguvhlr2ue" path="res://data/equipment_drops/boss.tres" id="equipment_drops"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Prism"
+texture = ExtResource("2")
+max_hp = 620.0
+speed = 54.0
+contact_damage = 16.0
+radius = 46.0
+sprite_size = 124.0
+knockback_resistance = 0.88
+death_color = Color(0.4824, 0.4235, 1, 1)
+xp = 50
+coin_chance = 1.0
+coin_value = 40
+coin_count = 8
+attack_range = 340.0
+attack_interval = 2.5
+bolt_damage = 12.0
+bolt_speed = 230.0
+equipment_drops = ExtResource("equipment_drops")
+is_boss = true
+mechanic = 4
+mechanic_interval = 4.0
+warning_time = 1.0
+mechanic_damage = 14.0
+mechanic_range = 320.0
+spread_count = 7
+spread_degrees = 76.0
