@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cnemmu380oyml"]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://n65m6xl65li3" path="res://assets/enemies/brute.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Brute"
+texture = ExtResource("2")
+max_hp = 85.0
+speed = 50.0
+contact_damage = 16.0
+radius = 27.0
+sprite_size = 72.0
+knockback_resistance = 0.7
+death_color = Color(0.4902, 0.549, 0.651, 1)
+coin_chance = 1.0
+coin_value = 4
+coin_count = 2

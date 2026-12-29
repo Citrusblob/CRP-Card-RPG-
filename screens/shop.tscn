@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://donbvsjrxv31b"]
+
+[ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="1"]
+[ext_resource type="Script" uid="uid://g6fmjner4tgq" path="res://screens/shop.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://o3iyr8fq0nlb" path="res://ui/background.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://081s8qrfk4fq" path="res://assets/world/coin.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://cgbodg65n7wvh" path="res://assets/ui/booster_pack.svg" id="5"]
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2")
+card_scene = ExtResource("1")
+
+[node name="Background" parent="." instance=ExtResource("3")]
+layout_mode = 1
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = -18.0
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="Title" type="Label" parent="Page/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+text = "Shop"
+
+[node name="CoinRow" type="HBoxContainer" parent="Page/Header"]
+layout_mode = 2
+
+[node name="CoinIcon" type="TextureRect" parent="Page/Header/CoinRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="Page/Header/CoinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "0"
+
+[node name="DeckButton" type="Button" parent="Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit deck"
+
+[node name="Content" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PackPanel" type="PanelContainer" parent="Page/Content"]
+custom_minimum_size = Vector2(326, 0)
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="Page/Content/PackPanel"]
+layout_mode = 2
+
+[node name="PackArt" type="TextureRect" parent="Page/Content/PackPanel/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PackName" type="Label" parent="Page/Content/PackPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubheadingLabel"
+text = "Standard Pack"
+
+[node name="PackInfo" type="Label" parent="Page/Content/PackPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"MutedLabel"
+text = "5 random cards"
+
+[node name="BuyButton" type="Button" parent="Page/Content/PackPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+icon = ExtResource("4")
+expand_icon = true
+icon_alignment = 2
+theme_type_variation = &"PrimaryButton"
+text = "Open pack for 100"
+
+[node name="OddsTable" type="GridContainer" parent="Page/Content/PackPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="RevealPanel" type="PanelContainer" parent="Page/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Layout" type="VBoxContainer" parent="Page/Content/RevealPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 26
+
+[node name="Cards" type="HBoxContainer" parent="Page/Content/RevealPanel/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Message" type="Label" parent="Page/Content/RevealPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubheadingLabel"
+text = "Earn coins in a run, then open a pack."

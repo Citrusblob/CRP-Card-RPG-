@@ -1,0 +1,235 @@
+class_name Horde
+extends Node2D
+## Owns all enemies: pooling, movement, separation and lookups. Movement and
+## hits use a grid instead of the physics engine to stay fast with hundreds.
+
+signal enemy_died(enemy: Enemy)
+
+const CELL_SIZE := 64.0
+const GRID_COLUMNS := 48
+const GRID_ROWS := 36
+## Neighbour checks are spread over this many frames.
+const SEPARATION_FRAMES := 3
+const MAX_NEIGHBORS := 6
+const HIT_FLASH_TIME := 0.09
+const MAX_KNOCKBACK := 520.0
+## The grid is one step old when abilities use it.
+const GRID_SLACK := 10.0
+
+@export var enemy_scene: PackedScene
+@export var bolt_scene: PackedScene
+
+var run: Run
+var freeze_time: float = 0.0
+var frozen_bonus_damage: float = 0.0
+
+var _active: Array[Enemy] = []
+var _pool: Array[Enemy] = []
+var _grid := SpatialGrid.new(CELL_SIZE, GRID_COLUMNS, GRID_ROWS)
+var _alive_count: int = 0
+var _next_serial: int = 1
+var _largest_radius: float = 0.0
+var _frame: int = 0
+var _time: float = 0.0
+
+
+func alive_count() -> int:
+	return _alive_count
+
+
+func is_frozen() -> bool:
+	return freeze_time > 0.0
+
+
+func freeze(duration: float, bonus_damage: float) -> void:
+	freeze_time = maxf(freeze_time, duration)
+	frozen_bonus_damage = bonus_damage
+
+
+func spawn(data: EnemyData, at: Vector2) -> Enemy:
+	var enemy: Enemy
+	if _pool.is_empty():
+		enemy = enemy_scene.instantiate() as Enemy
+		add_child(enemy)
+	else:
+		enemy = _pool.pop_back()
+	enemy.setup(data, _next_serial, at,
+			run.waves.hp_multiplier(run.elapsed), run.waves.damage_multiplier(run.elapsed))
+	_next_serial += 1
+	_active.append(enemy)
+	_alive_count += 1
+	_largest_radius = maxf(_largest_radius, data.radius)
+	return enemy
+
+
+## Returns the damage that was dealt.
+func damage(enemy: Enemy, amount: float, knockback: Vector2) -> float:
+	if not enemy.alive:
+		return 0.0
+	var dealt := minf(amount, enemy.hp)
+	enemy.hp -= amount
+	enemy.hit_time = HIT_FLASH_TIME
+	enemy.knockback = (enemy.knockback + knockback * 4.0
+			* (1.0 - enemy.data.knockback_resistance)).limit_length(MAX_KNOCKBACK)
+	if enemy.hp <= 0.0:
+		enemy.alive = false
+		_alive_count -= 1
+		enemy.hide()
+		enemy_died.emit(enemy)
+	return dealt
+
+
+func in_radius(center: Vector2, radius: float) -> Array[Enemy]:
+	var found: Array[Enemy] = []
+	for index: int in _grid.query(center, radius + _largest_radius + GRID_SLACK):
+		var enemy := _active[index]
+		var reach := radius + enemy.radius
+		if enemy.alive and enemy.position.distance_squared_to(center) < reach * reach:
+			found.append(enemy)
+	return found
+
+
+func any_in_radius(center: Vector2, radius: float) -> bool:
+	return not in_radius(center, radius).is_empty()
+
+
+func nearest(from: Vector2, max_distance: float,
+		excluded: Dictionary[int, bool] = {}) -> Enemy:
+	var best: Enemy = null
+	var best_distance := max_distance * max_distance
+	for enemy: Enemy in _active:
+		if not enemy.alive:
+			continue
+		var distance := enemy.position.distance_squared_to(from)
+		if distance < best_distance and not excluded.has(enemy.serial):
+			best_distance = distance
+			best = enemy
+	return best
+
+
+func random_enemy_near(center: Vector2, max_distance: float) -> Enemy:
+	var candidates := in_radius(center, max_distance)
+	if candidates.is_empty():
+		return null
+	return candidates[run.rng.randi_range(0, candidates.size() - 1)]
+
+
+## Centre of a thick group near the player. Checks a few random enemies, which
+## is good enough and stays cheap in a large horde.
+func densest_point(max_distance: float) -> Vector2:
+	var candidates := in_radius(run.player.position, max_distance)
+	if candidates.is_empty():
+		return run.player.position + run.player.facing * 140.0
+	var best := Vector2.ZERO
+	var best_count := -1
+	for attempt: int in mini(candidates.size(), 10):
+		var center := candidates[run.rng.randi_range(0, candidates.size() - 1)].position
+		var neighbors := _grid.query(center, 80.0).size()
+		if neighbors > best_count:
+			best_count = neighbors
+			best = center
+	return best
+
+
+func tick(delta: float) -> void:
+	_frame += 1
+	_time += delta
+	_recycle_dead()
+	_rebuild_grid()
+	freeze_time = maxf(freeze_time - delta, 0.0)
+	if is_frozen():
+		_hold_still(delta)
+	else:
+		_move_all(delta)
+
+
+func _recycle_dead() -> void:
+	for i: int in range(_active.size() - 1, -1, -1):
+		if not _active[i].alive:
+			_pool.append(_active[i])
+			_active[i] = _active[_active.size() - 1]
+			_active.pop_back()
+
+
+func _rebuild_grid() -> void:
+	_grid.begin(run.player.position, _active.size())
+	for i: int in _active.size():
+		_grid.insert(i, _active[i].position)
+
+
+func _hold_still(delta: float) -> void:
+	for enemy: Enemy in _active:
+		enemy.hit_time -= delta
+		enemy.set_look(Enemy.Look.HIT if enemy.hit_time > 0.0 else Enemy.Look.FROZEN)
+
+
+func _move_all(delta: float) -> void:
+	var player_position := run.player.position
+	var player_radius := run.balance.radius
+	var leash := run.spawn_distance() * 1.5
+	var knockback_decay := exp(-9.0 * delta)
+	for i: int in _active.size():
+		var enemy := _active[i]
+		var data := enemy.data
+		var at := enemy.position
+		var to_player := player_position - at
+		var distance := to_player.length()
+		if distance > leash:
+			enemy.position = run.random_spawn_point()
+			continue
+		if (i + _frame) % SEPARATION_FRAMES == 0:
+			enemy.push = _separation(i, enemy, at)
+
+		var direction := to_player / maxf(distance, 0.001)
+		var velocity := direction * data.speed
+		if data.behavior == EnemyData.Behavior.RANGED:
+			velocity *= _ranged_drive(enemy, direction, distance, delta)
+		if enemy.slow_time > 0.0:
+			enemy.slow_time -= delta
+			velocity *= 1.0 - enemy.slow
+		enemy.position = at + (velocity + enemy.push + enemy.knockback) * delta
+		enemy.knockback *= knockback_decay
+
+		if distance < enemy.radius + player_radius:
+			run.player.take_hit(data.contact_damage * enemy.damage_multiplier)
+
+		enemy.flip_h = to_player.x < 0.0
+		enemy.rotation = sin(_time * 7.0 + enemy.wobble) * 0.09
+		enemy.hit_time -= delta
+		if enemy.hit_time > 0.0:
+			enemy.set_look(Enemy.Look.HIT)
+		else:
+			enemy.set_look(Enemy.Look.SLOWED if enemy.slow_time > 0.0 else Enemy.Look.NORMAL)
+
+
+## Share of its speed at which a ranged enemy walks. Negative is backwards.
+func _ranged_drive(enemy: Enemy, direction: Vector2, distance: float, delta: float) -> float:
+	var data := enemy.data
+	enemy.attack_cooldown -= delta
+	if distance > data.attack_range:
+		return 1.0
+	if enemy.attack_cooldown <= 0.0:
+		enemy.attack_cooldown = data.attack_interval
+		var bolt := run.spawn(bolt_scene, enemy.position) as EnemyBolt
+		bolt.launch(direction * data.bolt_speed, data.bolt_damage * enemy.damage_multiplier)
+	return -0.5 if distance < data.attack_range * 0.6 else 0.0
+
+
+func _separation(index: int, enemy: Enemy, at: Vector2) -> Vector2:
+	var result := Vector2.ZERO
+	var checked := 0
+	var other_index := _grid.first_in_cell(_grid.cell_of(at))
+	while other_index != -1 and checked < MAX_NEIGHBORS:
+		if other_index != index:
+			checked += 1
+			var other := _active[other_index]
+			var away := at - other.position
+			var wanted := (enemy.radius + other.radius) * 0.95
+			var distance_squared := away.length_squared()
+			if distance_squared < 0.01:
+				result += Vector2.from_angle(enemy.wobble) * wanted
+			elif distance_squared < wanted * wanted:
+				var distance := sqrt(distance_squared)
+				result += away / distance * (wanted - distance)
+		other_index = _grid.next_in_cell(other_index)
+	return (result * 5.0).limit_length(130.0) * (1.0 - enemy.data.knockback_resistance)

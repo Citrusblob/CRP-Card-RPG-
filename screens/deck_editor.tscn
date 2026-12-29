@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://c5lx1yme3x3bl"]
+
+[ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://ca3me2s3aotre" path="res://ui/deck_row.tscn" id="2"]
+[ext_resource type="Script" uid="uid://bcgltcwhwq3pg" path="res://screens/deck_editor.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://o3iyr8fq0nlb" path="res://ui/background.tscn" id="4"]
+
+[node name="DeckEditor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3")
+card_scene = ExtResource("1")
+row_scene = ExtResource("2")
+
+[node name="Background" parent="." instance=ExtResource("4")]
+layout_mode = 1
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = -18.0
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="Title" type="Label" parent="Page/Header"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Deck editor"
+
+[node name="Message" type="Label" parent="Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.949, 0.7569, 0.3059, 1)
+text = "Click a card to add it."
+
+[node name="Content" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="CollectionPanel" type="PanelContainer" parent="Page/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Page/Content/CollectionPanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Page/Content/CollectionPanel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+
+[node name="CardGrid" type="GridContainer" parent="Page/Content/CollectionPanel/Scroll/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 14
+columns = 5
+
+[node name="DeckPanel" type="PanelContainer" parent="Page/Content"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="Page/Content/DeckPanel"]
+layout_mode = 2
+
+[node name="Heading" type="HBoxContainer" parent="Page/Content/DeckPanel/Layout"]
+layout_mode = 2
+
+[node name="DeckTitle" type="Label" parent="Page/Content/DeckPanel/Layout/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubheadingLabel"
+text = "Your deck"
+
+[node name="CountLabel" type="Label" parent="Page/Content/DeckPanel/Layout/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "12 / 20"
+
+[node name="RulesLabel" type="Label" parent="Page/Content/DeckPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_type_variation = &"MutedLabel"
+text = "10 to 20 cards"
+
+[node name="Scroll" type="ScrollContainer" parent="Page/Content/DeckPanel/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="DeckRows" type="VBoxContainer" parent="Page/Content/DeckPanel/Layout/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="SaveButton" type="Button" parent="Page/Content/DeckPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+theme_type_variation = &"PrimaryButton"
+text = "Save deck"
+
+[node name="ResetButton" type="Button" parent="Page/Content/DeckPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Undo changes"
+
+[node name="LeaveDialog" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.051, 0.0627, 0.0863, 0.75)
+
+[node name="Center" type="CenterContainer" parent="LeaveDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="LeaveDialog/Center"]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="LeaveDialog/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Question" type="Label" parent="LeaveDialog/Center/Panel/Layout"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubheadingLabel"
+text = "Leave without saving the deck?"
+
+[node name="Buttons" type="HBoxContainer" parent="LeaveDialog/Center/Panel/Layout"]
+layout_mode = 2
+
+[node name="StayButton" type="Button" parent="LeaveDialog/Center/Panel/Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Keep editing"
+
+[node name="DiscardButton" type="Button" parent="LeaveDialog/Center/Panel/Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Discard changes"

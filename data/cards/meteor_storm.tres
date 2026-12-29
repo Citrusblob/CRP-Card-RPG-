@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cfa0qvg3lwe40"]
+
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bffaj2d51hhcf" path="res://run/abilities/meteor.tscn" id="2"]
+[ext_resource type="Script" uid="uid://b6qmy2ucbkguj" path="res://effects/meteor_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://iulxpk450oas" path="res://assets/cards/meteor_storm.svg" id="5"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("3")
+scene = ExtResource("2")
+count = 10
+damage = 60.0
+
+[resource]
+script = ExtResource("1")
+id = "meteor_storm"
+display_name = "Meteor Storm"
+rarity = 2
+description = "{count} meteors fall on enemies. Each explodes for {damage} damage."
+icon = ExtResource("5")
+tint = Color(0.3529, 0.149, 0.1255, 1)
+effects = Array[ExtResource("4")]([SubResource("effect_1")])

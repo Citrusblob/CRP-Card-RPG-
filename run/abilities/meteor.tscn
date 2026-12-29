@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bffaj2d51hhcf"]
+
+[ext_resource type="Script" uid="uid://bpsefjj4cg1j2" path="res://run/abilities/meteor.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://6g34qplg2kq" path="res://assets/fx/marker.svg" id="2"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://bt5dmngmgiklo" path="res://assets/fx/meteor.svg" id="5"]
+
+[node name="Meteor" type="Node2D" node_paths=PackedStringArray("marker", "rock")]
+script = ExtResource("1")
+marker = NodePath("Marker")
+rock = NodePath("Rock")
+
+[node name="Marker" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Rock" type="Node2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="Rock"]
+material = ExtResource("3")
+modulate = Color(1, 0.4784, 0.1804, 0.8)
+texture = ExtResource("4")
+
+[node name="Sprite" type="Sprite2D" parent="Rock"]
+position = Vector2(-14, -14)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("5")

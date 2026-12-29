@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bb8eikr44u2sq"]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ckuocfaqe1dv2" path="res://assets/enemies/ooze.svg" id="2"]
+[ext_resource type="Resource" uid="uid://bdcbenkwwx32" path="res://data/enemies/oozeling.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ooze"
+texture = ExtResource("2")
+max_hp = 42.0
+speed = 60.0
+contact_damage = 10.0
+radius = 22.0
+sprite_size = 60.0
+knockback_resistance = 0.3
+death_color = Color(0.2078, 0.7765, 0.7059, 1)
+coin_chance = 0.5
+splits_into = ExtResource("3")
+split_count = 3

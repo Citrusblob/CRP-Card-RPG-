@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cim5xd3ftott"]
+
+[ext_resource type="Script" uid="uid://7a3k4q2ew45s" path="res://run/abilities/orbit_blades.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cgpls11dk6ren" path="res://assets/fx/orbit_blade.svg" id="2"]
+
+[node name="OrbitBlades" type="Node2D" node_paths=PackedStringArray("blade_template")]
+script = ExtResource("1")
+blade_template = NodePath("BladeTemplate")
+
+[node name="BladeTemplate" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("2")

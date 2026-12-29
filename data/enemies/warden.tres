@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bqnybcmeitwm0"]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://coborexhy50nh" path="res://assets/enemies/warden.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Warden"
+texture = ExtResource("2")
+max_hp = 650.0
+speed = 66.0
+contact_damage = 24.0
+radius = 48.0
+sprite_size = 128.0
+knockback_resistance = 0.95
+death_color = Color(0.8196, 0.2314, 0.2941, 1)
+coin_chance = 1.0
+coin_value = 40
+coin_count = 8

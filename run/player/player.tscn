@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b2jtvvqxbmu24"]
+
+[ext_resource type="Script" uid="uid://ct2b18mvnggcv" path="res://run/player/player.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://yfbp6266pmeu" path="res://assets/world/player.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://cil5m0k7xkpge" path="res://assets/fx/shield.svg" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="bar_back"]
+bg_color = Color(0.0706, 0.0824, 0.1137, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0706, 0.0824, 0.1137, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.8902, 0.2941, 0.3412, 1)
+
+[node name="Player" type="Node2D" node_paths=PackedStringArray("body", "shield_bubble", "aura", "health_bar", "camera")]
+script = ExtResource("1")
+body = NodePath("Body")
+shield_bubble = NodePath("ShieldBubble")
+aura = NodePath("Aura")
+health_bar = NodePath("HealthBar")
+camera = NodePath("Camera")
+
+[node name="Aura" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("2")
+position = Vector2(0, -2)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3")
+
+[node name="Body" type="Sprite2D" parent="."]
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("4")
+
+[node name="ShieldBubble" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("5")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -22.0
+offset_top = 30.0
+offset_right = 22.0
+offset_bottom = 37.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 1
+theme_override_styles/background = SubResource("bar_back")
+theme_override_styles/fill = SubResource("bar_fill")
+value = 60.0
+show_percentage = false
+
+[node name="Camera" type="Camera2D" parent="."]

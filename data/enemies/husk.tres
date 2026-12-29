@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://clob2unclnrf8"]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://1311ci7nf2bu" path="res://assets/enemies/husk.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Husk"
+texture = ExtResource("2")
+max_hp = 16.0
+speed = 72.0
+radius = 17.0
+sprite_size = 46.0
+death_color = Color(0.498, 0.7608, 0.3529, 1)
+coin_chance = 0.5

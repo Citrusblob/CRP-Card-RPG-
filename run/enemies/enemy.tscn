@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d21mbkty0yfu3"]
+
+[ext_resource type="Texture2D" uid="uid://1311ci7nf2bu" path="res://assets/enemies/husk.svg" id="1"]
+[ext_resource type="Script" uid="uid://daghmtx4c1x45" path="res://run/enemies/enemy.gd" id="2"]
+
+[node name="Enemy" type="Sprite2D"]
+texture = ExtResource("1")
+scale = Vector2(0.36, 0.36)
+script = ExtResource("2")

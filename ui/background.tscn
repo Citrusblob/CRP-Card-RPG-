@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://o3iyr8fq0nlb"]
+
+[ext_resource type="Texture2D" uid="uid://dijjs1sql2f5i" path="res://assets/world/ground.svg" id="1"]
+[ext_resource type="Texture2D" uid="uid://bclrkk13n3xf4" path="res://assets/ui/vignette.svg" id="2"]
+
+[node name="Background" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Ground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1")
+stretch_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1

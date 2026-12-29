@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cea0ksj5wei17"]
+
+[ext_resource type="Script" uid="uid://d116tlwyjbjwu" path="res://run/abilities/nova.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://bkf2fk2278qgk" path="res://assets/fx/ring.svg" id="4"]
+
+[node name="Nova" type="Node2D" node_paths=PackedStringArray("ring", "glow")]
+script = ExtResource("1")
+ring = NodePath("Ring")
+glow = NodePath("Glow")
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.55)
+material = ExtResource("2")
+texture = ExtResource("3")
+
+[node name="Ring" type="Sprite2D" parent="."]
+texture = ExtResource("4")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dxy5kvk4fmi1x"]
+
+[ext_resource type="Script" uid="uid://jdcrv8wh1gxf" path="res://run/abilities/spirit_wolf.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://cfocuuk2xbob8" path="res://assets/fx/wolf.svg" id="4"]
+
+[node name="SpiritWolf" type="Node2D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1")
+sprite = NodePath("Sprite")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = ExtResource("2")
+modulate = Color(0.3098, 0.7647, 0.9176, 0.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("4")

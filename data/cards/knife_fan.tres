@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://btyhoe5r2wihh"]
+
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cflflvjm3w8v7" path="res://run/abilities/knife.tscn" id="2"]
+[ext_resource type="Script" uid="uid://cnoeobxwgjr70" path="res://effects/projectile_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://d2iqk67mxe2w8" path="res://assets/cards/knife_fan.svg" id="5"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("3")
+scene = ExtResource("2")
+count = 7
+damage = 13.0
+speed = 640.0
+spread_degrees = 70.0
+pierce = 2
+lifetime = 0.9
+
+[resource]
+script = ExtResource("1")
+id = "knife_fan"
+display_name = "Knife Fan"
+description = "Throws a fan of {count} knives. Each deals {damage} damage and pierces {pierce} enemies."
+icon = ExtResource("5")
+tint = Color(0.2275, 0.2627, 0.3373, 1)
+effects = Array[ExtResource("4")]([SubResource("effect_1")])

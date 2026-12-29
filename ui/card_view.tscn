@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://bq7cwm3l4dkdp"]
+
+[ext_resource type="Script" uid="uid://bndbj0qrcjlxo" path="res://ui/card_view.gd" id="2"]
+[ext_resource type="FontVariation" uid="uid://bk4gl1pjm7nwo" path="res://ui/bold_font.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://doyu7nv5y5jhd" path="res://assets/cards/ember_bolt.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://bf8qoq6hh3iom" path="res://assets/ui/card_back.svg" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="frame_common"]
+bg_color = Color(0.1059, 0.1294, 0.1882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5529, 0.6, 0.6588, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="frame_rare"]
+bg_color = Color(0.1059, 0.1294, 0.1882, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.6902, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.3098, 0.6902, 1, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="frame_super_rare"]
+bg_color = Color(0.1059, 0.1294, 0.1882, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8314, 0.4824, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.8314, 0.4824, 1, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="frame_mythic"]
+bg_color = Color(0.1059, 0.1294, 0.1882, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.5804, 0.251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(1, 0.5804, 0.251, 0.35)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="back"]
+bg_color = Color(0.1059, 0.1647, 0.2824, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0588, 0.0863, 0.149, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.949, 0.7569, 0.3059, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CardView" type="Button"]
+custom_minimum_size = Vector2(160, 240)
+offset_right = 160.0
+offset_bottom = 240.0
+theme_type_variation = &"CardButton"
+script = ExtResource("2")
+frame_styles = Array[StyleBox]([SubResource("frame_common"), SubResource("frame_rare"), SubResource("frame_super_rare"), SubResource("frame_mythic")])
+
+[node name="Visual" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Front" type="Panel" parent="Visual"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame_common")
+
+[node name="Layout" type="VBoxContainer" parent="Visual/Front"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 9.0
+offset_top = 7.0
+offset_right = -9.0
+offset_bottom = -7.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="CardName" type="Label" parent="Visual/Front/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 15
+text = "Card name"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Art" type="Control" parent="Visual/Front/Layout"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+mouse_filter = 2
+clip_contents = true
+
+[node name="Tint" type="ColorRect" parent="Visual/Front/Layout/Art"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2275, 0.2627, 0.3373, 1)
+
+[node name="Icon" type="TextureRect" parent="Visual/Front/Layout/Art"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 4.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RarityLabel" type="Label" parent="Visual/Front/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Common"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Visual/Front/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+theme_override_constants/line_spacing = 0
+text = "What the card does."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Footer" type="Label" parent="Visual/Front/Layout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.7569, 0.3059, 1)
+theme_override_font_sizes/font_size = 12
+text = "In deck 1 / 2 owned"
+horizontal_alignment = 1
+
+[node name="Back" type="Panel" parent="Visual"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("back")
+
+[node name="Pattern" type="TextureRect" parent="Visual/Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Badge" type="Label" parent="Visual"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_top = -9.0
+offset_right = 6.0
+offset_bottom = 10.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.102, 0.0784, 0.0314, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("badge")
+text = "NEW"
+horizontal_alignment = 1
