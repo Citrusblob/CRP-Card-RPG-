@@ -43,6 +43,11 @@ func test_rolls_stay_in_range_and_differ() -> void:
 
 func test_boss_always_drops_one_piece_at_the_listed_odds() -> void:
 	var drops: EquipmentDrops = Game.wave_table.boss.equipment_drops
+	check_near(drops.chance, 1.0, 0.0001, "a boss always drops")
+	check_near(drops.odds.chance(Rarity.Tier.COMMON), 0.0, 0.0001, "boss common")
+	check_near(drops.odds.chance(Rarity.Tier.RARE), 0.55, 0.0001, "boss rare")
+	check_near(drops.odds.chance(Rarity.Tier.SUPER_RARE), 0.32, 0.0001, "boss super rare")
+	check_near(drops.odds.chance(Rarity.Tier.MYTHIC), 0.13, 0.0001, "boss mythic")
 	var counts: Dictionary[Rarity.Tier, int] = {}
 	var ids: Dictionary[String, bool] = {}
 	var rng := seeded_rng(3)
@@ -52,12 +57,15 @@ func test_boss_always_drops_one_piece_at_the_listed_odds() -> void:
 		if item == null:
 			check(false, "a boss dropped nothing")
 			return
+		if item.data.rarity == Rarity.Tier.COMMON:
+			check(false, "a boss dropped a common piece")
+			return
 		counts[item.data.rarity] = counts.get(item.data.rarity, 0) + 1
 		ids[item.piece_id] = true
 	for tier: Rarity.Tier in Rarity.TIERS:
 		check_near(float(counts.get(tier, 0)) / rolls, drops.odds.chance(tier), 0.01,
 				Rarity.label(tier))
-	check_equal(ids.size(), 20, "every piece can drop")
+	check_equal(ids.size(), 15, "every rare or better piece can drop")
 
 
 func test_normal_enemies_drop_very_rarely() -> void:
@@ -65,14 +73,27 @@ func test_normal_enemies_drop_very_rarely() -> void:
 	var normal: EquipmentDrops = Game.wave_table.entries[0].enemy.equipment_drops
 	for entry: SpawnEntry in Game.wave_table.entries:
 		check_equal(entry.enemy.equipment_drops, normal, entry.enemy.display_name)
+	check_near(normal.chance, 1.0 / 1500.0, 0.00001, "listed chance per kill")
+	check_near(normal.odds.chance(Rarity.Tier.COMMON), 0.75, 0.0001, "normal common")
+	check_near(normal.odds.chance(Rarity.Tier.RARE), 0.20, 0.0001, "normal rare")
+	check_near(normal.odds.chance(Rarity.Tier.SUPER_RARE), 0.043, 0.0001, "normal super rare")
+	check_near(normal.odds.chance(Rarity.Tier.MYTHIC), 0.007, 0.0001, "normal mythic")
 	var rng := seeded_rng(9)
 	var dropped := 0
 	var kills := 400000
 	for i: int in kills:
 		if normal.roll(Game.equipment, rng) != null:
 			dropped += 1
-	check_near(float(dropped) / kills, 0.0005, 0.00015, "chance per kill")
-	for tier: Rarity.Tier in [Rarity.Tier.SUPER_RARE, Rarity.Tier.MYTHIC]:
+	check_near(float(dropped) / kills, 1.0 / 1500.0, 0.0002, "chance per kill")
+	var counts: Dictionary[Rarity.Tier, int] = {}
+	var rolls := 20000
+	for i: int in rolls:
+		var tier := normal.odds.roll(rng)
+		counts[tier] = counts.get(tier, 0) + 1
+	for tier: Rarity.Tier in Rarity.TIERS:
+		check_near(float(counts.get(tier, 0)) / rolls, normal.odds.chance(tier), 0.01,
+				Rarity.label(tier))
+	for tier: Rarity.Tier in [Rarity.Tier.RARE, Rarity.Tier.SUPER_RARE, Rarity.Tier.MYTHIC]:
 		check(boss.equipment_drops.odds.chance(tier) > normal.odds.chance(tier),
 				"bosses are better for %s" % Rarity.label(tier))
 

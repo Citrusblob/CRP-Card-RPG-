@@ -362,6 +362,7 @@ func test_boss_drop_has_to_be_walked_over_and_is_kept() -> void:
 		run.step(STEP, Vector2.RIGHT)
 	check_equal(run.drop_field.count(), 0, "picked up")
 	check_equal(found.size(), 1, "announced")
+	check(found[0].data.rarity >= Rarity.Tier.RARE, "boss drop is at least rare")
 	check_equal(SaveStore.new(TEST_SAVE).load_profile().equipment.items.size(), 1,
 			"saved before the run ends")
 	run.finish()
