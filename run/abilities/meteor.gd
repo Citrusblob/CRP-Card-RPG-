@@ -32,5 +32,6 @@ func tick(delta: float) -> bool:
 	if progress < 1.0:
 		return true
 	run.explode(position, _effect.blast_radius, _effect.damage, _effect.color)
+	run.equipment.on_impact(run, _effect, position)
 	run.shake(_effect.shake)
 	return false

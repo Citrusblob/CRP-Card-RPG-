@@ -29,6 +29,7 @@ func tick(delta: float) -> bool:
 	rotation = 0.0
 	if run.horde.any_in_radius(position, TRIGGER_RADIUS):
 		run.explode(position, _effect.blast_radius, _effect.damage, Color("ffb35c"))
+		run.equipment.on_impact(run, _effect, position)
 		return false
 	modulate.a = clampf(_effect.lifetime - _age, 0.0, 1.0)
 	return _age < _effect.lifetime

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cahrt3mdn1b60"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://baaj4h7n3sgxa" path="res://assets/equipment/cinderfall_gauntlets.svg" id="3"]
+[ext_resource type="Script" uid="uid://cr36xs4cn2cxb" path="res://equipment_effects/meteor_impact_effect.gd" id="4"]
+[ext_resource type="Resource" uid="uid://cfa0qvg3lwe40" path="res://data/cards/meteor_storm.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+bolt_chance = 0.05
+boulder_meteors = 2
+meteor_card = ExtResource("5")
+description = "Ember Bolt explosions have a {bolt_chance%}% chance to call a meteor from Meteor Storm. Boulder always calls {boulder_meteors}."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 1
+minimum = 0.035
+maximum = 0.045
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 2
+minimum = 0.02
+maximum = 0.03
+
+[sub_resource type="Resource" id="stat_3"]
+script = ExtResource("2")
+type = 3
+minimum = 0.01
+maximum = 0.015
+
+[resource]
+script = ExtResource("1")
+id = "cinderfall_gauntlets"
+display_name = "Cinderfall Gauntlets"
+slot = 2
+rarity = 3
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2"), SubResource("stat_3")])
+effect = SubResource("effect")

@@ -8,6 +8,7 @@ const FAN_STEP := 58.0
 
 @onready var _start_button: Button = %StartButton
 @onready var _deck_button: Button = %DeckButton
+@onready var _equipment_button: Button = %EquipmentButton
 @onready var _shop_button: Button = %ShopButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _coin_label: Label = %CoinLabel
@@ -18,11 +19,15 @@ const FAN_STEP := 58.0
 func _ready() -> void:
 	_start_button.pressed.connect(Screens.go_to.bind(Screens.RUN))
 	_deck_button.pressed.connect(Screens.go_to.bind(Screens.DECK_EDITOR))
+	_equipment_button.pressed.connect(Screens.go_to.bind(Screens.EQUIPMENT))
 	_shop_button.pressed.connect(Screens.go_to.bind(Screens.SHOP))
 	_quit_button.pressed.connect(get_tree().quit)
 	var profile := Game.profile
 	_coin_label.text = str(profile.coins)
 	_deck_button.text = "Deck (%d cards)" % DeckBuilder.total(profile.deck)
+	var new_pieces := profile.equipment.count_new()
+	if new_pieces > 0:
+		_equipment_button.text = "Equipment (%d new)" % new_pieces
 	_stats_label.text = "Best time %s   |   Runs %d   |   Kills %d" % [
 			RunSummary.format_time(profile.best_time), profile.runs_played, profile.total_kills]
 	_show_fan()

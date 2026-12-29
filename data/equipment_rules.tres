@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="EquipmentRules" format=3 uid="uid://bso2o4ntw2btk"]
+
+[ext_resource type="Script" uid="uid://cph5t5wmra36b" path="res://data_types/equipment_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

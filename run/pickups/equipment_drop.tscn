@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bjm40n28bbvvl"]
+
+[ext_resource type="Script" uid="uid://badlkxs5frx6a" path="res://run/pickups/equipment_drop.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b7li8jyxsn184" path="res://assets/equipment/leather_cap.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dfrc52c6p8xvm" path="res://assets/fx/light_pillar.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="4"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="5"]
+
+[node name="EquipmentDrop" type="Node2D" node_paths=PackedStringArray("icon", "beam", "glow")]
+script = ExtResource("1")
+icon = NodePath("Icon")
+beam = NodePath("Beam")
+glow = NodePath("Glow")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = ExtResource("5")
+texture = ExtResource("4")
+
+[node name="Beam" type="Sprite2D" parent="."]
+material = ExtResource("5")
+position = Vector2(0, -104)
+texture = ExtResource("3")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("2")

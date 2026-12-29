@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://1ewsn5e68v3c"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://7kqpypr6jgp5" path="res://assets/equipment/trapper_breeches.svg" id="3"]
+[ext_resource type="Script" uid="uid://gs8gudc6phif" path="res://equipment_effects/toxic_mines_effect.gd" id="4"]
+[ext_resource type="Resource" uid="uid://b0fpiwtx6jnot" path="res://data/cards/toxic_cloud.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+cloud_card = ExtResource("5")
+description = "Mines from Spike Trap leave a small Toxic Cloud for {seconds} seconds when they explode."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 4
+minimum = 0.02
+maximum = 0.03
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 5
+minimum = 0.05
+maximum = 0.08
+
+[resource]
+script = ExtResource("1")
+id = "trapper_breeches"
+display_name = "Trapper Breeches"
+slot = 3
+rarity = 2
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])
+effect = SubResource("effect")

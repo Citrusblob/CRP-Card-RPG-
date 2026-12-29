@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://coborexhy50nh" path="res://assets/enemies/warden.svg" id="2"]
+[ext_resource type="Resource" uid="uid://dpuvguvhlr2ue" path="res://data/equipment_drops/boss.tres" id="equipment_drops"]
 
 [resource]
 script = ExtResource("1")
@@ -18,3 +19,4 @@ xp = 50
 coin_chance = 1.0
 coin_value = 40
 coin_count = 8
+equipment_drops = ExtResource("equipment_drops")

@@ -24,6 +24,10 @@
 [ext_resource type="PackedScene" uid="uid://doc4xkdsvwmxp" path="res://run/pickups/gem.tscn" id="40"]
 [ext_resource type="PackedScene" uid="uid://c51qttt2xu4v1" path="res://run/hud/level_up_menu.tscn" id="41"]
 [ext_resource type="PackedScene" uid="uid://dehsye4i5ktkj" path="res://run/hud/small_card.tscn" id="42"]
+[ext_resource type="Script" uid="uid://xm58bxv4byc7" path="res://run/pickups/equipment_drop_field.gd" id="50"]
+[ext_resource type="PackedScene" uid="uid://bjm40n28bbvvl" path="res://run/pickups/equipment_drop.tscn" id="51"]
+[ext_resource type="Script" uid="uid://cjdwd8aeu5nfv" path="res://run/hud/equipment_toasts.gd" id="52"]
+[ext_resource type="PackedScene" uid="uid://c1b4qanmx4r8g" path="res://run/hud/equipment_toast.tscn" id="53"]
 
 [sub_resource type="Resource" id="revive_nova"]
 script = ExtResource("1")
@@ -83,6 +87,11 @@ script = ExtResource("12")
 
 [node name="Sounds" type="Node" parent="."]
 script = ExtResource("sounds")
+
+[node name="Drops" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("50")
+drop_scene = ExtResource("51")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 script = ExtResource("13")
@@ -264,6 +273,19 @@ mouse_filter = 2
 texture = ExtResource("16")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="EquipmentToasts" type="VBoxContainer" parent="Hud"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -310.0
+offset_top = 112.0
+offset_right = -20.0
+offset_bottom = 300.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("52")
+toast_scene = ExtResource("53")
 
 [node name="DebugLabel" type="Label" parent="Hud"]
 unique_name_in_owner = true

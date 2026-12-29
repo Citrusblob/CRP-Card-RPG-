@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://1311ci7nf2bu" path="res://assets/enemies/husk.svg" id="2"]
+[ext_resource type="Resource" uid="uid://suanyd6u8lny" path="res://data/equipment_drops/normal.tres" id="equipment_drops"]
 
 [resource]
 script = ExtResource("1")
@@ -13,3 +14,4 @@ radius = 17.0
 sprite_size = 46.0
 death_color = Color(0.498, 0.7608, 0.3529, 1)
 coin_chance = 0.5
+equipment_drops = ExtResource("equipment_drops")

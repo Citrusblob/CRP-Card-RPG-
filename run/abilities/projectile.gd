@@ -39,6 +39,7 @@ func tick(delta: float) -> bool:
 		_hits[enemy.serial] = true
 		if _effect.splash_radius > 0.0:
 			run.explode(position, _effect.splash_radius, _effect.damage, modulate)
+			run.equipment.on_impact(run, _effect, position)
 		else:
 			run.hit(enemy, _effect.damage, _velocity.normalized() * _effect.knockback)
 		if _hits.size() > _effect.pierce:

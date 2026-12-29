@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bc51gc7spjxm8"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://u0ewnl7j5t7d" path="res://assets/equipment/worn_boots.svg" id="3"]
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 3
+minimum = 0.01
+maximum = 0.025
+
+[resource]
+script = ExtResource("1")
+id = "worn_boots"
+display_name = "Worn Boots"
+slot = 4
+rarity = 0
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1")])

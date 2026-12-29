@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bsfkewam0d34o"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://dg83f08ifh631" path="res://assets/equipment/duelist_gloves.svg" id="3"]
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 1
+minimum = 0.025
+maximum = 0.035
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 2
+minimum = 0.01
+maximum = 0.03
+
+[resource]
+script = ExtResource("1")
+id = "duelist_gloves"
+display_name = "Duelist Gloves"
+slot = 2
+rarity = 1
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])

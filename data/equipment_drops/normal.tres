@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentDrops" format=3 uid="uid://suanyd6u8lny"]
+
+[ext_resource type="Script" uid="uid://dmc7r6cib6yt6" path="res://data_types/equipment_drops.gd" id="1"]
+[ext_resource type="Script" uid="uid://bro7m2056rpu6" path="res://data_types/pack_odds.gd" id="2"]
+
+[sub_resource type="Resource" id="odds"]
+script = ExtResource("2")
+common = 75.0
+rare = 20.0
+super_rare = 4.3
+mythic = 0.7
+
+[resource]
+script = ExtResource("1")
+odds = SubResource("odds")
