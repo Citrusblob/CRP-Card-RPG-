@@ -9,5 +9,4 @@ script = ExtResource("1")
 streams = Array[AudioStream]([ExtResource("2"), ExtResource("3")])
 volume_db = -14.0
 pitch_variation = 0.03
-max_voices = 3
-cooldown = 0.05
+cooldown = 0.08

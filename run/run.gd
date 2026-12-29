@@ -134,6 +134,7 @@ func choose_upgrade(id: String) -> void:
 		return
 	is_choosing = false
 	upgrades.upgrade(id)
+	Sfx.play(&"upgrade_choose")
 	pulse(player.position, 110.0, Color("7fd4ff"))
 	_offer_level_up()
 

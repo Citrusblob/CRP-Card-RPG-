@@ -15,6 +15,8 @@ func _ready() -> void:
 	_run.horde.enemy_hit.connect(func(_enemy: Enemy) -> void: Sfx.play(&"enemy_hit"))
 	_run.horde.enemy_died.connect(_on_enemy_died)
 	_run.coin_field.collected.connect(func(_value: int) -> void: Sfx.play(&"coin"))
+	_run.gem_field.collected.connect(func(_value: int) -> void: Sfx.play(&"gem_pickup"))
+	_run.level_up_offered.connect(func(_ids: Array[String]) -> void: Sfx.play(&"level_up"))
 
 
 func _on_card_played(card: CardData, is_echo: bool) -> void:

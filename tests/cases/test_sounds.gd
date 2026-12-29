@@ -66,18 +66,37 @@ func test_sound_files_are_clean() -> void:
 			check(source.get_length() < 2.0, "%s is %.1f s long" % [file, source.get_length()])
 
 
-func test_sounds_for_later_features_exist() -> void:
-	for sound_name: StringName in [&"gem_pickup", &"level_up", &"upgrade_choose", &"boulder",
-			&"inner_sight", &"healthy_sacrifice"] as Array[StringName]:
+func test_every_sound_of_the_list_exists() -> void:
+	for sound_name: StringName in [&"gem_pickup", &"level_up", &"upgrade_choose", &"pause"] as Array[StringName]:
 		check(Sfx.get_sound(sound_name) != null, sound_name)
 
 
 func test_every_card_makes_one_sound() -> void:
 	_listen()
+	check_equal(Game.cards.all.size(), 23, "cards")
 	for card: CardData in Game.cards.all:
+		check(card.cast_sound != null, "%s has no sound of its own" % card.id)
 		_forget()
 		Sfx.play_card(card)
 		check_equal(_heard.size(), 1, "sounds for %s" % card.id)
+		if card.cast_sound != null:
+			check(Sfx.get_sound_names().has(StringName(card.cast_sound.resource_path.get_file().get_basename())),
+					"%s uses a sound that Sfx knows" % card.id)
+
+
+## The boulder falls for 0.7 seconds. Its slam has to come at the end of the fall.
+func test_boulder_slams_when_it_lands() -> void:
+	var fall := (Game.cards.get_card("boulder").effects[0] as MeteorEffect).fall_time
+	var source := AudioStreamWAV.load_from_file("res://assets/sounds/boulder.wav")
+	var bytes := source.data
+	var peak := 0
+	var peak_at := 0
+	@warning_ignore("integer_division")
+	for i: int in bytes.size() / 2:
+		if absi(bytes.decode_s16(i * 2)) > peak:
+			peak = absi(bytes.decode_s16(i * 2))
+			peak_at = i
+	check_near(float(peak_at) / source.mix_rate, fall, 0.08, "time of the slam")
 
 
 func test_card_without_a_sound_uses_the_general_one() -> void:
@@ -129,6 +148,22 @@ func test_a_large_horde_stays_within_the_limits() -> void:
 	check(hits > 60 * 5 and hits < 60 * 16, "%d hit sounds in a minute" % hits)
 
 
+## A minute in which gems are collected in every frame.
+func test_many_gems_at_once_stay_quiet() -> void:
+	var limiter := VoiceLimiter.new()
+	var sound := Sfx.get_sound(&"gem_pickup")
+	var most := 0
+	var played := 0
+	for frame: int in 60 * 60:
+		var now := frame / 60.0
+		for gem: int in 10:
+			if limiter.try_start(sound, sound.streams[0].get_length(), now):
+				played += 1
+		most = maxi(most, limiter.active_count(now))
+	check(most <= 2, "%d gem sounds at once" % most)
+	check(played > 60 * 5 and played <= 60 * 13, "%d gem sounds in a minute" % played)
+
+
 func test_overlapping_sounds_go_through_a_limiter() -> void:
 	var bus := AudioServer.get_bus_index(Sfx.BUS)
 	check(bus > 0, "own bus")
@@ -166,6 +201,25 @@ func test_events_of_a_run() -> void:
 	_forget()
 	run.coin_field.collected.emit(1)
 	check_equal(_heard, [&"coin"] as Array[StringName], "coin")
+	_forget()
+	run.gem_field.collected.emit(1)
+	check_equal(_heard, [&"gem_pickup"] as Array[StringName], "gem")
+
+	run.experience.add(run.experience.needed())
+	run.step(1.0 / 60.0, Vector2.ZERO)
+	check(run.is_choosing, "level-up opens the choice")
+	check_equal(_heard, [&"gem_pickup", &"level_up"] as Array[StringName], "level-up")
+	_forget()
+	run.choose_upgrade(run.get_offered()[0])
+	check_equal(_heard, [&"upgrade_choose"] as Array[StringName], "upgrade")
+
+	var pause := run.get_node("Hud/PauseMenu") as PauseMenu
+	_forget()
+	pause.set_open(true)
+	check_equal(_heard, [&"pause"] as Array[StringName], "pause opens")
+	_forget()
+	pause.set_open(false)
+	check(_heard.is_empty(), "resuming is silent")
 
 	_forget()
 	run.player.vitals.add_shield(10.0, 5.0)
