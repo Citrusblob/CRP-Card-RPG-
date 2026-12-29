@@ -61,10 +61,11 @@ How cards that change drawing work together:
 
 ## Equipment
 
-Helm, chest, gloves, pants and boots. Bosses always drop one piece, other enemies
-drop one in 2,000 kills. The player walks over a piece to pick it up. It is saved
-right away, so it stays after a death. Equipment is changed in the main menu under
-**Equipment** and counts from the next run on.
+Helm, chest, gloves, pants and boots. Bosses always drop one piece, at least rare:
+55% rare, 32% super rare and 13% mythic. Other enemies drop one in 1,500 kills,
+with 75% common, 20% rare, 4.3% super rare and 0.7% mythic. The player walks over a
+piece to pick it up. It is saved right away, so it stays after a death. Equipment
+is changed in the main menu under **Equipment** and counts from the next run on.
 
 To add a piece, duplicate a file in `data/equipment/` and change it in the Inspector:
 

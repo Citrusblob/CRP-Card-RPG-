@@ -5,10 +5,10 @@
 
 [sub_resource type="Resource" id="odds"]
 script = ExtResource("2")
-common = 45.0
-rare = 35.0
-super_rare = 15.0
-mythic = 5.0
+common = 0.0
+rare = 55.0
+super_rare = 32.0
+mythic = 13.0
 
 [resource]
 script = ExtResource("1")

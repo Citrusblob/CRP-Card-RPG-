@@ -12,4 +12,5 @@ mythic = 0.7
 
 [resource]
 script = ExtResource("1")
+chance = 0.00066667
 odds = SubResource("odds")

@@ -2,8 +2,8 @@ class_name EquipmentDrops
 extends Resource
 ## How often an enemy drops an equipment piece, and how rare the piece is.
 
-## Chance per kill. 0.0005 = 0.05%, 1 = always.
-@export_range(0.0, 1.0, 0.0001) var chance: float = 0.0005
+## Chance per kill. 1/1500 ≈ 0.0667%, 1 = always.
+@export_range(0.0, 1.0, 0.0001) var chance: float = 0.00066667
 @export var odds: PackOdds
 
 
