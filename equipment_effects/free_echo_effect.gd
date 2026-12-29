@@ -1,7 +1,8 @@
 class_name FreeEchoEffect
 extends EquipmentEffect
 ## Some of the cards from the deck are echoed without using up an Echo Rune, and no
-## echo has a drawback.
+## echo of a card that delays the next draw has no drawback. Healthy Sacrifice still
+## costs max HP, and Inner Sight draws no extra card, when echoed.
 
 ## Every how many cards.
 @export_range(2, 20) var every: int = 8
@@ -21,8 +22,7 @@ func change_card(_run: Run, card: CardData, is_echo: bool) -> CardData:
 	for effect: CardEffect in card.effects:
 		if effect is DelayDrawEffect:
 			continue
-		if effect is SacrificeEffect:
-			effect = effect.duplicate()
-			(effect as SacrificeEffect).max_hp_cost = 0.0
+		if effect is DrawCardsEffect:
+			continue
 		effects.append(effect)
 	return card.with_effects(effects)

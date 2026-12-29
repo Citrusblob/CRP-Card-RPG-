@@ -90,8 +90,9 @@ How equipment adds up with everything else:
   from the total, down to 10.
 - **Damage taken**: the reduction applies before a shield and ends at 25%.
 - **Echoes**: an echo triggers equipment effects like a normal cast. The free echo of
-  Crown of Echoes uses no Echo Rune charge, and a card never gets two echoes. While the crown is worn, no echo has drawbacks, and Martyr's Heart
-  counts only the Healthy Sacrifices that were paid for. While the
+  Crown of Echoes uses no Echo Rune charge, and a card never gets two echoes. While the crown is worn, an echoed Boulder or Healthy Sacrifice does
+  not delay the next draw. An echoed Healthy Sacrifice still costs max HP, and an echoed Inner Sight draws no extra card. Martyr's Heart counts only
+  Healthy Sacrifices that were not echoes. While the
   crown is worn, no echo has drawbacks.
 - A card cast by equipment is not drawn. It uses no echo and stays in the deck.
 

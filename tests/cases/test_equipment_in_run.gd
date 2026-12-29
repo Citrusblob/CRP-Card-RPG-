@@ -197,7 +197,7 @@ func test_every_eighth_card_has_a_free_echo() -> void:
 	await end_run(run)
 
 
-func test_echoes_have_no_drawbacks_with_the_crown() -> void:
+func test_echoes_do_not_delay_draws_with_the_crown() -> void:
 	var run := _start(["crown_of_echoes"], {"mend": 5}, 0)
 	run.echo_charges = 2
 	var max_hp := run.player.vitals.max_hp
@@ -206,7 +206,7 @@ func test_echoes_have_no_drawbacks_with_the_crown() -> void:
 	_play(run, "boulder")
 	_wait(run, 1.5)
 	check_equal(_played.slice(2), PackedStringArray(["healthy_sacrifice*", "boulder*"]), "echoes")
-	check_near(max_hp - run.player.vitals.max_hp, 20.0, 0.001, "HP cost only once")
+	check_near(max_hp - run.player.vitals.max_hp, 40.0, 0.001, "the echoed sacrifice costs HP too")
 	check_near(interval - run.draw_interval(), 0.2, 0.001, "faster draws twice")
 	check_near(run.draw_delay, 1.5, 0.001, "delay only once")
 	await end_run(run)

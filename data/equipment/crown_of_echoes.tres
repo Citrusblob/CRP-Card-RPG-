@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
 every = 8
-description = "Every {every}th card is cast twice without an Echo Rune. Echoes have no drawbacks: Boulder does not delay and Healthy Sacrifice costs no HP."
+description = "Every {every}th card is cast twice without an Echo Rune. Echoes of Boulder and Healthy Sacrifice do not delay the next draw."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
