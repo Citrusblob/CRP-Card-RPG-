@@ -11,12 +11,16 @@ var _effect: ConeEffect
 var _age: float
 var _next_tick: float
 var _direction: Vector2 = Vector2.RIGHT
+## Extra cones fan out so an echo is a second cone, not a copy on the same line.
+var _fan_index: int = 0
+var _fan_count: int = 1
 
 
 func launch(effect: ConeEffect) -> void:
 	_effect = effect
 	_age = 0.0
 	_next_tick = 0.0
+	_count_fan()
 	_aim()
 	_update_look(0.0)
 
@@ -24,6 +28,7 @@ func launch(effect: ConeEffect) -> void:
 func tick(delta: float) -> bool:
 	_age += delta
 	position = run.player.position
+	_count_fan()
 	_aim()
 	var strength := clampf(minf(_age, _effect.duration - _age) / FADE_TIME, 0.0, 1.0)
 	_update_look(strength)
@@ -33,8 +38,21 @@ func tick(delta: float) -> bool:
 	return _age < _effect.duration
 
 
+func _count_fan() -> void:
+	_fan_index = 0
+	_fan_count = 0
+	for ability: Ability in run.get_abilities(_effect.scene):
+		if ability == self:
+			_fan_index = _fan_count
+		_fan_count += 1
+	_fan_count = maxi(_fan_count, 1)
+
+
 func _aim() -> void:
 	_direction = run.aim_direction(position)
+	if _fan_count > 1:
+		var spread := deg_to_rad(16.0)
+		_direction = _direction.rotated((_fan_index - (_fan_count - 1) * 0.5) * spread)
 	rotation = _direction.angle()
 
 

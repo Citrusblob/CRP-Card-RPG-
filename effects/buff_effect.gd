@@ -1,6 +1,7 @@
 class_name BuffEffect
 extends CardEffect
-## Gives the player a timed buff. Casting the card again refreshes it.
+## Gives the player a timed buff. Casting the card again refreshes it. An echo
+## stacks, so both copies count while they overlap.
 
 @export var stat: BuffTracker.Stat = BuffTracker.Stat.DAMAGE
 ## A share: 0.5 means 50%.
@@ -9,4 +10,4 @@ extends CardEffect
 
 
 func cast(run: Run, card: CardData) -> void:
-	run.player.buffs.add(card.id, stat, amount, duration)
+	run.player.buffs.add(card.id, stat, amount, duration, run.casting_echo)

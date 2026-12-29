@@ -10,5 +10,9 @@ extends CardEffect
 
 
 func cast(run: Run, _card: CardData) -> void:
-	var sentry := run.spawn(scene, run.player.position + Vector2(46, 18)) as Sentry
+	var existing := run.get_abilities(scene).size()
+	var offset := Vector2(46, 18)
+	if existing > 0:
+		offset += Vector2.from_angle(-0.7 + existing * 1.1) * 40.0
+	var sentry := run.spawn(scene, run.player.position + offset) as Sentry
 	sentry.launch(self)

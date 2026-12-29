@@ -9,6 +9,6 @@ extends CardEffect
 
 
 func cast(run: Run, card: CardData) -> void:
-	run.player.buffs.add(card.id, BuffTracker.Stat.THORNS, damage, duration)
+	run.player.buffs.add(card.id, BuffTracker.Stat.THORNS, damage, duration, run.casting_echo)
 	var mail := run.spawn(scene, run.player.position) as Thornmail
 	mail.launch(self)

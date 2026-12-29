@@ -35,7 +35,7 @@ func tick(delta: float) -> bool:
 
 func _affect(enemy: Enemy) -> void:
 	if _effect.slow > 0.0:
-		enemy.apply_slow(_effect.slow, _effect.slow_duration)
+		enemy.apply_slow(_effect.slow, _effect.slow_duration, run.casting_echo)
 	var push := (enemy.position - position).normalized() * _effect.knockback
 	run.hit(enemy, _effect.damage, push)
 
