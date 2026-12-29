@@ -13,6 +13,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Game="*res://autoload/game.gd"
+Sfx="*res://autoload/sfx.gd"
 Screens="*res://autoload/screens.tscn"
 
 [debug]

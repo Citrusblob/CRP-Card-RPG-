@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://bcg0mlf66rnrh"]
+
+[ext_resource type="Script" uid="uid://br6w33gb10owd" path="res://data_types/sound_data.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://co4wjq31x1het" path="res://assets/sounds/lightning.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+streams = Array[AudioStream]([ExtResource("2")])
+volume_db = -5.0

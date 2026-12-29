@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cea0ksj5wei17" path="res://run/abilities/nova.tscn" id="2"]
 [ext_resource type="Script" uid="uid://djgiknaam2k7i" path="res://run/run.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://b1g2tfe7eqhmn" path="res://ui/volume_control.tscn" id="volume"]
+[ext_resource type="Script" uid="uid://c7e1g8gfrckiy" path="res://run/run_sounds.gd" id="sounds"]
 [ext_resource type="PackedScene" uid="uid://btl0gdxosw5jj" path="res://run/abilities/blast.tscn" id="4"]
 [ext_resource type="Texture2D" uid="uid://dijjs1sql2f5i" path="res://assets/world/ground.svg" id="5"]
 [ext_resource type="Script" uid="uid://bbmjqew1x1kad" path="res://run/pickups/pickup_field.gd" id="6"]
@@ -78,6 +80,9 @@ unique_name_in_owner = true
 [node name="Fx" type="Node2D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("12")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("sounds")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 script = ExtResource("13")
@@ -430,6 +435,9 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 theme_type_variation = &"PrimaryButton"
 text = "Resume"
+
+[node name="VolumeControl" parent="Hud/PauseMenu/Center/Panel/Layout" instance=ExtResource("volume")]
+layout_mode = 2
 
 [node name="EndButton" type="Button" parent="Hud/PauseMenu/Center/Panel/Layout"]
 unique_name_in_owner = true

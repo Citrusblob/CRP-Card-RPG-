@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://do413bgra1204"]
+
+[ext_resource type="Script" uid="uid://br6w33gb10owd" path="res://data_types/sound_data.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dfok4xsns8wpq" path="res://assets/sounds/gem_pickup_1.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://dxmbmma25re10" path="res://assets/sounds/gem_pickup_2.wav" id="3"]
+
+[resource]
+script = ExtResource("1")
+streams = Array[AudioStream]([ExtResource("2"), ExtResource("3")])
+volume_db = -14.0
+pitch_variation = 0.03
+max_voices = 3
+cooldown = 0.05

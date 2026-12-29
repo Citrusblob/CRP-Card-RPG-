@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqp02ywrncwdd"]
 
 [ext_resource type="Script" uid="uid://bhqa0rb4xwinp" path="res://screens/main_menu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b1g2tfe7eqhmn" path="res://ui/volume_control.tscn" id="volume"]
 [ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://o3iyr8fq0nlb" path="res://ui/background.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://081s8qrfk4fq" path="res://assets/world/coin.svg" id="4"]
@@ -85,6 +86,9 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 48)
 text = "Quit"
+
+[node name="VolumeControl" parent="Layout/Menu" instance=ExtResource("volume")]
+layout_mode = 2
 
 [node name="StatsLabel" type="Label" parent="Layout/Menu"]
 unique_name_in_owner = true

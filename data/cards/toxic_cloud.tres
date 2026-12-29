@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b0fpiwtx6jnot"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://ccf8xsdksl3g4" path="res://data/sounds/poison.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://bcic7tx55dttv" path="res://run/abilities/poison_cloud.tscn" id="2"]
 [ext_resource type="Script" uid="uid://b6p80mcu2pamw" path="res://effects/cloud_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
@@ -31,5 +32,6 @@ rarity = 1
 description = "A cloud on the thickest crowd deals {damage} damage every {tick_interval} seconds for {duration} seconds."
 icon = ExtResource("5")
 tint = Color(0.2, 0.2863, 0.1216, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
 upgrades = Array[ExtResource("6_1oao3")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

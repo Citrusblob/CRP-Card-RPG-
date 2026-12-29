@@ -2,6 +2,12 @@ extends Control
 ## Sells booster packs and reveals their cards.
 
 const FLIP_DELAY := 0.12
+const REVEAL_SOUNDS: Dictionary[Rarity.Tier, StringName] = {
+	Rarity.Tier.COMMON: &"reveal_common",
+	Rarity.Tier.RARE: &"reveal_rare",
+	Rarity.Tier.SUPER_RARE: &"reveal_super_rare",
+	Rarity.Tier.MYTHIC: &"reveal_mythic",
+}
 
 @export var card_scene: PackedScene
 
@@ -55,6 +61,8 @@ func _open_pack() -> void:
 	if opened.is_empty():
 		return
 	_is_opening = true
+	Sfx.play(&"pack_buy")
+	Sfx.play(&"pack_open")
 	_refresh()
 	_message.text = ""
 	for child: Node in _cards.get_children():
@@ -74,6 +82,7 @@ func _open_pack() -> void:
 
 	var new_count := 0
 	for view: CardView in views:
+		Sfx.play(REVEAL_SOUNDS[view.card.rarity])
 		await view.flip_up()
 		if not owned_before.has(view.card.id):
 			view.set_badge("NEW")
