@@ -3,7 +3,7 @@ extends EquipmentEffect
 ## A card that throws a fan throws in all directions instead, with more projectiles.
 
 @export var card: CardData
-@export var count_multiplier: float = 2.0
+@export var count_multiplier: float = 1.5
 ## Text on the changed card.
 @export_multiline var card_description: String = ""
 

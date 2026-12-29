@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-pack_size = 4
+pack_size = 3
 card = ExtResource("5")
 card_description = "Summons {count} wolves that hunt until the run ends. Each bite deals {damage} damage."
 description = "Spirit Wolves stay until the run ends. Your pack holds up to {pack_size}, and new wolves replace the oldest."

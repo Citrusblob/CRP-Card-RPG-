@@ -6,10 +6,17 @@ extends EquipmentEffect
 
 @export var trigger: CardData
 @export var casts: CardData
+## Casts the second card on every nth cast of the trigger.
+@export_range(1, 10) var every: int = 1
+
+var _casts: int = 0
 
 
 func on_cast(run: Run, card: CardData, _is_echo: bool) -> void:
 	if card.id != trigger.id:
+		return
+	_casts += 1
+	if _casts % every != 0:
 		return
 	var second := run.upgrades.get_card(casts.id)
 	for effect: CardEffect in second.effects:

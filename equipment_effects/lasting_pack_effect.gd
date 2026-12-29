@@ -5,7 +5,7 @@ extends EquipmentEffect
 
 ## A card with a SummonEffect.
 @export var card: CardData
-@export var pack_size: int = 4
+@export var pack_size: int = 3
 ## Text on the changed card.
 @export_multiline var card_description: String = ""
 

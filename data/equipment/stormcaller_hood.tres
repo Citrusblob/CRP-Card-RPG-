@@ -9,9 +9,10 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
+every = 2
 trigger = ExtResource("5")
 casts = ExtResource("6")
-description = "War Cry also casts Chain Lightning, with the upgrades it has in this run."
+description = "Every {every} War Cries also casts Chain Lightning, with its upgrades from this run."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")

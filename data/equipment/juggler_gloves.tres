@@ -8,6 +8,7 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
+count_multiplier = 1.5
 card = ExtResource("5")
 card_description = "Throws {count} knives in all directions. Each deals {damage} damage and pierces {pierce} enemies."
 description = "Knife Fan throws {count_multiplier} times as many knives, in all directions."

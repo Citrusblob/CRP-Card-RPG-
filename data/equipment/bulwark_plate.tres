@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-multiplier = 3.0
+multiplier = 2.0
 description = "When a shield from Stone Ward absorbs a hit, everything close to you takes {multiplier} times the absorbed damage."
 
 [sub_resource type="Resource" id="stat_1"]
