@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dcq71b8iuddmy"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://b2umagt5qiddp" path="res://assets/equipment/martyrs_heart.svg" id="3"]
+[ext_resource type="Script" uid="uid://bvbucso0ve3k0" path="res://equipment_effects/sacrifice_power_effect.gd" id="4"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+description = "Each Healthy Sacrifice also gives you {damage_bonus%}% more damage until the run ends, up to {limit} times."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+minimum = 15.0
+maximum = 20.0
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 1
+minimum = 0.03
+maximum = 0.05
+
+[sub_resource type="Resource" id="stat_3"]
+script = ExtResource("2")
+type = 4
+minimum = 0.03
+maximum = 0.05
+
+[resource]
+script = ExtResource("1")
+id = "martyrs_heart"
+display_name = "Martyr's Heart"
+slot = 1
+rarity = 3
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2"), SubResource("stat_3")])
+effect = SubResource("effect")

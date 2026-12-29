@@ -51,7 +51,7 @@ func nearest_position(from: Vector2) -> Vector2:
 
 func tick(delta: float) -> void:
 	var player_position := run.player.position
-	var reach := run.balance.pickup_radius * run.balance.pickup_radius
+	var reach := run.pickup_radius() * run.pickup_radius()
 	for i: int in range(_active.size() - 1, -1, -1):
 		var pickup := _active[i]
 		if not pickup.attracted:

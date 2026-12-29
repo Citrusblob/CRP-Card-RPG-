@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://2b6ke0eruak2"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://vh88i3qbqvna" path="res://assets/equipment/juggler_gloves.svg" id="3"]
+[ext_resource type="Script" uid="uid://d4gcve14j8b1n" path="res://equipment_effects/full_circle_effect.gd" id="4"]
+[ext_resource type="Resource" uid="uid://btyhoe5r2wihh" path="res://data/cards/knife_fan.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+card = ExtResource("5")
+card_description = "Throws {count} knives in all directions. Each deals {damage} damage and pierces {pierce} enemies."
+description = "Knife Fan throws {count_multiplier} times as many knives, in all directions."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 1
+minimum = 0.05
+maximum = 0.07
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 2
+minimum = 0.03
+maximum = 0.05
+
+[resource]
+script = ExtResource("1")
+id = "juggler_gloves"
+display_name = "Juggler's Gloves"
+slot = 2
+rarity = 2
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])
+effect = SubResource("effect")

@@ -24,7 +24,7 @@ var _lifesteal_budget: float = 0.0
 
 func start(new_run: Run) -> void:
 	run = new_run
-	vitals = Vitals.new(run.balance.max_hp)
+	vitals = Vitals.new(run.balance.max_hp + run.equipment.stat(EquipmentStat.Type.MAX_HP))
 	_update_look(Vector2.ZERO)
 
 
@@ -36,7 +36,8 @@ func tick(delta: float, direction: Vector2) -> void:
 	_lifesteal_budget = minf(_lifesteal_budget + cap * delta, cap)
 	if direction != Vector2.ZERO:
 		facing = direction.normalized()
-	var speed := run.balance.move_speed * (1.0 + buffs.total(BuffTracker.Stat.MOVE_SPEED))
+	var speed := run.balance.move_speed * (1.0 + buffs.total(BuffTracker.Stat.MOVE_SPEED)
+			+ run.equipment.stat(EquipmentStat.Type.MOVE_SPEED))
 	position += direction.limit_length() * speed * delta
 	_shake = move_toward(_shake, 0.0, 28.0 * delta)
 	camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake))
@@ -46,8 +47,12 @@ func tick(delta: float, direction: Vector2) -> void:
 func take_hit(amount: float) -> void:
 	if buffs.total(BuffTracker.Stat.PHASE) > 0.0:
 		return
-	if not vitals.take_hit(amount, run.balance.hit_invulnerability):
+	var shield_before := vitals.shield
+	var reduced := amount * (1.0 - run.equipment.stat(EquipmentStat.Type.PROTECTION))
+	if not vitals.take_hit(reduced, run.balance.hit_invulnerability):
 		return
+	if vitals.shield < shield_before:
+		run.equipment.on_shield_hit(run, shield_before - vitals.shield)
 	shake(5.0)
 	damaged.emit()
 	if not vitals.is_dead():

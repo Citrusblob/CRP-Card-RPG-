@@ -5,6 +5,8 @@ extends RefCounted
 var time: float = 0.0
 var kills: int = 0
 var coins: int = 0
+## Pieces picked up in the run. They are already in the profile.
+var equipment: Array[EquipmentItem] = []
 var is_best_time: bool = false
 
 

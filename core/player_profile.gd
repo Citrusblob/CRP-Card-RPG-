@@ -1,12 +1,13 @@
 class_name PlayerProfile
 extends RefCounted
-## Everything that survives between runs: coins, collection, deck and records.
+## Everything that survives between runs: coins, cards, equipment and records.
 
 var coins: int = 0
 ## Copies owned per card id.
 var collection: Dictionary[String, int] = {}
 ## Copies in the deck per card id.
 var deck: Dictionary[String, int] = {}
+var equipment := EquipmentInventory.new()
 var best_time: float = 0.0
 var runs_played: int = 0
 var total_kills: int = 0
@@ -61,6 +62,7 @@ func to_dict() -> Dictionary:
 		"coins": coins,
 		"collection": collection,
 		"deck": deck,
+		"equipment": equipment.to_array(),
 		"best_time": best_time,
 		"runs_played": runs_played,
 		"total_kills": total_kills,
@@ -73,6 +75,7 @@ static func from_dict(data: Dictionary) -> PlayerProfile:
 	profile.coins = maxi(_to_int(data.get("coins")), 0)
 	profile.collection = _to_counts(data.get("collection"))
 	profile.deck = _to_counts(data.get("deck"))
+	profile.equipment = EquipmentInventory.from_variant(data.get("equipment"))
 	profile.best_time = maxf(_to_float(data.get("best_time")), 0.0)
 	profile.runs_played = _to_int(data.get("runs_played"))
 	profile.total_kills = _to_int(data.get("total_kills"))

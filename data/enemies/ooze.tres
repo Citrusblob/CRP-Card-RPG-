@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://ckuocfaqe1dv2" path="res://assets/enemies/ooze.svg" id="2"]
 [ext_resource type="Resource" uid="uid://bdcbenkwwx32" path="res://data/enemies/oozeling.tres" id="3"]
+[ext_resource type="Resource" uid="uid://suanyd6u8lny" path="res://data/equipment_drops/normal.tres" id="equipment_drops"]
 
 [resource]
 script = ExtResource("1")
@@ -19,3 +20,4 @@ xp = 2
 coin_chance = 0.5
 splits_into = ExtResource("3")
 split_count = 3
+equipment_drops = ExtResource("equipment_drops")

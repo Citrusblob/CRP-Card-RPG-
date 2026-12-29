@@ -6,6 +6,7 @@ const RUN := "res://run/run.tscn"
 const RESULTS := "res://screens/results.tscn"
 const SHOP := "res://screens/shop.tscn"
 const DECK_EDITOR := "res://screens/deck_editor.tscn"
+const EQUIPMENT := "res://screens/equipment.tscn"
 
 const FADE_TIME := 0.16
 

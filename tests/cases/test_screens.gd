@@ -2,8 +2,8 @@ extends TestCase
 
 
 func test_every_screen_opens() -> void:
-	for path: String in [Screens.MAIN_MENU, Screens.SHOP, Screens.DECK_EDITOR, Screens.RESULTS,
-			Screens.RUN]:
+	for path: String in [Screens.MAIN_MENU, Screens.SHOP, Screens.DECK_EDITOR, Screens.EQUIPMENT,
+			Screens.RESULTS, Screens.RUN]:
 		var screen := (load(path) as PackedScene).instantiate()
 		host.add_child(screen)
 		for frame: int in 3:

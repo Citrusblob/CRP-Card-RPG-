@@ -37,9 +37,11 @@ func new_profile() -> PlayerProfile:
 
 
 ## A run that only moves when the test calls step().
-func start_run(deck: Dictionary[String, int]) -> Run:
+func start_run(deck: Dictionary[String, int], equipment: Array[EquipmentItem] = []) -> Run:
 	var run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
 	run.deck_override = deck
+	if not equipment.is_empty():
+		run.equipment = RunEquipment.new(equipment, Game.equipment_rules)
 	run.leave_when_finished = false
 	host.add_child(run)
 	# Has to come after add_child(), because _ready() turns processing on.
@@ -51,3 +53,10 @@ func start_run(deck: Dictionary[String, int]) -> Run:
 func end_run(run: Run) -> void:
 	run.queue_free()
 	await host.get_tree().process_frame
+
+
+## A piece on which every stat has the same roll, from 0 to 100.
+func make_item(id: String, roll: int) -> EquipmentItem:
+	var item := EquipmentItem.roll(Game.equipment.get_piece(id), seeded_rng())
+	item.rolls.fill(roll)
+	return item

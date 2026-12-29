@@ -7,6 +7,7 @@ signal card_played(card: CardData, is_echo: bool)
 signal boss_spawned(data: EnemyData)
 ## The run stands still until choose_upgrade() is called with one of the ids.
 signal level_up_offered(ids: Array[String])
+signal equipment_found(item: EquipmentItem)
 signal finished(summary: RunSummary)
 
 ## Longer frames are cut to this, so a stutter slows the game down instead of
@@ -21,11 +22,15 @@ const DEATH_PAUSE := 1.4
 
 ## Tests can set this before the run enters the tree. Empty = the saved deck.
 var deck_override: Dictionary[String, int] = {}
+## The same for equipment. Null = the pieces worn in the profile.
+var equipment: RunEquipment
 
 var rng := RandomNumberGenerator.new()
 var pile: DrawPile
 var experience: Experience
 var upgrades: RunUpgrades
+## Pieces picked up so far.
+var found_equipment: Array[EquipmentItem] = []
 var elapsed: float = 0.0
 var kills: int = 0
 var coins: int = 0
@@ -42,6 +47,8 @@ var is_choosing: bool = false
 var _offered: Array[String] = []
 var _draw_seconds_saved: float = 0.0
 var _director: WaveDirector
+## Apart from rng, so drops do not change how a seeded run plays out.
+var _drop_rng := RandomNumberGenerator.new()
 var _abilities: Array[Ability] = []
 var _ability_pools: Dictionary[PackedScene, Array] = {}
 var _echoes: Array[CardData] = []
@@ -53,6 +60,7 @@ var _echo_timer: float = 0.0
 @onready var horde: Horde = %Horde
 @onready var coin_field: PickupField = %Coins
 @onready var gem_field: PickupField = %Gems
+@onready var drop_field: EquipmentDropField = %Drops
 @onready var fx: Fx = %Fx
 @onready var _ground: Sprite2D = %Ground
 @onready var _ability_layer: Node2D = %Abilities
@@ -62,17 +70,21 @@ func _ready() -> void:
 	pile = DrawPile.new(Game.profile.deck if deck_override.is_empty() else deck_override, rng)
 	experience = Experience.new(balance)
 	upgrades = RunUpgrades.new(Game.cards)
+	if equipment == null:
+		equipment = RunEquipment.new(Game.profile.equipment.worn(), Game.equipment_rules)
 	_director = WaveDirector.new(waves, rng)
 	draw_timer = balance.first_draw_delay
 	horde.run = self
 	coin_field.run = self
 	gem_field.run = self
+	drop_field.run = self
 	player.start(self)
 	player.died.connect(finish)
 	player.revived.connect(_on_player_revived)
 	horde.enemy_died.connect(_on_enemy_died)
 	coin_field.collected.connect(func(value: int) -> void: coins += value)
 	gem_field.collected.connect(func(value: int) -> void: experience.add(value))
+	drop_field.collected.connect(_on_equipment_collected)
 
 
 func _process(delta: float) -> void:
@@ -100,8 +112,10 @@ func step(delta: float, move: Vector2) -> void:
 		return
 	_tick_cards(delta)
 	_tick_abilities(delta)
+	equipment.tick(self, delta)
 	coin_field.tick(delta)
 	gem_field.tick(delta)
+	drop_field.tick(delta)
 	fx.tick(delta)
 	_offer_level_up()
 
@@ -115,6 +129,7 @@ func finish() -> void:
 	summary.time = elapsed
 	summary.kills = kills
 	summary.coins = coins
+	summary.equipment = found_equipment
 	Game.finish_run(summary)
 	finished.emit(summary)
 	if leave_when_finished:
@@ -141,20 +156,22 @@ func choose_upgrade(id: String) -> void:
 ## An echo is a second full cast, with the drawbacks of the card. It is not a card
 ## from the deck, so it is never echoed again and no copy leaves the deck for it.
 func play_card(card: CardData, is_echo: bool = false) -> void:
+	card = equipment.change_card(self, card, is_echo)
 	card_played.emit(card, is_echo)
 	# Before the effects, because they can play further cards.
-	if not is_echo and echo_charges > 0 and not _is_echo_card(card):
-		echo_charges -= 1
+	if not is_echo and not _is_echo_card(card) and _takes_echo():
 		if _echoes.is_empty():
 			_echo_timer = balance.echo_delay
 		_echoes.append(card)
 	for effect: CardEffect in card.effects:
 		effect.cast(self, card)
+	equipment.on_cast(self, card, is_echo)
 
 
-## Seconds between timed draws.
+## Seconds between timed draws. The time saved by equipment and by cards is added up.
 func draw_interval() -> float:
-	return maxf(balance.draw_interval - _draw_seconds_saved, balance.min_draw_interval)
+	var saved := _draw_seconds_saved + equipment.stat(EquipmentStat.Type.DRAW_TIME)
+	return maxf(balance.draw_interval - saved, balance.min_draw_interval)
 
 
 ## Makes timed draws faster until the run ends. Includes the current wait.
@@ -209,6 +226,7 @@ func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void
 ## Applies to all damage the player deals. The bonuses are added up.
 func damage_multiplier() -> float:
 	var multiplier := 1.0 + player.buffs.total(BuffTracker.Stat.DAMAGE)
+	multiplier += equipment.stat(EquipmentStat.Type.DAMAGE) + equipment.bonus_damage
 	if horde.is_frozen():
 		multiplier += horde.frozen_bonus_damage
 	return multiplier
@@ -231,6 +249,18 @@ func pulse(at: Vector2, radius: float, color: Color) -> void:
 func aim_direction(from: Vector2) -> Vector2:
 	var target := horde.nearest(from, balance.targeting_range)
 	return from.direction_to(target.position) if target != null else player.facing
+
+
+## Coins and XP gems closer than this fly to the player.
+func pickup_radius() -> float:
+	return balance.pickup_radius * (1.0 + equipment.stat(EquipmentStat.Type.PICKUP_RANGE))
+
+
+## Active abilities made from a scene, the oldest first.
+func get_abilities(scene: PackedScene) -> Array[Ability]:
+	var pool: Array = _ability_pools.get(scene, [])
+	return _abilities.filter(func(ability: Ability) -> bool:
+		return is_same(ability.get_meta(&"pool"), pool))
 
 
 func shake(strength: float) -> void:
@@ -300,6 +330,16 @@ func _spawn_enemies(delta: float) -> void:
 			boss_spawned.emit(data)
 
 
+## An echo from equipment comes first, so it does not use up a charge.
+func _takes_echo() -> bool:
+	if equipment.gives_echo(self):
+		return true
+	if echo_charges == 0:
+		return false
+	echo_charges -= 1
+	return true
+
+
 func _is_echo_card(card: CardData) -> bool:
 	return card.effects.any(func(effect: CardEffect) -> bool: return effect is EchoEffect)
 
@@ -315,10 +355,21 @@ func _on_enemy_died(enemy: Enemy) -> void:
 			var offset := Vector2.from_angle(rng.randf() * TAU) * enemy.radius * rng.randf()
 			var value := maxi(roundi(float(data.coin_value) / data.coin_count), 1)
 			coin_field.drop(value, enemy.position + offset)
+	equipment.on_enemy_died(self, enemy)
+	if data.equipment_drops != null:
+		var item := data.equipment_drops.roll(Game.equipment, _drop_rng)
+		if item != null:
+			drop_field.drop(item, enemy.position)
 	if data.splits_into != null:
 		for i: int in data.split_count:
 			var offset := Vector2.from_angle(TAU * i / data.split_count) * enemy.radius
 			horde.spawn(data.splits_into, enemy.position + offset)
+
+
+func _on_equipment_collected(item: EquipmentItem) -> void:
+	found_equipment.append(item)
+	Game.collect_equipment(item)
+	equipment_found.emit(item)
 
 
 func _on_player_revived() -> void:

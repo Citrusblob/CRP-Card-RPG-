@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://bn5lrbxdnsfxc"]
+
+[ext_resource type="Script" uid="uid://bmd48tm48cex5" path="res://screens/equipment.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://br7dolx2xtvbp" path="res://ui/equipment_tile.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bhngvpta7jwtp" path="res://ui/equipment_slot_row.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://o3iyr8fq0nlb" path="res://ui/background.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://081s8qrfk4fq" path="res://assets/world/coin.svg" id="5"]
+
+[node name="Equipment" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+tile_scene = ExtResource("2")
+row_scene = ExtResource("3")
+
+[node name="Background" parent="." instance=ExtResource("4")]
+layout_mode = 1
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = -18.0
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="Title" type="Label" parent="Page/Header"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Equipment"
+
+[node name="Message" type="Label" parent="Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.949, 0.7569, 0.3059, 1)
+horizontal_alignment = 1
+
+[node name="CoinRow" type="HBoxContainer" parent="Page/Header"]
+layout_mode = 2
+
+[node name="CoinIcon" type="TextureRect" parent="Page/Header/CoinRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="Page/Header/CoinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "0"
+
+[node name="Content" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="WornPanel" type="PanelContainer" parent="Page/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(350, 0)
+
+[node name="Layout" type="VBoxContainer" parent="Page/Content/WornPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WornTitle" type="Label" parent="Page/Content/WornPanel/Layout"]
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "Worn"
+
+[node name="Slots" type="VBoxContainer" parent="Page/Content/WornPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TotalsTitle" type="Label" parent="Page/Content/WornPanel/Layout"]
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "At the start of a run"
+
+[node name="Totals" type="GridContainer" parent="Page/Content/WornPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 1
+columns = 3
+
+[node name="InventoryPanel" type="PanelContainer" parent="Page/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Layout" type="VBoxContainer" parent="Page/Content/InventoryPanel"]
+layout_mode = 2
+
+[node name="Filters" type="HBoxContainer" parent="Page/Content/InventoryPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Empty" type="Label" parent="Page/Content/InventoryPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+size_flags_vertical = 3
+theme_type_variation = &"MutedLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Page/Content/InventoryPanel/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Page/Content/InventoryPanel/Layout/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Grid" type="HFlowContainer" parent="Page/Content/InventoryPanel/Layout/Scroll/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 16
+
+[node name="DetailPanel" type="PanelContainer" parent="Page/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(350, 0)
+
+[node name="NothingSelected" type="Label" parent="Page/Content/DetailPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Select a piece to compare it with what you wear."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="Page/Content/DetailPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Heading" type="HBoxContainer" parent="Page/Content/DetailPanel/Details"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DetailTile" parent="Page/Content/DetailPanel/Details/Heading" instance=ExtResource("2")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_filter = 2
+
+[node name="Text" type="VBoxContainer" parent="Page/Content/DetailPanel/Details/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="DetailName" type="Label" parent="Page/Content/DetailPanel/Details/Heading/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "Leather Cap"
+autowrap_mode = 2
+
+[node name="DetailKind" type="Label" parent="Page/Content/DetailPanel/Details/Heading/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 13
+text = "Helm, common"
+
+[node name="CompareTitle" type="Label" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Compared with"
+autowrap_mode = 2
+
+[node name="Comparison" type="GridContainer" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="EffectTitle" type="Label" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+theme_override_font_sizes/font_size = 17
+text = "Special effect"
+
+[node name="Effect" type="Label" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+
+[node name="WornEffect" type="Label" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4784, 0.4196, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="Spacer" type="Control" parent="Page/Content/DetailPanel/Details"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EquipButton" type="Button" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+theme_type_variation = &"PrimaryButton"
+text = "Equip"
+
+[node name="SellButton" type="Button" parent="Page/Content/DetailPanel/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Sell for 5 coins"

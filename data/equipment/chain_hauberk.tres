@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dh3xl7guvrahe"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://bb868rwk78n3b" path="res://assets/equipment/chain_hauberk.svg" id="3"]
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+minimum = 9.0
+maximum = 14.0
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 4
+minimum = 0.02
+maximum = 0.03
+
+[resource]
+script = ExtResource("1")
+id = "chain_hauberk"
+display_name = "Chain Hauberk"
+slot = 1
+rarity = 1
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])

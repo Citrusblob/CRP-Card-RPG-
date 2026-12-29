@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bok561kv87k2h"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://d2j2tb58vnhev" path="res://assets/equipment/ranger_leggings.svg" id="3"]
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 4
+minimum = 0.03
+maximum = 0.05
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+maximum = 8.0
+
+[resource]
+script = ExtResource("1")
+id = "ranger_leggings"
+display_name = "Ranger Leggings"
+slot = 3
+rarity = 1
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])

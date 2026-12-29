@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bc3qoeem2hq6f"]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://cmjofwbpd0sb7" path="res://assets/equipment/bulwark_plate.svg" id="3"]
+[ext_resource type="Script" uid="uid://juslevfp7npb" path="res://equipment_effects/shield_burst_effect.gd" id="4"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+description = "When a shield from Stone Ward absorbs a hit, everything close to you takes {multiplier} times the absorbed damage."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+minimum = 12.0
+maximum = 17.0
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 4
+minimum = 0.03
+maximum = 0.04
+
+[resource]
+script = ExtResource("1")
+id = "bulwark_plate"
+display_name = "Bulwark Plate"
+slot = 1
+rarity = 2
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])
+effect = SubResource("effect")

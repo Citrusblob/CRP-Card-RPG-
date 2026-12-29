@@ -63,6 +63,16 @@ func upgraded(level: int) -> CardData:
 	return card
 
 
+## A copy with other effects, for things that change how a card works.
+func with_effects(new_effects: Array[CardEffect], new_description: String = "") -> CardData:
+	var card := duplicate() as CardData
+	card.upgrade_level = upgrade_level
+	card.effects = new_effects
+	if not new_description.is_empty():
+		card.description = new_description
+	return card
+
+
 ## What changes between two upgrade levels, for example "Damage 16 → 20".
 func describe_upgrade(from_level: int, to_level: int) -> PackedStringArray:
 	var lines := PackedStringArray()

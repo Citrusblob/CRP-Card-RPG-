@@ -24,6 +24,9 @@ enum Behavior {
 ## Value of the XP gem it drops. 0 = no gem.
 @export var xp: int = 1
 
+## Empty = it never drops equipment.
+@export var equipment_drops: EquipmentDrops
+
 @export_group("Coins")
 @export_range(0.0, 1.0) var coin_chance: float = 0.3
 @export var coin_value: int = 1
