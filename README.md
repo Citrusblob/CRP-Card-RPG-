@@ -59,6 +59,41 @@ How cards that change drawing work together:
 - Maximum HP never drops below 10, and timed draws never come faster than 1 second.
   All three limits are in `data/game_balance.tres`.
 
+## Equipment
+
+Helm, chest, gloves, pants and boots. Bosses always drop one piece, other enemies
+drop one in 2,000 kills. The player walks over a piece to pick it up. It is saved
+right away, so it stays after a death. Equipment is changed in the main menu under
+**Equipment** and counts from the next run on.
+
+To add a piece, duplicate a file in `data/equipment/` and change it in the Inspector:
+
+- **Id**: unique, and never changed later, because saves refer to it. Use the file name.
+- **Slot**, **Rarity**, **Display Name** and **Icon**.
+- **Stats**: each has a type and a range. Every piece that drops rolls its own values.
+  A save keeps the roll as a percentage of the range, so a changed range also applies
+  to pieces that were already found.
+- **Effect**: a special effect with its numbers. `{damage}` in its description shows a
+  number, as on cards.
+
+Change the expected piece counts in `tests/cases/test_equipment.gd`. For a new kind of
+effect, add a script to `equipment_effects/` that extends `EquipmentEffect` and
+overrides the hooks it needs, such as `on_cast()` or `on_enemy_died()`.
+
+How equipment adds up with everything else:
+
+- **Damage**: the card's number with its upgrades, times 1 plus all bonuses added
+  together: equipment, Martyr's Heart, War Cry and Stasis.
+- **Time between draws**: 2 seconds, minus Healthy Sacrifice, minus equipment.
+  Equipment takes off 0.3 seconds at most, and the limit of 1 second always holds.
+- **Maximum HP**: equipment adds to it at the start of the run. Healthy Sacrifice takes
+  from the total, down to 10.
+- **Damage taken**: the reduction applies before a shield and ends at 25%.
+- **Echoes**: an echo triggers equipment effects like a normal cast. The free echo of
+  Crown of Echoes uses no Echo Rune charge, and a card never gets two echoes. While the
+  crown is worn, no echo has drawbacks.
+- A card cast by equipment is not drawn. It uses no echo and stays in the deck.
+
 ## Change the balance
 
 | File | Contents |
@@ -67,6 +102,8 @@ How cards that change drawing work together:
 | `data/wave_table.tres` | Which enemies spawn when, spawn rate, growth, bosses |
 | `data/enemies/*.tres` | HP, speed, damage, XP and coins per enemy |
 | `data/deck_rules.tres` | Deck size, copy limit, starter deck |
+| `data/equipment_drops/*.tres` | Drop chance and rarity odds for bosses and other enemies |
+| `data/equipment_rules.tres` | Limits for equipment stats, selling prices |
 | `data/packs/standard_pack.tres` | Pack price and rarity odds. The shop shows these odds. |
 
 ## Tests
@@ -82,18 +119,20 @@ open `tests/test_runner.tscn` and press **F6**. Tests use their own save file.
 Two more tools in the same folder:
 
 - `res://tests/simulate_runs.tscn` lets a bot play whole runs and prints survival
-  time, coins and levels. Useful after a balance change.
+  time, coins and levels. Useful after a balance change. Add `-- worn` to compare runs
+  without equipment and with a full set of each rarity.
 - `res://tests/benchmark.tscn` keeps 600 enemies and 500 pickups on the field while
-  all cards are cast, and prints frame times.
+  all cards are cast and all equipment effects are active, and prints frame times.
 
 ## Structure
 
 | Folder | Contents |
 | --- | --- |
-| `data/` | Cards, enemies and balance as `.tres` files |
+| `data/` | Cards, equipment, enemies and balance as `.tres` files |
 | `data_types/` | The Resource scripts behind those files |
-| `core/` | Deck, XP, upgrades, packs, profile, saving, waves. No scene nodes, covered by tests. |
+| `core/` | Deck, XP, upgrades, packs, equipment, profile, saving, waves. No scene nodes, covered by tests. |
 | `effects/` | What cards do |
+| `equipment_effects/` | What super rare and mythic equipment does |
 | `run/` | The run: player, horde, abilities, pickups, HUD |
 | `screens/`, `ui/` | Menu, shop, deck editor, results, and shared UI |
 | `autoload/` | `Game` holds data and profile, `Screens` switches scenes |

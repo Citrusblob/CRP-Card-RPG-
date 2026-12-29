@@ -34,6 +34,7 @@ func _ready() -> void:
 	_earned_label.text = "+%d" % summary.coins
 	_show_found(summary.equipment)
 	_again_button.grab_focus()
+	Sfx.play(&"results_record" if summary.is_best_time else &"results")
 	var before := Game.profile.coins - summary.coins
 	create_tween().tween_method(_show_total, before, Game.profile.coins, 0.8).set_delay(0.3)
 	_show_total(before)

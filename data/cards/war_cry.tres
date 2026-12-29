@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bkox1u8x45dag"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://d4aear2w2ndjd" path="res://data/sounds/war_cry.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://cea0ksj5wei17" path="res://run/abilities/nova.tscn" id="2"]
 [ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="4"]
@@ -43,5 +44,6 @@ rarity = 1
 description = "Throws enemies back. You deal {amount%}% more damage for {duration} seconds."
 icon = ExtResource("6")
 tint = Color(0.3608, 0.2078, 0.1255, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("5")]([SubResource("effect_1"), SubResource("effect_2")])
 upgrades = Array[ExtResource("7_xwwj3")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

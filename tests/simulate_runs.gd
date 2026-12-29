@@ -2,25 +2,37 @@ extends Node
 ## Plays whole runs with a simple bot and prints how long they last and what
 ## they earn. Use it after changing balance numbers or adding a card:
 ## godot --headless --path . res://tests/simulate_runs.tscn
-## Add "-- strong" to the end to play only the decks with "strong" in the name.
+## Add "-- strong" to the end to play only the decks with "strong" in the name,
+## and a number after that to play more runs per deck: "-- strong 40".
+## "-- worn" plays the comparison of equipment sets, with average rolls.
 
 const RUN_SCENE := preload("res://run/run.tscn")
 const STEP := 1.0 / 30.0
-const RUNS := 16
 const TIME_LIMIT := 900.0
+const STRONG: Dictionary[String, int] = {"chain_lightning": 1, "gravity_well": 1,
+		"orbit_blades": 1, "spirit_wolves": 1, "toxic_cloud": 1, "war_cry": 1, "crimson_pact": 1,
+		"echo_rune": 1, "meteor_storm": 1, "stasis": 1, "phoenix_soul": 1, "solar_beam": 1}
+
+var _runs := 16
+var _filter := ""
 
 
 func _ready() -> void:
-	Game.use_store(SaveStore.new("user://simulation_save.json"))
-	print("deck          time (min / median / max)   median kills   median coins   median level")
+	var arguments := OS.get_cmdline_user_args()
+	if arguments.size() > 0:
+		_filter = arguments[0]
+	if arguments.size() > 1:
+		_runs = maxi(arguments[1].to_int(), 1)
+	# One file per process, so several can run at the same time.
+	var save_path := "user://simulation_save_%d.json" % OS.get_process_id()
+	Game.use_store(SaveStore.new(save_path))
+	print("deck                       time (min / median / max)   median kills   median coins   median level")
 	_report("starter", Game.deck_rules.starter_counts())
 	# Named one by one, so the results stay comparable when cards are added.
 	_report("mixed", _one_of_each(["ember_bolt", "frost_nova", "knife_fan", "mend", "quickstep",
 			"returning_axe", "spike_trap", "stone_ward", "chain_lightning", "gravity_well",
 			"orbit_blades", "spirit_wolves", "toxic_cloud", "war_cry"]))
-	_report("strong", _one_of_each(["chain_lightning", "gravity_well", "orbit_blades",
-			"spirit_wolves", "toxic_cloud", "war_cry", "crimson_pact", "echo_rune", "meteor_storm",
-			"stasis", "phoenix_soul", "solar_beam"]))
+	_report("strong", STRONG)
 	_report("new cards", _one_of_each(["ember_bolt", "chain_lightning", "orbit_blades",
 			"spirit_wolves", "meteor_storm", "solar_beam", "echo_rune", "boulder", "inner_sight",
 			"healthy_sacrifice"]))
@@ -33,8 +45,25 @@ func _ready() -> void:
 	_report("5+5 mythic", {"solar_beam": 5, "phoenix_soul": 5})
 	_report("5+5 sight", {"solar_beam": 5, "inner_sight": 5})
 	_report("5+5 sacrifice", {"solar_beam": 5, "healthy_sacrifice": 5})
-	DirAccess.remove_absolute("user://simulation_save.json")
+	_compare_equipment("starter", Game.deck_rules.starter_counts())
+	_compare_equipment("strong", STRONG)
+	_compare_equipment("wolves", _five_of("spirit_wolves"))
+	_compare_equipment("boulder", _five_of("boulder"))
+	_compare_equipment("sacrifice", {"solar_beam": 5, "healthy_sacrifice": 5})
+	DirAccess.remove_absolute(save_path)
 	get_tree().quit()
+
+
+## The same runs without equipment and with a full set of each kind.
+func _compare_equipment(title: String, deck: Dictionary[String, int]) -> void:
+	_report(title + ", nothing worn", deck)
+	for tier: Rarity.Tier in Rarity.TIERS:
+		var items: Array[EquipmentItem] = []
+		for piece: EquipmentData in Game.equipment.with_rarity(tier):
+			var item := EquipmentItem.roll(piece, RandomNumberGenerator.new())
+			item.rolls.fill(50)
+			items.append(item)
+		_report("%s, %s worn" % [title, Rarity.label(tier).to_lower()], deck, items)
 
 
 func _one_of_each(ids: Array[String]) -> Dictionary[String, int]:
@@ -50,17 +79,18 @@ func _five_of(id: String) -> Dictionary[String, int]:
 	return deck
 
 
-func _report(title: String, deck: Dictionary[String, int]) -> void:
-	var filter := OS.get_cmdline_user_args()
-	if not filter.is_empty() and not title.contains(filter[0]):
+func _report(title: String, deck: Dictionary[String, int],
+		worn: Array[EquipmentItem] = []) -> void:
+	if not title.contains(_filter):
 		return
 	var times: Array[float] = []
 	var kills: Array[int] = []
 	var coins: Array[int] = []
 	var levels: Array[int] = []
-	for i: int in RUNS:
+	for i: int in _runs:
 		var run := RUN_SCENE.instantiate() as Run
 		run.deck_override = deck
+		run.equipment = RunEquipment.new(worn, Game.equipment_rules)
 		run.leave_when_finished = false
 		run.rng.seed = i + 1
 		add_child(run)
@@ -85,8 +115,8 @@ func _report(title: String, deck: Dictionary[String, int]) -> void:
 	coins.sort()
 	levels.sort()
 	@warning_ignore("integer_division")
-	var middle := RUNS / 2
-	print("%-13s %s / %s / %s %20d %14d %14d" % [title, RunSummary.format_time(times[0]),
+	var middle := _runs / 2
+	print("%-26s %s / %s / %s %20d %14d %14d" % [title, RunSummary.format_time(times[0]),
 			RunSummary.format_time(times[middle]), RunSummary.format_time(times[-1]),
 			kills[middle], coins[middle], levels[middle]])
 

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://can3jvxfrjn5t"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://mvsyjssnagu3" path="res://data/sounds/trap.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://bhpxwxon6qm7k" path="res://run/abilities/mine.tscn" id="2"]
 [ext_resource type="Script" uid="uid://dle374wel1iad" path="res://effects/mine_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
@@ -30,5 +31,6 @@ display_name = "Spike Trap"
 description = "Scatters {count} mines. Each explodes for {damage} damage when stepped on."
 icon = ExtResource("5")
 tint = Color(0.2902, 0.1961, 0.149, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
 upgrades = Array[ExtResource("6_tpar6")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

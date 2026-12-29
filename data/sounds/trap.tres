@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://mvsyjssnagu3"]
+
+[ext_resource type="Script" uid="uid://br6w33gb10owd" path="res://data_types/sound_data.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://b5gnlvikoa2rd" path="res://assets/sounds/trap.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+streams = Array[AudioStream]([ExtResource("2")])
+volume_db = -5.0

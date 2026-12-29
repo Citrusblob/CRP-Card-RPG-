@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://x5nbntpgw678"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cqaynt7drmyqg" path="res://data/sounds/dash.tres" id="sound"]
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="2"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://ciqkkgm8y71ai" path="res://assets/cards/quickstep.svg" id="4"]
@@ -39,5 +40,6 @@ display_name = "Quickstep"
 description = "Move {amount%}% faster and take no damage for {duration} seconds."
 icon = ExtResource("4")
 tint = Color(0.1098, 0.2902, 0.3216, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("3")]([SubResource("effect_1"), SubResource("effect_2")])
 upgrades = Array[ExtResource("5_ylti5")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

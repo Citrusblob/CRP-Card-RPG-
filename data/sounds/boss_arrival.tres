@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://cswdxvb761n4s"]
+
+[ext_resource type="Script" uid="uid://br6w33gb10owd" path="res://data_types/sound_data.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cklbdc51qtaes" path="res://assets/sounds/boss_arrival.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+streams = Array[AudioStream]([ExtResource("2")])
+volume_db = 0.0
+pitch_variation = 0.0
+max_voices = 1
+cooldown = 0.5
+important = true

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://32lli5u1hml8"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dpbos3mb7q4ut" path="res://data/sounds/heal.tres" id="sound"]
 [ext_resource type="Script" uid="uid://bw7apne23piok" path="res://effects/heal_effect.gd" id="2"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://ygb585v51mwn" path="res://assets/cards/mend.svg" id="4"]
@@ -23,5 +24,6 @@ display_name = "Mend"
 description = "Restores {amount} HP."
 icon = ExtResource("4")
 tint = Color(0.1137, 0.2902, 0.2039, 1)
+cast_sound = ExtResource("sound")
 effects = Array[ExtResource("3")]([SubResource("effect_1")])
 upgrades = Array[ExtResource("5_1udl5")]([SubResource("upgrade_1")])

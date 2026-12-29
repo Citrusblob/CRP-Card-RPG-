@@ -1,6 +1,7 @@
 extends Node
 ## Keeps a full horde and a full field of gems and coins alive while every card is
-## cast at its highest upgrade level, and prints frame times.
+## cast at its highest upgrade level with every special effect of equipment active,
+## and prints frame times. Add "-- plain" to leave out the equipment.
 ## godot --path . res://tests/benchmark.tscn       (add --headless for scripts only)
 
 const RUN_SCENE := preload("res://run/run.tscn")
@@ -19,6 +20,12 @@ func _ready() -> void:
 	for card: CardData in Game.cards.all:
 		_run.deck_override[card.id] = 1
 	_run.leave_when_finished = false
+	if not OS.get_cmdline_user_args().has("plain"):
+		var worn: Array[EquipmentItem] = []
+		for piece: EquipmentData in Game.equipment.all:
+			if piece.effect != null:
+				worn.append(EquipmentItem.roll(piece, RandomNumberGenerator.new()))
+		_run.equipment = RunEquipment.new(worn, Game.equipment_rules)
 	add_child(_run)
 	# Has to come after add_child(), because _ready() turns processing on.
 	_run.set_process(false)

@@ -13,6 +13,8 @@ extends Resource
 @export var icon: Texture2D
 ## Background colour of the card art.
 @export var tint: Color = Color("3a4356")
+## From res://data/sounds/. Empty = a general sound.
+@export var cast_sound: SoundData
 ## Effects are cast in order, all at once.
 @export var effects: Array[CardEffect] = []
 ## The played copy leaves the deck until the run ends.
