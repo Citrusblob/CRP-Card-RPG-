@@ -7,23 +7,25 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
+every = 6
 description = "Every {every}th card is cast twice without an Echo Rune. Echoes have no drawbacks: Boulder does not delay and Healthy Sacrifice costs no HP."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
 type = 2
-minimum = 0.06
-maximum = 0.09
+minimum = 0.02
+maximum = 0.04
 
 [sub_resource type="Resource" id="stat_2"]
 script = ExtResource("2")
 type = 1
-minimum = 0.03
-maximum = 0.05
+minimum = 0.015
+maximum = 0.025
 
 [sub_resource type="Resource" id="stat_3"]
 script = ExtResource("2")
-maximum = 8.0
+minimum = 3.0
+maximum = 4.0
 
 [resource]
 script = ExtResource("1")

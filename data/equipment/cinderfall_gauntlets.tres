@@ -8,26 +8,28 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
+bolt_chance = 0.1
+boulder_meteors = 2
 meteor_card = ExtResource("5")
 description = "Ember Bolt explosions have a {bolt_chance%}% chance to call a meteor from Meteor Storm. Boulder always calls {boulder_meteors}."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
 type = 1
-minimum = 0.07
-maximum = 0.09
+minimum = 0.035
+maximum = 0.045
 
 [sub_resource type="Resource" id="stat_2"]
 script = ExtResource("2")
 type = 2
-minimum = 0.04
-maximum = 0.06
+minimum = 0.02
+maximum = 0.03
 
 [sub_resource type="Resource" id="stat_3"]
 script = ExtResource("2")
 type = 3
-minimum = 0.02
-maximum = 0.03
+minimum = 0.01
+maximum = 0.015
 
 [resource]
 script = ExtResource("1")

@@ -7,24 +7,26 @@
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-description = "Each Healthy Sacrifice also gives you {damage_bonus%}% more damage until the run ends, up to {limit} times."
+damage_bonus = 0.06
+limit = 5
+description = "Each Healthy Sacrifice gives +{damage_bonus%} damage until the run ends, up to {limit} times. Echoes do not count."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
-minimum = 15.0
-maximum = 20.0
+minimum = 8
+maximum = 10
 
 [sub_resource type="Resource" id="stat_2"]
 script = ExtResource("2")
 type = 1
-minimum = 0.03
-maximum = 0.05
+minimum = 0.015
+maximum = 0.025
 
 [sub_resource type="Resource" id="stat_3"]
 script = ExtResource("2")
 type = 4
-minimum = 0.03
-maximum = 0.05
+minimum = 0.015
+maximum = 0.025
 
 [resource]
 script = ExtResource("1")

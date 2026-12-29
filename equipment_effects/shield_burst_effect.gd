@@ -3,7 +3,7 @@ extends EquipmentEffect
 ## Damage that a shield absorbs is thrown back at everything nearby.
 
 ## Damage per point absorbed.
-@export var multiplier: float = 4.0
+@export var multiplier: float = 3.0
 @export var radius: float = 150.0
 
 var _absorbed: float = 0.0

@@ -4,7 +4,7 @@ extends EquipmentEffect
 ## echo has a drawback.
 
 ## Every how many cards.
-@export_range(2, 20) var every: int = 5
+@export_range(2, 20) var every: int = 6
 
 var _cards: int = 0
 

@@ -81,8 +81,8 @@ func test_totals_add_up_and_have_limits() -> void:
 	var rules := Game.equipment_rules
 	var totals := rules.totals([make_item("quilted_vest", 100), make_item("ranger_leggings", 100),
 			make_item("chain_hauberk", 0)])
-	check_near(totals[T.MAX_HP], 10.0 + 8.0 + 9.0, 0.001, "max HP")
-	check_near(totals[T.PROTECTION], 0.05 + 0.02, 0.001, "protection")
+	check_near(totals[T.MAX_HP], 6.0 + 5.0 + 5.0, 0.001, "max HP")
+	check_near(totals[T.PROTECTION], 0.03 + 0.01, 0.001, "protection")
 	check_near(totals[T.DAMAGE], 0.0, 0.001, "damage")
 	var many: Array[EquipmentItem] = []
 	for i: int in 30:
@@ -99,8 +99,8 @@ func test_full_sets_stay_slight() -> void:
 		for piece: EquipmentData in Game.equipment.with_rarity(tier):
 			items.append(make_item(piece.id, 100))
 		var totals := Game.equipment_rules.totals(items)
-		check(totals[T.DAMAGE] <= 0.25, "%s damage" % Rarity.label(tier))
-		check(totals[T.MAX_HP] <= 40.0, "%s max HP" % Rarity.label(tier))
+		check(totals[T.DAMAGE] <= 0.15, "%s damage" % Rarity.label(tier))
+		check(totals[T.MAX_HP] <= 25.0, "%s max HP" % Rarity.label(tier))
 		check(totals[T.DRAW_TIME] < Game.equipment_rules.max_draw_time, "%s draw time"
 				% Rarity.label(tier))
 		check(totals[T.PROTECTION] < Game.equipment_rules.max_protection, "%s protection"

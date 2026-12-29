@@ -14,14 +14,14 @@ description = "Mines from Spike Trap leave a small Toxic Cloud for {seconds} sec
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
 type = 4
-minimum = 0.04
-maximum = 0.06
+minimum = 0.02
+maximum = 0.03
 
 [sub_resource type="Resource" id="stat_2"]
 script = ExtResource("2")
 type = 5
-minimum = 0.1
-maximum = 0.16
+minimum = 0.05
+maximum = 0.08
 
 [resource]
 script = ExtResource("1")

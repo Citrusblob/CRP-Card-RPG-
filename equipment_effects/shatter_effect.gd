@@ -3,7 +3,7 @@ extends EquipmentEffect
 ## Slowed and frozen enemies burst when they die. One burst can set off the next.
 
 ## Damage as a share of the max HP of the enemy that died.
-@export var hp_share: float = 0.25
+@export var hp_share: float = 0.15
 @export var radius: float = 90.0
 
 ## Keeps a chain through a full horde from stalling the game. Bursts that do not

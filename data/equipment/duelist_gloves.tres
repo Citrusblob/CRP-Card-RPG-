@@ -7,14 +7,14 @@
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
 type = 1
-minimum = 0.04
-maximum = 0.06
+minimum = 0.025
+maximum = 0.035
 
 [sub_resource type="Resource" id="stat_2"]
 script = ExtResource("2")
 type = 2
-minimum = 0.02
-maximum = 0.04
+minimum = 0.01
+maximum = 0.03
 
 [resource]
 script = ExtResource("1")

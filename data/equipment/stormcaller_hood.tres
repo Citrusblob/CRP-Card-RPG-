@@ -16,14 +16,14 @@ description = "War Cry also casts Chain Lightning, with the upgrades it has in t
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
 type = 2
-minimum = 0.05
-maximum = 0.08
+minimum = 0.02
+maximum = 0.04
 
 [sub_resource type="Resource" id="stat_2"]
 script = ExtResource("2")
 type = 1
-minimum = 0.02
-maximum = 0.04
+minimum = 0.01
+maximum = 0.02
 
 [resource]
 script = ExtResource("1")

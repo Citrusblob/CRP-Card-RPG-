@@ -132,6 +132,7 @@ func _refresh() -> void:
 		tile.pressed.connect(_select.bind(item))
 		_tiles.append(tile)
 	_empty.visible = shown.is_empty()
+	(%Scroll as Control).visible = not shown.is_empty()
 	_empty.text = "Nothing found for this slot yet." if not Game.profile.equipment.items.is_empty() \
 			else "No equipment yet.\nEvery boss drops a piece. Walk over it to pick it up."
 	_refresh_state()

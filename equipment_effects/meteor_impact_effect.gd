@@ -5,9 +5,9 @@ extends EquipmentEffect
 ## A card with a MeteorEffect.
 @export var meteor_card: CardData
 ## Chance per explosion of a bolt.
-@export_range(0.0, 1.0) var bolt_chance: float = 0.2
+@export_range(0.0, 1.0) var bolt_chance: float = 0.1
 ## Meteors around the impact of a rock that falls on groups, like Boulder.
-@export var boulder_meteors: int = 3
+@export var boulder_meteors: int = 2
 @export var scatter_radius: float = 150.0
 
 
