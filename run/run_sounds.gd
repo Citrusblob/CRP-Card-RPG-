@@ -15,6 +15,12 @@ func _ready() -> void:
 	_run.horde.enemy_hit.connect(func(_enemy: Enemy) -> void: Sfx.play(&"enemy_hit"))
 	_run.horde.enemy_died.connect(_on_enemy_died)
 	_run.coin_field.collected.connect(func(_value: int) -> void: Sfx.play(&"coin"))
+	_run.drop_field.dropped.connect(_on_equipment_dropped)
+	_run.equipment_found.connect(func(_item: EquipmentItem) -> void: Sfx.play(&"gem_pickup"))
+
+
+const REVEAL_SOUNDS: Array[StringName] = [&"reveal_common", &"reveal_rare", &"reveal_super_rare",
+		&"reveal_mythic"]
 
 
 func _on_card_played(card: CardData, is_echo: bool) -> void:
@@ -27,6 +33,11 @@ func _on_player_damaged() -> void:
 	# A deadly hit has its own sound: death or revival.
 	if not _run.player.vitals.is_dead():
 		Sfx.play(&"shield_hit" if _run.player.vitals.shield > 0.0 else &"player_hurt")
+
+
+## The reveal sound of the piece's rarity, like a card of that rarity from a pack.
+func _on_equipment_dropped(item: EquipmentItem) -> void:
+	Sfx.play(REVEAL_SOUNDS[item.data.rarity])
 
 
 func _on_enemy_died(enemy: Enemy) -> void:

@@ -4,6 +4,7 @@ extends Node2D
 ## points to pieces that are further away.
 
 signal collected(item: EquipmentItem)
+signal dropped(item: EquipmentItem)
 
 const COLLECT_DISTANCE := 40.0
 const ARROW_FROM := 230.0
@@ -26,6 +27,7 @@ func drop(item: EquipmentItem, at: Vector2) -> void:
 	piece.setup(item, at)
 	_active.append(piece)
 	run.fx.sparks(at, Rarity.color(item.data.rarity), 24)
+	dropped.emit(item)
 
 
 ## Position of the closest piece, or the given position when there is none.

@@ -94,6 +94,7 @@ func _toggle_equip() -> void:
 		_message.text = "%s taken off." % item.data.display_name
 	else:
 		Game.equip(item)
+		Sfx.play(&"upgrade_choose")
 		_message.text = "%s equipped." % item.data.display_name
 	_sale_to_confirm = null
 	_refresh_state()
@@ -106,6 +107,7 @@ func _sell() -> void:
 		_refresh_details()
 		return
 	var price := Game.sell_equipment(item)
+	Sfx.play(&"coin")
 	_message.text = "%s sold for %d coins." % [item.data.display_name, price]
 	_selected = null
 	_sale_to_confirm = null
