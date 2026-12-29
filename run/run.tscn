@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://bjm40n28bbvvl" path="res://run/pickups/equipment_drop.tscn" id="51"]
 [ext_resource type="Script" uid="uid://cjdwd8aeu5nfv" path="res://run/hud/equipment_toasts.gd" id="52"]
 [ext_resource type="PackedScene" uid="uid://c1b4qanmx4r8g" path="res://run/hud/equipment_toast.tscn" id="53"]
+[ext_resource type="PackedScene" path="res://run/hud/boss_bar.tscn" id="54"]
 
 [sub_resource type="Resource" id="revive_nova"]
 script = ExtResource("1")
@@ -97,6 +98,7 @@ drop_scene = ExtResource("51")
 script = ExtResource("13")
 buff_icon_scene = ExtResource("14")
 small_card_scene = ExtResource("42")
+boss_bar_scene = ExtResource("54")
 
 [node name="StasisTint" type="ColorRect" parent="Hud"]
 unique_name_in_owner = true
@@ -175,6 +177,20 @@ text = "+30 shield"
 [node name="Buffs" type="HBoxContainer" parent="Hud/TopLeft"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BossBars" type="VBoxContainer" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 16.0
+offset_right = 280.0
+offset_bottom = 120.0
+grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 

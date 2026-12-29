@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/sounds/sentry.tres" id="sound"]
+[ext_resource type="PackedScene" path="res://run/abilities/sentry.tscn" id="2"]
+[ext_resource type="Script" path="res://effects/sentry_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/cards/sentry.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("3")
+scene = ExtResource("2")
+damage = 18.0
+fire_interval = 0.4
+range = 300.0
+duration = 8.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6")
+property = "damage"
+amount = 4.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6")
+property = "duration"
+amount = 0.7
+label = "Seconds"
+
+[sub_resource type="Resource" id="upgrade_3"]
+script = ExtResource("6")
+property = "fire_interval"
+amount = -0.03
+label = "Seconds between shots"
+
+[resource]
+script = ExtResource("1")
+id = "sentry"
+display_name = "Sentry"
+rarity = 3
+description = "A turret stays where you stood and shoots the nearest enemy for {damage} damage. Lasts {duration} seconds."
+icon = ExtResource("5")
+tint = Color(0.3529, 0.2588, 0.1098, 1)
+cast_sound = ExtResource("sound")
+effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])

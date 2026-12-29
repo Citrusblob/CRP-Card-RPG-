@@ -69,10 +69,16 @@ func test_boss_comes_on_schedule() -> void:
 	var director := WaveDirector.new(table, seeded_rng())
 	var bosses := 0
 	var time := 0.0
+	var seen: Array[EnemyData] = []
 	while time < table.boss_interval * 2.5:
 		time += 0.5
-		bosses += director.tick(0.5, time, 0).count(table.boss)
+		for data: EnemyData in director.tick(0.5, time, 0):
+			if data.is_boss:
+				bosses += 1
+				seen.append(data)
 	check_equal(bosses, 2, "bosses")
+	check_equal(seen[0], table.boss_for(0), "first boss")
+	check_equal(seen[1], table.boss_for(1), "second boss")
 
 
 func test_spawn_entries_respect_their_time() -> void:

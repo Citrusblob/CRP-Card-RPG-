@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/sounds/flamethrower.tres" id="sound"]
+[ext_resource type="PackedScene" path="res://run/abilities/flamethrower.tscn" id="2"]
+[ext_resource type="Script" path="res://effects/cone_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/cards/flamethrower.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("3")
+scene = ExtResource("2")
+damage = 8.0
+tick_interval = 0.22
+range = 220.0
+half_angle_degrees = 28.0
+duration = 3.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6")
+property = "damage"
+amount = 2.5
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6")
+property = "duration"
+amount = 0.3
+label = "Seconds"
+
+[sub_resource type="Resource" id="upgrade_3"]
+script = ExtResource("6")
+property = "range"
+amount = 10.0
+label = "Range"
+
+[resource]
+script = ExtResource("1")
+id = "flamethrower"
+display_name = "Flamethrower"
+rarity = 1
+description = "A cone of fire toward the nearest enemy burns for {damage} damage every {tick_interval} seconds. Lasts {duration} seconds."
+icon = ExtResource("5")
+tint = Color(0.3804, 0.1647, 0.0863, 1)
+cast_sound = ExtResource("sound")
+effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])

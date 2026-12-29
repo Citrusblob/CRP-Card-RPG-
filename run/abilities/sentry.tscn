@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://run/abilities/sentry.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/fx/sentry.svg" id="4"]
+
+[node name="Sentry" type="Node2D" node_paths=PackedStringArray("body", "barrel")]
+script = ExtResource("1")
+body = NodePath("Body")
+barrel = NodePath("Barrel")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = ExtResource("2")
+modulate = Color(1, 0.78, 0.35, 0.45)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3")
+
+[node name="Body" type="Sprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4")
+
+[node name="Barrel" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4")

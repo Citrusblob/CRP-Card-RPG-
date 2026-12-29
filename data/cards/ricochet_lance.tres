@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/sounds/ricochet_lance.tres" id="sound"]
+[ext_resource type="PackedScene" path="res://run/abilities/ricochet_lance.tscn" id="2"]
+[ext_resource type="Script" path="res://effects/ricochet_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/cards/ricochet_lance.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("3")
+scene = ExtResource("2")
+damage = 36.0
+speed = 560.0
+bounces = 5
+bounce_range = 200.0
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6")
+property = "damage"
+amount = 8.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6")
+property = "bounces"
+every_levels = 2
+label = "Bounces"
+
+[sub_resource type="Resource" id="upgrade_3"]
+script = ExtResource("6")
+property = "bounce_range"
+amount = 12.0
+label = "Bounce range"
+
+[resource]
+script = ExtResource("1")
+id = "ricochet_lance"
+display_name = "Ricochet Lance"
+rarity = 2
+description = "A lance deals {damage} damage, then bounces to {bounces} more enemies within {bounce_range}."
+icon = ExtResource("5")
+tint = Color(0.2078, 0.1608, 0.3686, 1)
+cast_sound = ExtResource("sound")
+effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])

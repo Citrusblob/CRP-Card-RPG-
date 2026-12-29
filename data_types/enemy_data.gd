@@ -42,3 +42,30 @@ enum Behavior {
 @export_group("Split on death")
 @export var splits_into: EnemyData
 @export var split_count: int = 0
+
+@export_group("Boss")
+@export var is_boss: bool = false
+
+enum Mechanic {
+	NONE,
+	CHARGE, ## Locks a line, then dashes along it.
+	SLAM, ## Marks a circle, then hits everything inside it.
+	SUMMON, ## Marks a ring, then calls minions.
+	SPREAD, ## Marks a fan, then fires a spread of bolts.
+}
+
+@export var mechanic: Mechanic = Mechanic.NONE
+## Seconds between the end of one mechanic and the next warning.
+@export var mechanic_interval: float = 4.5
+## How long the warning stays up before the mechanic hits.
+@export var warning_time: float = 1.0
+@export var mechanic_damage: float = 22.0
+## Slam radius, charge length is separate, summon ring, spread reach.
+@export var mechanic_range: float = 150.0
+@export var charge_speed: float = 460.0
+@export var charge_time: float = 0.42
+@export var summon_enemy: EnemyData
+@export var summon_count: int = 5
+@export var spread_count: int = 7
+## Full width of the spread, in degrees.
+@export var spread_degrees: float = 72.0

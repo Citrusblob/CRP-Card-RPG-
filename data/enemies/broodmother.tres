@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/broodmother.svg" id="2"]
+[ext_resource type="Resource" uid="uid://dpuvguvhlr2ue" path="res://data/equipment_drops/boss.tres" id="equipment_drops"]
+[ext_resource type="Resource" uid="uid://bkoii7djauf07" path="res://data/enemies/gnat.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Broodmother"
+texture = ExtResource("2")
+max_hp = 700.0
+speed = 58.0
+contact_damage = 18.0
+radius = 50.0
+sprite_size = 132.0
+knockback_resistance = 0.9
+death_color = Color(0.4353, 0.749, 0.2902, 1)
+xp = 50
+coin_chance = 1.0
+coin_value = 40
+coin_count = 8
+equipment_drops = ExtResource("equipment_drops")
+is_boss = true
+mechanic = 3
+mechanic_interval = 5.2
+warning_time = 1.05
+mechanic_damage = 16.0
+mechanic_range = 120.0
+summon_enemy = ExtResource("3")
+summon_count = 6

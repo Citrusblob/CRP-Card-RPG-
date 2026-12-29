@@ -323,6 +323,45 @@ def healthy_sacrifice():
     return room(mix(cut, (0.05, beat), (0.2, beat * 0.7), *rush))
 
 
+@sound()
+def flamethrower():
+    roar = swell(swept_noise(0.85, 280.0, 1600.0), 0.35) * 0.85
+    crackle = noise(0.85, 900.0, 4200.0)
+    steps = np.repeat(rng.random(70) ** 2.2, int(0.012 * RATE) + 1)
+    if len(steps) < len(crackle):
+        steps = np.pad(steps, (0, len(crackle) - len(steps)))
+    steps = np.convolve(steps[: len(crackle)], np.ones(30) / 30.0, "same")
+    hiss = fade(crackle * steps, 0.02, 0.7) * 0.55
+    return room(mix(roar, hiss, thump(160.0, 70.0, 0.18) * 0.45), 0.25, 0.2)
+
+
+@sound()
+def thornmail():
+    plates = mix(thump(210.0, 120.0, 0.16), fade(noise(0.1, 800.0, 2800.0), 0.003, 0.1) * 0.45)
+    spikes = [(0.04 + i * 0.05, fade(tone(glide(980.0 + i * 80.0, 420.0, 0.08), 0.08), 0.004, 0.08) * 0.35)
+              for i in range(4)]
+    return room(mix(plates, *spikes), 0.2, 0.18)
+
+
+@sound()
+def ricochet_lance():
+    parts = []
+    for i in range(4):
+        ping = mix(fade(swept_noise(0.09, 1800.0, 4200.0, 0.45), 0.004, 0.09),
+                   fade(tone(1480.0 + 160.0 * i, 0.16) + 0.5 * tone(2220.0 + 180.0 * i, 0.16), 0.004, 0.14) * 0.35)
+        parts.append((i * 0.09, ping * (1.0 - 0.15 * i)))
+    return room(mix(*parts, thump(240.0, 140.0, 0.1) * 0.4), 0.25, 0.2)
+
+
+@sound()
+def sentry():
+    plant = mix(thump(150.0, 70.0, 0.2), fade(noise(0.08, 400.0, 1800.0), 0.003, 0.08) * 0.4)
+    shots = [(0.16 + i * 0.12, mix(thump(380.0, 180.0, 0.08) * 0.7,
+                                   fade(noise(0.05, 1400.0, 3800.0), 0.002, 0.05) * 0.45))
+             for i in range(3)]
+    return room(mix(plant, *shots, (0.08, bell(67, 0.45) * 0.25)), 0.25, 0.18)
+
+
 # --- Fighting ----------------------------------------------------------------
 
 

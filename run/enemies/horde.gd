@@ -33,6 +33,8 @@ var _next_serial: int = 1
 var _largest_radius: float = 0.0
 var _frame: int = 0
 var _time: float = 0.0
+var _pending_summons: Array[EnemyData] = []
+var _pending_summon_at: Array[Vector2] = []
 
 
 func alive_count() -> int:
@@ -98,6 +100,24 @@ func any_in_radius(center: Vector2, radius: float) -> bool:
 	return not in_radius(center, radius).is_empty()
 
 
+## Living enemies of one type, oldest first.
+func living_with(data: EnemyData) -> Array[Enemy]:
+	var found: Array[Enemy] = []
+	for enemy: Enemy in _active:
+		if enemy.alive and enemy.data == data:
+			found.append(enemy)
+	return found
+
+
+## Living bosses, oldest first. Used for the boss health bars.
+func living_bosses() -> Array[Enemy]:
+	var found: Array[Enemy] = []
+	for enemy: Enemy in _active:
+		if enemy.alive and enemy.data.is_boss:
+			found.append(enemy)
+	return found
+
+
 func nearest(from: Vector2, max_distance: float,
 		excluded: Dictionary[int, bool] = {}) -> Enemy:
 	var best: Enemy = null
@@ -146,6 +166,7 @@ func tick(delta: float) -> void:
 		_hold_still(delta)
 	else:
 		_move_all(delta)
+		_release_summons()
 
 
 func _recycle_dead() -> void:
@@ -179,7 +200,7 @@ func _move_all(delta: float) -> void:
 		var at := enemy.position
 		var to_player := player_position - at
 		var distance := to_player.length()
-		if distance > leash:
+		if distance > leash and enemy.boss_phase == 0:
 			enemy.position = run.random_spawn_point()
 			continue
 		if (i + _frame) % SEPARATION_FRAMES == 0:
@@ -187,7 +208,9 @@ func _move_all(delta: float) -> void:
 
 		var direction := to_player / maxf(distance, 0.001)
 		var velocity := direction * data.speed
-		if data.behavior == EnemyData.Behavior.RANGED:
+		if data.is_boss and data.mechanic != EnemyData.Mechanic.NONE:
+			velocity = _boss_velocity(enemy, direction, distance, delta)
+		elif data.behavior == EnemyData.Behavior.RANGED:
 			velocity *= _ranged_drive(enemy, direction, distance, delta)
 		if enemy.slow_time > 0.0:
 			enemy.slow_time -= delta
@@ -196,7 +219,12 @@ func _move_all(delta: float) -> void:
 		enemy.knockback *= knockback_decay
 
 		if distance < enemy.radius + player_radius:
-			run.player.take_hit(data.contact_damage * enemy.damage_multiplier)
+			if enemy.boss_phase == 2 and data.mechanic == EnemyData.Mechanic.CHARGE:
+				if not enemy.boss_hit_player:
+					enemy.boss_hit_player = true
+					run.player.take_hit(data.mechanic_damage * enemy.damage_multiplier)
+			else:
+				run.player.take_hit(data.contact_damage * enemy.damage_multiplier)
 
 		enemy.flip_h = to_player.x < 0.0
 		enemy.rotation = sin(_time * 7.0 + enemy.wobble) * 0.09
@@ -205,6 +233,97 @@ func _move_all(delta: float) -> void:
 			enemy.set_look(Enemy.Look.HIT)
 		else:
 			enemy.set_look(Enemy.Look.SLOWED if enemy.slow_time > 0.0 else Enemy.Look.NORMAL)
+
+
+func _release_summons() -> void:
+	for i: int in _pending_summons.size():
+		spawn(_pending_summons[i], _pending_summon_at[i])
+	_pending_summons.clear()
+	_pending_summon_at.clear()
+
+
+## Chase, unless a boss is warning or acting. Warnings stay readable because the
+## boss stands still while the mark is on the ground.
+func _boss_velocity(enemy: Enemy, direction: Vector2, distance: float, delta: float) -> Vector2:
+	var data := enemy.data
+	if enemy.boss_phase == 0:
+		enemy.boss_timer -= delta
+		if enemy.boss_timer <= 0.0 and distance < data.mechanic_range * 3.2:
+			_begin_warning(enemy, direction)
+		return direction * data.speed
+	enemy.boss_timer -= delta
+	if enemy.boss_phase == 1:
+		if enemy.boss_timer <= 0.0:
+			_begin_action(enemy)
+		return Vector2.ZERO
+	if data.mechanic == EnemyData.Mechanic.CHARGE:
+		if enemy.boss_timer <= 0.0:
+			_end_mechanic(enemy)
+			return Vector2.ZERO
+		return enemy.boss_aim * data.charge_speed
+	if enemy.boss_timer <= 0.0:
+		_end_mechanic(enemy)
+	return Vector2.ZERO
+
+
+func _begin_warning(enemy: Enemy, direction: Vector2) -> void:
+	var data := enemy.data
+	enemy.boss_phase = 1
+	enemy.boss_timer = data.warning_time
+	enemy.boss_aim = direction
+	enemy.boss_hit_player = false
+	enemy.boss_mark = run.player.position
+	var color := Color("ffb15a")
+	match data.mechanic:
+		EnemyData.Mechanic.CHARGE:
+			run.fx.warn_line(enemy.position, direction, data.charge_speed * data.charge_time,
+					enemy.radius * 1.6, data.warning_time, Color("ff6b5a"))
+		EnemyData.Mechanic.SLAM:
+			run.fx.warn_circle(enemy.boss_mark, data.mechanic_range, data.warning_time, color)
+		EnemyData.Mechanic.SUMMON:
+			run.fx.warn_circle(enemy.position, data.mechanic_range, data.warning_time, Color("9be07a"))
+		EnemyData.Mechanic.SPREAD:
+			run.fx.warn_fan(enemy.position, direction, data.mechanic_range, data.spread_degrees,
+					data.warning_time, Color("c9a6ff"))
+
+
+func _begin_action(enemy: Enemy) -> void:
+	var data := enemy.data
+	enemy.boss_phase = 2
+	match data.mechanic:
+		EnemyData.Mechanic.CHARGE:
+			enemy.boss_timer = data.charge_time
+		EnemyData.Mechanic.SLAM:
+			enemy.boss_timer = 0.18
+			run.pulse(enemy.boss_mark, data.mechanic_range, Color("ffb15a"))
+			if run.player.position.distance_to(enemy.boss_mark) <= data.mechanic_range + run.balance.radius:
+				run.player.take_hit(data.mechanic_damage * enemy.damage_multiplier)
+		EnemyData.Mechanic.SUMMON:
+			enemy.boss_timer = 0.2
+			run.pulse(enemy.position, data.mechanic_range, Color("9be07a"))
+			if data.summon_enemy != null:
+				for i: int in data.summon_count:
+					var offset := Vector2.from_angle(TAU * i / data.summon_count) * data.mechanic_range * 0.7
+					_pending_summons.append(data.summon_enemy)
+					_pending_summon_at.append(enemy.position + offset)
+		EnemyData.Mechanic.SPREAD:
+			enemy.boss_timer = 0.2
+			var count := maxi(data.spread_count, 1)
+			var spread := deg_to_rad(data.spread_degrees)
+			var start := enemy.boss_aim.angle() - spread * 0.5
+			for i: int in count:
+				var angle := start if count == 1 else start + spread * i / (count - 1)
+				var bolt := run.spawn(bolt_scene, enemy.position) as EnemyBolt
+				bolt.launch(Vector2.from_angle(angle) * data.bolt_speed,
+						data.mechanic_damage * enemy.damage_multiplier)
+		_:
+			enemy.boss_timer = 0.0
+
+
+func _end_mechanic(enemy: Enemy) -> void:
+	enemy.boss_phase = 0
+	enemy.boss_timer = enemy.data.mechanic_interval
+	enemy.boss_hit_player = false
 
 
 ## Share of its speed at which a ranged enemy walks. Negative is backwards.

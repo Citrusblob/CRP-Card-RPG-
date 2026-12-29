@@ -43,4 +43,4 @@ func _on_equipment_dropped(item: EquipmentItem) -> void:
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
-	Sfx.play(&"boss_death" if enemy.data == _run.waves.boss else &"enemy_death")
+	Sfx.play(&"boss_death" if enemy.data.is_boss else &"enemy_death")

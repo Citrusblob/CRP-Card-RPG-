@@ -9,6 +9,7 @@ enum Stat {
 	LIFESTEAL, ## Share of the damage dealt that heals.
 	PHASE, ## Any amount: immune to damage.
 	REVIVE, ## Survive death once with this share of max HP.
+	THORNS, ## Damage dealt to nearby enemies when the player is hit.
 }
 
 
