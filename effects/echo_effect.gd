@@ -7,4 +7,4 @@ extends CardEffect
 
 func cast(run: Run, _card: CardData) -> void:
 	run.echo_charges += count
-	run.fx.sparks(run.player.position, Color("ff8df0"), 18)
+	run.pulse(run.player.position, 80.0, Color("ff8df0"))

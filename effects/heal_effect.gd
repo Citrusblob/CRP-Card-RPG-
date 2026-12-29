@@ -7,4 +7,4 @@ extends CardEffect
 
 func cast(run: Run, _card: CardData) -> void:
 	run.player.heal(amount)
-	run.fx.sparks(run.player.position, Color("7dff9b"), 14)
+	run.pulse(run.player.position, 60.0, Color("7dff9b"))

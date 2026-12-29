@@ -2,7 +2,7 @@ class_name Lightning
 extends Ability
 ## Shows a jagged line through the points. The damage is done by ChainEffect.
 
-const DURATION := 0.32
+const DURATION := 0.4
 const JAG := 11.0
 
 @export var core: Line2D
@@ -30,5 +30,5 @@ func launch(points: PackedVector2Array) -> void:
 
 func tick(delta: float) -> bool:
 	_age += delta
-	modulate.a = 1.0 - _age / DURATION
+	modulate.a = minf(2.0 * (1.0 - _age / DURATION), 1.0)
 	return _age < DURATION

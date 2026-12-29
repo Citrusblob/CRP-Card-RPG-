@@ -37,9 +37,9 @@ func _report(title: String, deck: Dictionary[String, int]) -> void:
 		var run := RUN_SCENE.instantiate() as Run
 		run.deck_override = deck
 		run.leave_when_finished = false
-		run.set_process(false)
 		run.rng.seed = i + 1
 		add_child(run)
+		run.set_process(false)
 		var move := Vector2.RIGHT
 		var steps := 0
 		while not run.is_over and run.elapsed < TIME_LIMIT:

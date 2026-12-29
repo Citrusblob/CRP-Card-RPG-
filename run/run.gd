@@ -146,8 +146,13 @@ func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void
 func explode(at: Vector2, radius: float, amount: float, color: Color) -> void:
 	for enemy: Enemy in horde.in_radius(at, radius):
 		hit(enemy, amount, (enemy.position - at).normalized() * 70.0)
+	pulse(at, radius, color)
+
+
+## An expanding flash without damage, to show that a card worked.
+func pulse(at: Vector2, radius: float, color: Color) -> void:
 	(spawn(blast_scene, at) as Blast).launch(radius, color)
-	fx.sparks(at, color, 7)
+	fx.sparks(at, color, 9)
 
 
 ## Direction to the nearest enemy, or where the player last walked.

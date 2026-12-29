@@ -68,7 +68,8 @@ func damage(enemy: Enemy, amount: float, knockback: Vector2) -> float:
 		return 0.0
 	var dealt := minf(amount, enemy.hp)
 	enemy.hp -= amount
-	enemy.hit_time = HIT_FLASH_TIME
+	if amount > 0.0:
+		enemy.hit_time = HIT_FLASH_TIME
 	enemy.knockback = (enemy.knockback + knockback * 4.0
 			* (1.0 - enemy.data.knockback_resistance)).limit_length(MAX_KNOCKBACK)
 	if enemy.hp <= 0.0:

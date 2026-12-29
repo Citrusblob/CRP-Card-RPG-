@@ -18,8 +18,9 @@ func _ready() -> void:
 	for card: CardData in Game.cards.all:
 		_run.deck_override[card.id] = 1
 	_run.leave_when_finished = false
-	_run.set_process(false)
 	add_child(_run)
+	# Has to come after add_child(), because _ready() turns processing on.
+	_run.set_process(false)
 	# Late in a run, so enemies are tough enough to stay on the field.
 	_run.elapsed = 600.0
 

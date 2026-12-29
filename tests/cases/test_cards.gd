@@ -8,8 +8,9 @@ func _start_run(deck: Dictionary[String, int]) -> Run:
 	var run := RUN_SCENE.instantiate() as Run
 	run.deck_override = deck
 	run.leave_when_finished = false
-	run.set_process(false)
 	host.add_child(run)
+	# Has to come after add_child(), because _ready() turns processing on.
+	run.set_process(false)
 	run.rng.seed = 11
 	return run
 

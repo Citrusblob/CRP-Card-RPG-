@@ -75,9 +75,8 @@ func _refresh() -> void:
 	_stasis_tint.visible = _run.horde.is_frozen()
 	_refresh_buffs()
 	if _debug_label.visible:
-		_debug_label.text = "%d FPS\n%d enemies\n%.1f ms script" % [
-				Engine.get_frames_per_second(), _run.horde.alive_count(),
-				Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0]
+		_debug_label.text = "%d FPS\n%d enemies" % [
+				Engine.get_frames_per_second(), _run.horde.alive_count()]
 
 
 func _refresh_buffs() -> void:
@@ -103,7 +102,7 @@ func _on_boss_spawned(data: EnemyData) -> void:
 
 
 func _on_player_damaged() -> void:
-	_hurt_flash.color.a = 0.28
+	_hurt_flash.color.a = 0.16
 	create_tween().tween_property(_hurt_flash, "color:a", 0.0, 0.25)
 
 

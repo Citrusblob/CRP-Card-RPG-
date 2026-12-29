@@ -32,8 +32,6 @@ Delete it to start over.
    - **Id**: unique, and never changed later, because saves refer to it. Use the file name.
    - **Display Name**, **Rarity**, **Icon** and **Tint**.
    - **Effects**: what the card does. A card can have several effects.
-     After duplicating, right-click the effect and choose **Make Unique**, so that
-     the original card keeps its numbers.
    - **Description**: write `{damage}` to show the number from the effect. `{1.damage}`
      reads the second effect, and `{amount%}` shows 0.5 as 50.
 3. Run the game. Every card in `data/cards/` is found automatically and can appear in packs.
