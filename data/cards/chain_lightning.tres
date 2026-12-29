@@ -5,12 +5,24 @@
 [ext_resource type="Script" uid="uid://dv7mlrhmktus0" path="res://effects/chain_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://cyxmgbtkqoyv4" path="res://assets/cards/chain_lightning.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_utiji"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
 scene = ExtResource("2")
 damage = 42.0
 jumps = 9
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_utiji")
+property = "damage"
+amount = 9.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_utiji")
+property = "jumps"
+amount = 2.0
+label = "Jumps"
 
 [resource]
 script = ExtResource("1")
@@ -21,3 +33,4 @@ description = "Lightning strikes for {damage} damage and jumps to {jumps} more e
 icon = ExtResource("5")
 tint = Color(0.1686, 0.2471, 0.3882, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_utiji")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

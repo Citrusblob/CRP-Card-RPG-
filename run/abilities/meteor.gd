@@ -31,6 +31,6 @@ func tick(delta: float) -> bool:
 	rock.position = FALL_FROM * (1.0 - progress)
 	if progress < 1.0:
 		return true
-	run.explode(position, _effect.blast_radius, _effect.damage, Color("ff8a3d"))
-	run.shake(4.0)
+	run.explode(position, _effect.blast_radius, _effect.damage, _effect.color)
+	run.shake(_effect.shake)
 	return false

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://4q62dvaicqne"]
+
+[ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="1_ggxxj"]
+[ext_resource type="Script" uid="uid://bxkw31sw0bga" path="res://effects/sacrifice_effect.gd" id="2_1gxst"]
+[ext_resource type="Texture2D" uid="uid://d2ywgtqxtvrjv" path="res://assets/cards/healthy_sacrifice.svg" id="3_id8qb"]
+[ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="4_kqcsg"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="5_rm1gi"]
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("2_1gxst")
+
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("5_rm1gi")
+property = "seconds_saved"
+amount = 0.02
+label = "Seconds saved"
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("5_rm1gi")
+property = "max_hp_cost"
+amount = -2.0
+label = "Max HP cost"
+
+[resource]
+script = ExtResource("4_kqcsg")
+id = "healthy_sacrifice"
+display_name = "Healthy Sacrifice"
+rarity = 2
+description = "Leaves the deck for this run. Draws are {seconds_saved} seconds faster and maximum HP is {max_hp_cost} lower until the run ends."
+icon = ExtResource("3_id8qb")
+tint = Color(0.2901961, 0.08627451, 0.13333334, 1)
+effects = Array[ExtResource("1_ggxxj")]([SubResource("effect_1")])
+leaves_deck = true
+upgrades = Array[ExtResource("5_rm1gi")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

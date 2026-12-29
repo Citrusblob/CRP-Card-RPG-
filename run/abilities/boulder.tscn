@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cnufysme4qpof"]
+
+[ext_resource type="Script" uid="uid://bpsefjj4cg1j2" path="res://run/abilities/meteor.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://6g34qplg2kq" path="res://assets/fx/marker.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://c34k8h5xtjjdv" path="res://assets/fx/boulder.svg" id="3"]
+
+[node name="Boulder" type="Node2D" node_paths=PackedStringArray("marker", "rock")]
+script = ExtResource("1")
+marker = NodePath("Marker")
+rock = NodePath("Rock")
+
+[node name="Marker" type="Sprite2D" parent="."]
+self_modulate = Color(1, 0.86, 0.7, 1)
+texture = ExtResource("2")
+
+[node name="Rock" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Rock"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3")

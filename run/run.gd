@@ -5,6 +5,8 @@ extends Node2D
 
 signal card_played(card: CardData, is_echo: bool)
 signal boss_spawned(data: EnemyData)
+## The run stands still until choose_upgrade() is called with one of the ids.
+signal level_up_offered(ids: Array[String])
 signal finished(summary: RunSummary)
 
 ## Longer frames are cut to this, so a stutter slows the game down instead of
@@ -22,14 +24,23 @@ var deck_override: Dictionary[String, int] = {}
 
 var rng := RandomNumberGenerator.new()
 var pile: DrawPile
+var experience: Experience
+var upgrades: RunUpgrades
 var elapsed: float = 0.0
 var kills: int = 0
 var coins: int = 0
 ## Casts left that get an echo.
 var echo_charges: int = 0
 var draw_timer: float = 0.0
+## Seconds that cards added to the current wait.
+var draw_delay: float = 0.0
+## Cards drawn without waiting since the last timed draw.
+var instant_draws: int = 0
 var is_over: bool = false
+var is_choosing: bool = false
 
+var _offered: Array[String] = []
+var _draw_seconds_saved: float = 0.0
 var _director: WaveDirector
 var _abilities: Array[Ability] = []
 var _ability_pools: Dictionary[PackedScene, Array] = {}
@@ -40,7 +51,8 @@ var _echo_timer: float = 0.0
 @onready var waves: WaveTable = Game.wave_table
 @onready var player: Player = %Player
 @onready var horde: Horde = %Horde
-@onready var coin_field: CoinField = %Coins
+@onready var coin_field: PickupField = %Coins
+@onready var gem_field: PickupField = %Gems
 @onready var fx: Fx = %Fx
 @onready var _ground: Sprite2D = %Ground
 @onready var _ability_layer: Node2D = %Abilities
@@ -48,15 +60,19 @@ var _echo_timer: float = 0.0
 
 func _ready() -> void:
 	pile = DrawPile.new(Game.profile.deck if deck_override.is_empty() else deck_override, rng)
+	experience = Experience.new(balance)
+	upgrades = RunUpgrades.new(Game.cards)
 	_director = WaveDirector.new(waves, rng)
 	draw_timer = balance.first_draw_delay
 	horde.run = self
 	coin_field.run = self
+	gem_field.run = self
 	player.start(self)
 	player.died.connect(finish)
 	player.revived.connect(_on_player_revived)
 	horde.enemy_died.connect(_on_enemy_died)
 	coin_field.collected.connect(func(value: int) -> void: coins += value)
+	gem_field.collected.connect(func(value: int) -> void: experience.add(value))
 
 
 func _process(delta: float) -> void:
@@ -73,6 +89,8 @@ func step(delta: float, move: Vector2) -> void:
 	if is_over:
 		fx.tick(delta)
 		return
+	if is_choosing:
+		return
 	elapsed += delta
 	player.tick(delta, move)
 	_ground.position = player.position.snapped(_ground.texture.get_size())
@@ -83,7 +101,9 @@ func step(delta: float, move: Vector2) -> void:
 	_tick_cards(delta)
 	_tick_abilities(delta)
 	coin_field.tick(delta)
+	gem_field.tick(delta)
 	fx.tick(delta)
+	_offer_level_up()
 
 
 ## Banks the result. Called on death, and when the player gives up.
@@ -104,16 +124,57 @@ func finish() -> void:
 				Screens.go_to.bind(Screens.RESULTS))
 
 
+## Ids of the cards in the current choice.
+func get_offered() -> Array[String]:
+	return _offered
+
+
+func choose_upgrade(id: String) -> void:
+	if not is_choosing or not _offered.has(id):
+		return
+	is_choosing = false
+	upgrades.upgrade(id)
+	pulse(player.position, 110.0, Color("7fd4ff"))
+	_offer_level_up()
+
+
+## An echo is a second full cast, with the drawbacks of the card. It is not a card
+## from the deck, so it is never echoed again and no copy leaves the deck for it.
 func play_card(card: CardData, is_echo: bool = false) -> void:
+	card_played.emit(card, is_echo)
+	# Before the effects, because they can play further cards.
+	if not is_echo and echo_charges > 0 and not _is_echo_card(card):
+		echo_charges -= 1
+		if _echoes.is_empty():
+			_echo_timer = balance.echo_delay
+		_echoes.append(card)
 	for effect: CardEffect in card.effects:
 		effect.cast(self, card)
-	card_played.emit(card, is_echo)
-	if is_echo or echo_charges == 0 or _is_echo_card(card):
+
+
+## Seconds between timed draws.
+func draw_interval() -> float:
+	return maxf(balance.draw_interval - _draw_seconds_saved, balance.min_draw_interval)
+
+
+## Makes timed draws faster until the run ends. Includes the current wait.
+func speed_up_draws(seconds: float) -> void:
+	var before := draw_interval()
+	_draw_seconds_saved += seconds
+	draw_timer -= before - draw_interval()
+
+
+func delay_next_draw(seconds: float) -> void:
+	draw_timer += seconds
+	draw_delay += seconds
+
+
+## Draws and plays a card now. The timer goes on as before.
+func draw_instantly() -> void:
+	if instant_draws >= balance.max_instant_draws:
 		return
-	echo_charges -= 1
-	if _echoes.is_empty():
-		_echo_timer = balance.echo_delay
-	_echoes.append(card)
+	instant_draws += 1
+	_draw_card()
 
 
 ## Puts an ability into the arena, reusing a finished one when possible.
@@ -185,13 +246,35 @@ func _tick_cards(delta: float) -> void:
 		_echo_timer -= delta
 		if _echo_timer <= 0.0:
 			_echo_timer = balance.echo_delay
-			play_card(_echoes.pop_front(), true)
+			var echoed: CardData = _echoes.pop_front()
+			play_card(upgrades.get_card(echoed.id), true)
 	draw_timer -= delta
 	if draw_timer <= 0.0:
-		draw_timer += balance.draw_interval
-		var card := Game.cards.get_card(pile.draw())
-		if card != null:
-			play_card(card)
+		draw_timer += draw_interval()
+		draw_delay = 0.0
+		instant_draws = 0
+		_draw_card()
+
+
+func _draw_card() -> void:
+	var card := upgrades.get_card(pile.draw())
+	if card == null:
+		return
+	if card.leaves_deck:
+		pile.remove_last_drawn()
+	play_card(card)
+
+
+func _offer_level_up() -> void:
+	while experience.pending_level_ups > 0 and not is_over:
+		experience.pending_level_ups -= 1
+		_offered = upgrades.roll_choices(pile.remaining(), balance.upgrade_choices, rng)
+		if not _offered.is_empty():
+			is_choosing = true
+			level_up_offered.emit(_offered)
+			return
+		player.heal(balance.maxed_level_heal)
+		pulse(player.position, 110.0, Color("7dff9b"))
 
 
 func _tick_abilities(delta: float) -> void:
@@ -220,6 +303,8 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	kills += 1
 	var data := enemy.data
 	fx.sparks(enemy.position, data.death_color, 5)
+	if data.xp > 0:
+		gem_field.drop(data.xp, enemy.position)
 	if rng.randf() < data.coin_chance:
 		for i: int in data.coin_count:
 			var offset := Vector2.from_angle(rng.randf() * TAU) * enemy.radius * rng.randf()

@@ -18,6 +18,7 @@ From a terminal: `godot --path .`
 | Key | Action |
 | --- | --- |
 | WASD or arrow keys | Move |
+| Mouse, or 1, 2 and 3 | Choose an upgrade after a level-up |
 | Esc | Pause, or go back |
 | F3 | Show FPS and enemy count |
 

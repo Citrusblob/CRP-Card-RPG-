@@ -4,7 +4,7 @@ extends Resource
 
 @export var min_size: int = 10
 @export var max_size: int = 20
-@export var max_copies: int = 3
+@export var max_copies: int = 5
 @export var starting_coins: int = 0
 @export var starter_deck: Array[DeckEntry] = []
 

@@ -1,5 +1,6 @@
 extends Node
-## Keeps a full horde alive while every card is cast, and prints frame times.
+## Keeps a full horde and a full field of gems and coins alive while every card is
+## cast at its highest upgrade level, and prints frame times.
 ## godot --path . res://tests/benchmark.tscn       (add --headless for scripts only)
 
 const RUN_SCENE := preload("res://run/run.tscn")
@@ -23,6 +24,9 @@ func _ready() -> void:
 	_run.set_process(false)
 	# Late in a run, so enemies are tough enough to stay on the field.
 	_run.elapsed = 600.0
+	for card: CardData in Game.cards.all:
+		while _run.upgrades.upgrade(card.id):
+			pass
 
 
 func _process(delta: float) -> void:
@@ -32,6 +36,10 @@ func _process(delta: float) -> void:
 		var angle := randf() * TAU
 		var at := _run.player.position + Vector2.from_angle(angle) * randf_range(250.0, 750.0)
 		_run.horde.spawn(types[randi() % types.size()].enemy, at)
+	for field: PickupField in [_run.gem_field, _run.coin_field]:
+		while field.count() < PickupField.MAX_PICKUPS:
+			var offset := Vector2.from_angle(randf() * TAU) * randf_range(200.0, 750.0)
+			field.drop(1, _run.player.position + offset)
 	_run.player.vitals.hp = _run.player.vitals.max_hp
 	var before := Time.get_ticks_usec()
 	_run.step(minf(delta, Run.MAX_STEP), Vector2.from_angle(_time * 0.5))

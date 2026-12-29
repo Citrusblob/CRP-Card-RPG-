@@ -22,9 +22,10 @@ func launch(effect: OrbitEffect) -> void:
 	_next_hit.clear()
 	while _blades.size() < effect.count:
 		var blade := blade_template.duplicate() as Sprite2D
-		blade.show()
 		add_child(blade)
 		_blades.append(blade)
+	for i: int in _blades.size():
+		_blades[i].visible = i < effect.count
 	_place_blades()
 
 
@@ -33,7 +34,8 @@ func tick(delta: float) -> bool:
 	_angle += TAU * _effect.turns_per_second * delta
 	position = run.player.position
 	_place_blades()
-	for blade: Sprite2D in _blades:
+	for i: int in _effect.count:
+		var blade := _blades[i]
 		for enemy: Enemy in run.horde.in_radius(position + blade.position, _effect.blade_radius):
 			if _age >= _next_hit.get(enemy.serial, 0.0):
 				_next_hit[enemy.serial] = _age + REHIT_TIME
@@ -43,8 +45,8 @@ func tick(delta: float) -> bool:
 
 func _place_blades() -> void:
 	var grow := minf(minf(_age, _effect.duration - _age) / FADE_TIME, 1.0)
-	for i: int in _blades.size():
-		var angle := _angle + TAU * i / _blades.size()
+	for i: int in _effect.count:
+		var angle := _angle + TAU * i / _effect.count
 		_blades[i].position = Vector2.from_angle(angle) * _effect.orbit_radius * grow
 		_blades[i].rotation = angle + PI / 2.0
 	modulate.a = grow

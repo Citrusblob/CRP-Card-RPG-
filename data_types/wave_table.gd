@@ -8,16 +8,20 @@ extends Resource
 
 @export_group("Spawn rate")
 ## Enemies per second at the start.
-@export var base_spawn_rate: float = 1.2
+@export var base_spawn_rate: float = 1.1
 ## Added per minute.
-@export var spawn_rate_per_minute: float = 1.4
+@export var spawn_rate_per_minute: float = 1.2
 ## Extra growth with the square of the minutes played.
 @export var spawn_rate_per_minute_squared: float = 0.35
 
 @export_group("Strength")
 ## +0.3 means 30% more HP per minute.
-@export var hp_growth_per_minute: float = 0.3
-@export var damage_growth_per_minute: float = 0.12
+@export var hp_growth_per_minute: float = 0.15
+## Extra growth with the square of the minutes played. Upgraded cards get
+## stronger the longer a run lasts, and this is what catches up with them.
+@export var hp_growth_per_minute_squared: float = 0.06
+@export var damage_growth_per_minute: float = 0.04
+@export var damage_growth_per_minute_squared: float = 0.03
 
 @export_group("Boss")
 @export var boss: EnemyData
@@ -32,11 +36,15 @@ func spawn_rate(time: float) -> float:
 
 
 func hp_multiplier(time: float) -> float:
-	return 1.0 + hp_growth_per_minute * time / 60.0
+	var minutes := time / 60.0
+	return 1.0 + hp_growth_per_minute * minutes \
+			+ hp_growth_per_minute_squared * minutes * minutes
 
 
 func damage_multiplier(time: float) -> float:
-	return 1.0 + damage_growth_per_minute * time / 60.0
+	var minutes := time / 60.0
+	return 1.0 + damage_growth_per_minute * minutes \
+			+ damage_growth_per_minute_squared * minutes * minutes
 
 
 func pick_enemy(time: float, rng: RandomNumberGenerator) -> EnemyData:

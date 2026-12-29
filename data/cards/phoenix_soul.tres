@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="4"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="5"]
 [ext_resource type="Texture2D" uid="uid://dv7vhhxanfttq" path="res://assets/cards/phoenix_soul.svg" id="6"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="7_3s0bx"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -22,6 +23,24 @@ stat = 4
 amount = 0.6
 duration = 30.0
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("7_3s0bx")
+property = "damage"
+amount = 25.0
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("7_3s0bx")
+property = "amount"
+amount = 0.08
+label = "Revive HP"
+as_percent = true
+
+[sub_resource type="Resource" id="upgrade_3"]
+script = ExtResource("7_3s0bx")
+property = "duration"
+amount = 3.0
+label = "Revive window"
+
 [resource]
 script = ExtResource("1")
 id = "phoenix_soul"
@@ -31,3 +50,4 @@ description = "Fire erupts for {damage} damage. If you die within {1.duration} s
 icon = ExtResource("6")
 tint = Color(0.4196, 0.1843, 0.0863, 1)
 effects = Array[ExtResource("5")]([SubResource("effect_1"), SubResource("effect_2")])
+upgrades = Array[ExtResource("7_3s0bx")]([SubResource("upgrade_1"), SubResource("upgrade_2"), SubResource("upgrade_3")])

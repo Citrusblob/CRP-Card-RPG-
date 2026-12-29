@@ -3,7 +3,7 @@ extends TestCase
 
 func _builder(deck: Dictionary[String, int]) -> DeckBuilder:
 	var collection: Dictionary[String, int] = {
-		"mend": 5, "ember_bolt": 3, "knife_fan": 3, "frost_nova": 3,
+		"mend": 9, "ember_bolt": 3, "knife_fan": 3, "frost_nova": 3,
 		"returning_axe": 3, "spike_trap": 3, "stone_ward": 3, "quickstep": 1,
 	}
 	return DeckBuilder.new(Game.deck_rules, collection, deck)
@@ -67,6 +67,14 @@ func test_deck_below_minimum_is_invalid() -> void:
 	check(not builder.counts.has("frost_nova"), "last copy removes the entry")
 	check(not builder.is_valid(), "nine cards are too few")
 	check(not builder.remove("frost_nova"), "removing a missing card does nothing")
+
+
+func test_deck_can_hold_five_copies_but_not_six() -> void:
+	var collection: Dictionary[String, int] = {"mend": 6, "ember_bolt": 6}
+	check(DeckBuilder.is_valid_deck({"mend": 5, "ember_bolt": 5}, collection, Game.deck_rules),
+			"five copies of each")
+	check(not DeckBuilder.is_valid_deck({"mend": 6, "ember_bolt": 5}, collection,
+			Game.deck_rules), "six copies")
 
 
 func test_editing_does_not_touch_the_original() -> void:

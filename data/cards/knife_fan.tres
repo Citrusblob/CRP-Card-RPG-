@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cnoeobxwgjr70" path="res://effects/projectile_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://d2iqk67mxe2w8" path="res://assets/cards/knife_fan.svg" id="5"]
+[ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="6_s74ua"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -16,6 +17,16 @@ spread_degrees = 70.0
 pierce = 2
 lifetime = 0.9
 
+[sub_resource type="Resource" id="upgrade_1"]
+script = ExtResource("6_s74ua")
+property = "count"
+label = "Knives"
+
+[sub_resource type="Resource" id="upgrade_2"]
+script = ExtResource("6_s74ua")
+property = "damage"
+amount = 3.0
+
 [resource]
 script = ExtResource("1")
 id = "knife_fan"
@@ -24,3 +35,4 @@ description = "Throws a fan of {count} knives. Each deals {damage} damage and pi
 icon = ExtResource("5")
 tint = Color(0.2275, 0.2627, 0.3373, 1)
 effects = Array[ExtResource("4")]([SubResource("effect_1")])
+upgrades = Array[ExtResource("6_s74ua")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

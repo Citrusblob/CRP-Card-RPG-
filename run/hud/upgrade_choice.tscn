@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://crfw0dx8ec4ds"]
+
+[ext_resource type="Script" uid="uid://0mut2pkqpufb" path="res://run/hud/upgrade_choice.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="2"]
+
+[node name="UpgradeChoice" type="Button"]
+custom_minimum_size = Vector2(250, 450)
+offset_right = 250.0
+offset_bottom = 450.0
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -14.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"HeadingLabel"
+text = "1"
+
+[node name="CardView" parent="Layout" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_filter = 2
+hover_lift = false
+
+[node name="UpgradeLevel" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"MutedLabel"
+text = "Upgrade 0 → 1 of 5"
+
+[node name="Changes" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.5608, 0.9412, 0.6431, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+theme_type_variation = &"SubheadingLabel"
+text = "Damage 16 → 20"

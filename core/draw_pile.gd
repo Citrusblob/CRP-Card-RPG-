@@ -28,6 +28,19 @@ func draw() -> String:
 	return id
 
 
+## Takes the card that was drawn last out of the deck for good.
+func remove_last_drawn() -> void:
+	_discard.pop_back()
+
+
+## Copies of each card that are still in the deck, drawn or not.
+func remaining() -> Dictionary[String, int]:
+	var counts: Dictionary[String, int] = {}
+	for id: String in _draw + _discard:
+		counts[id] = counts.get(id, 0) + 1
+	return counts
+
+
 func draw_count() -> int:
 	return _draw.size()
 

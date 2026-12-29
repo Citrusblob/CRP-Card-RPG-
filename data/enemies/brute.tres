@@ -14,6 +14,7 @@ radius = 27.0
 sprite_size = 72.0
 knockback_resistance = 0.7
 death_color = Color(0.4902, 0.549, 0.651, 1)
+xp = 5
 coin_chance = 1.0
 coin_value = 4
 coin_count = 2

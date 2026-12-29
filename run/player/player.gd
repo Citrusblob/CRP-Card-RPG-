@@ -67,6 +67,12 @@ func heal(amount: float) -> void:
 		run.fx.number(position + Vector2(0, -30), healed, Color("7dff9b"))
 
 
+func lose_max_hp(amount: float) -> void:
+	var lost := vitals.lower_max_hp(amount, run.balance.min_max_hp)
+	if lost > 0.0:
+		run.fx.number(position + Vector2(0, -30), lost, Color("ff5a6e"))
+
+
 func on_damage_dealt(amount: float) -> void:
 	var healed := minf(amount * buffs.total(BuffTracker.Stat.LIFESTEAL), _lifesteal_budget)
 	if healed > 0.0:
