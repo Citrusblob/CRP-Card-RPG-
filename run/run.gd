@@ -63,6 +63,12 @@ func _process(delta: float) -> void:
 	step(minf(delta, MAX_STEP), Input.get_vector("move_left", "move_right", "move_up", "move_down"))
 
 
+func _notification(what: int) -> void:
+	# Closing the window in the middle of a run keeps its coins.
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
+		finish()
+
+
 func step(delta: float, move: Vector2) -> void:
 	if is_over:
 		fx.tick(delta)
