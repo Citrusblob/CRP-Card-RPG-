@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bkoii7djauf07"]
+
+[ext_resource type="Script" uid="uid://ch78um0da07ol" path="res://data_types/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cl3conk1ui83e" path="res://assets/enemies/gnat.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Gnat"
+texture = ExtResource("2")
+max_hp = 9.0
+speed = 128.0
+contact_damage = 5.0
+radius = 12.0
+sprite_size = 36.0
+death_color = Color(1, 0.4157, 0.2706, 1)
+coin_chance = 0.35

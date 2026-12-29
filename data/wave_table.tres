@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="WaveTable" format=3 uid="uid://mx6175tyqmpl"]
+
+[ext_resource type="Script" uid="uid://d03ghcseln7ux" path="res://data_types/wave_table.gd" id="1"]
+[ext_resource type="Script" uid="uid://bh4t2mueaxcaf" path="res://data_types/spawn_entry.gd" id="2"]
+[ext_resource type="Resource" uid="uid://clob2unclnrf8" path="res://data/enemies/husk.tres" id="3"]
+[ext_resource type="Resource" uid="uid://bkoii7djauf07" path="res://data/enemies/gnat.tres" id="4"]
+[ext_resource type="Resource" uid="uid://cnemmu380oyml" path="res://data/enemies/brute.tres" id="5"]
+[ext_resource type="Resource" uid="uid://qwxrpar4npkx" path="res://data/enemies/hexer.tres" id="6"]
+[ext_resource type="Resource" uid="uid://bb8eikr44u2sq" path="res://data/enemies/ooze.tres" id="7"]
+[ext_resource type="Resource" uid="uid://bqnybcmeitwm0" path="res://data/enemies/warden.tres" id="8"]
+
+[sub_resource type="Resource" id="spawn_husk"]
+script = ExtResource("2")
+enemy = ExtResource("3")
+weight = 10.0
+
+[sub_resource type="Resource" id="spawn_gnat"]
+script = ExtResource("2")
+enemy = ExtResource("4")
+start_time = 25.0
+weight = 7.0
+
+[sub_resource type="Resource" id="spawn_brute"]
+script = ExtResource("2")
+enemy = ExtResource("5")
+start_time = 60.0
+weight = 2.0
+
+[sub_resource type="Resource" id="spawn_hexer"]
+script = ExtResource("2")
+enemy = ExtResource("6")
+start_time = 80.0
+weight = 2.0
+
+[sub_resource type="Resource" id="spawn_ooze"]
+script = ExtResource("2")
+enemy = ExtResource("7")
+start_time = 105.0
+weight = 3.0
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("spawn_husk"), SubResource("spawn_gnat"), SubResource("spawn_brute"), SubResource("spawn_hexer"), SubResource("spawn_ooze")])
+boss = ExtResource("8")

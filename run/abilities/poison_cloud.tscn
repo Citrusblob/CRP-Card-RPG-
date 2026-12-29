@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bcic7tx55dttv"]
+
+[ext_resource type="Script" uid="uid://cx0eol2mo34ed" path="res://run/abilities/poison_cloud.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://gllx35sggee3" path="res://assets/fx/puff.svg" id="2"]
+
+[node name="PoisonCloud" type="Node2D" node_paths=PackedStringArray("puffs")]
+script = ExtResource("1")
+puffs = [NodePath("Puff1"), NodePath("Puff2"), NodePath("Puff3"), NodePath("Puff4"), NodePath("Puff5")]
+
+[node name="Puff1" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2")
+
+[node name="Puff2" type="Sprite2D" parent="."]
+position = Vector2(-38, -18)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2")
+
+[node name="Puff3" type="Sprite2D" parent="."]
+position = Vector2(36, -24)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2")
+
+[node name="Puff4" type="Sprite2D" parent="."]
+position = Vector2(-24, 34)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2")
+
+[node name="Puff5" type="Sprite2D" parent="."]
+position = Vector2(34, 30)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2")

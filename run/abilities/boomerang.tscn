@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://2mlawm36no2r"]
+
+[ext_resource type="Script" uid="uid://cdvq0rarwonc0" path="res://run/abilities/boomerang.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://r5td48wj3ue4" path="res://assets/fx/glow.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://ba8nlffd78ns1" path="res://assets/fx/axe.svg" id="4"]
+
+[node name="Boomerang" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = ExtResource("2")
+modulate = Color(0.6235, 0.7529, 0.9098, 0.45)
+texture = ExtResource("3")
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4")

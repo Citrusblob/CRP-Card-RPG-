@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GameBalance" format=3 uid="uid://dn78lqbvwa5l2"]
+
+[ext_resource type="Script" uid="uid://ban2ogeksyeuq" path="res://data_types/game_balance.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+pickup_radius = 120.0

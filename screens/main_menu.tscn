@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bqp02ywrncwdd"]
+
+[ext_resource type="Script" uid="uid://bhqa0rb4xwinp" path="res://screens/main_menu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://o3iyr8fq0nlb" path="res://ui/background.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://081s8qrfk4fq" path="res://assets/world/coin.svg" id="4"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+card_scene = ExtResource("2")
+
+[node name="Background" parent="." instance=ExtResource("3")]
+layout_mode = 1
+
+[node name="Layout" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 90.0
+offset_right = -60.0
+theme_override_constants/separation = 60
+
+[node name="Menu" type="VBoxContainer" parent="Layout"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Layout/Menu"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Card RPG"
+
+[node name="Tagline" type="Label" parent="Layout/Menu"]
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "Your deck fights. You survive."
+
+[node name="CoinRow" type="HBoxContainer" parent="Layout/Menu"]
+layout_mode = 2
+
+[node name="CoinIcon" type="TextureRect" parent="Layout/Menu/CoinRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="Layout/Menu/CoinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "0"
+
+[node name="StartButton" type="Button" parent="Layout/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+theme_type_variation = &"PrimaryButton"
+text = "Start run"
+
+[node name="DeckButton" type="Button" parent="Layout/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Deck"
+
+[node name="ShopButton" type="Button" parent="Layout/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Shop"
+
+[node name="QuitButton" type="Button" parent="Layout/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Quit"
+
+[node name="StatsLabel" type="Label" parent="Layout/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Best time 00:00"
+
+[node name="Showcase" type="CenterContainer" parent="Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CardFan" type="Control" parent="Layout/Showcase"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 260)
+layout_mode = 2

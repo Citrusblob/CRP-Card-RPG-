@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnduhs15ikg3q"]
+
+[ext_resource type="Script" uid="uid://bywae48r5rgq6" path="res://tests/simulate_runs.gd" id="1"]
+
+[node name="SimulateRuns" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://8yh6vrpfad2"]
+
+[ext_resource type="Script" uid="uid://28rwt6kxiyt2" path="res://run/abilities/lightning.gd" id="1"]
+[ext_resource type="Material" uid="uid://yeynxpfvdldx" path="res://assets/fx/additive.tres" id="2"]
+
+[node name="Lightning" type="Node2D" node_paths=PackedStringArray("core", "halo")]
+script = ExtResource("1")
+core = NodePath("Core")
+halo = NodePath("Halo")
+
+[node name="Halo" type="Line2D" parent="."]
+width = 13.0
+default_color = Color(0.2471, 0.6588, 1, 0.4)
+joint_mode = 2
+material = ExtResource("2")
+
+[node name="Core" type="Line2D" parent="."]
+width = 3.5
+default_color = Color(0.9098, 0.9843, 1, 1)
+joint_mode = 2

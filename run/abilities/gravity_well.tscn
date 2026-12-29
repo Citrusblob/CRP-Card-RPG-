@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dqqm4qpjsxelv"]
+
+[ext_resource type="Script" uid="uid://b47wv1c3umbav" path="res://run/abilities/gravity_well.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cgo5qjpu5idqm" path="res://assets/fx/swirl.svg" id="2"]
+
+[node name="GravityWell" type="Node2D" node_paths=PackedStringArray("swirl")]
+script = ExtResource("1")
+swirl = NodePath("Swirl")
+
+[node name="Swirl" type="Sprite2D" parent="."]
+texture = ExtResource("2")

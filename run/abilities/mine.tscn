@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bhpxwxon6qm7k"]
+
+[ext_resource type="Script" uid="uid://dqvlt0riow4xg" path="res://run/abilities/mine.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://clwlcp71f5y2g" path="res://assets/fx/mine.svg" id="2"]
+
+[node name="Mine" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2")

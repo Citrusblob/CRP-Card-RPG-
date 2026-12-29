@@ -1,0 +1,374 @@
+[gd_scene format=3 uid="uid://dkmbpdoryy8hw"]
+
+[ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cea0ksj5wei17" path="res://run/abilities/nova.tscn" id="2"]
+[ext_resource type="Script" uid="uid://djgiknaam2k7i" path="res://run/run.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://btl0gdxosw5jj" path="res://run/abilities/blast.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://dijjs1sql2f5i" path="res://assets/world/ground.svg" id="5"]
+[ext_resource type="Script" uid="uid://bbmjqew1x1kad" path="res://run/pickups/coin_field.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://tq3gci6ueoxh" path="res://run/pickups/coin.tscn" id="7"]
+[ext_resource type="Script" uid="uid://ci4gp6tqtpekq" path="res://run/enemies/horde.gd" id="8"]
+[ext_resource type="PackedScene" uid="uid://d21mbkty0yfu3" path="res://run/enemies/enemy.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://dyr3xuodab4oh" path="res://run/abilities/enemy_bolt.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://b2jtvvqxbmu24" path="res://run/player/player.tscn" id="11"]
+[ext_resource type="Script" uid="uid://dfqk21emld8fs" path="res://run/fx.gd" id="12"]
+[ext_resource type="Script" uid="uid://b1ar3bqb375nv" path="res://run/hud/hud.gd" id="13"]
+[ext_resource type="PackedScene" uid="uid://bx13lkxnpj1yu" path="res://run/hud/buff_icon.tscn" id="14"]
+[ext_resource type="Texture2D" uid="uid://081s8qrfk4fq" path="res://assets/world/coin.svg" id="15"]
+[ext_resource type="Texture2D" uid="uid://d4jcxbt0jcacl" path="res://assets/ui/skull.svg" id="16"]
+[ext_resource type="PackedScene" uid="uid://bq7cwm3l4dkdp" path="res://ui/card_view.tscn" id="17"]
+[ext_resource type="Texture2D" uid="uid://b10aydigdgly6" path="res://assets/ui/timer_ring.svg" id="18"]
+[ext_resource type="Script" uid="uid://dpdwfaxok81u0" path="res://run/hud/pause_menu.gd" id="19"]
+
+[sub_resource type="Resource" id="revive_nova"]
+script = ExtResource("1")
+scene = ExtResource("2")
+damage = 120.0
+radius = 320.0
+expand_time = 0.4
+knockback = 130.0
+color = Color(1, 0.6902, 0.1804, 1)
+
+[node name="Run" type="Node2D"]
+script = ExtResource("3")
+blast_scene = ExtResource("4")
+revive_effect = SubResource("revive_nova")
+
+[node name="Ground" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+z_index = -10
+texture_repeat = 2
+texture = ExtResource("5")
+region_enabled = true
+region_rect = Rect2(0, 0, 4096, 3072)
+
+[node name="Coins" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6")
+coin_scene = ExtResource("7")
+
+[node name="Horde" type="Node2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+script = ExtResource("8")
+enemy_scene = ExtResource("9")
+bolt_scene = ExtResource("10")
+
+[node name="Abilities" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Player" parent="." instance=ExtResource("11")]
+unique_name_in_owner = true
+
+[node name="Fx" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("12")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("13")
+buff_icon_scene = ExtResource("14")
+
+[node name="StasisTint" type="ColorRect" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2471, 0.5608, 1, 0.16)
+
+[node name="HurtFlash" type="ColorRect" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8471, 0.1176, 0.1961, 0)
+
+[node name="TopLeft" type="VBoxContainer" parent="Hud"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 300.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HpBar" type="ProgressBar" parent="Hud/TopLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 28)
+layout_mode = 2
+mouse_filter = 2
+value = 70.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="Hud/TopLeft/HpBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 15
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShieldLabel" type="Label" parent="Hud/TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_override_colors/font_color = Color(0.8118, 0.8941, 0.9686, 1)
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"HudLabel"
+text = "+30 shield"
+
+[node name="Buffs" type="HBoxContainer" parent="Hud/TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TimeLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 80.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 34
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="Announcement" type="Label" parent="Hud"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 118.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+
+[node name="TopRight" type="VBoxContainer" parent="Hud"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 90.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="CoinRow" type="HBoxContainer" parent="Hud/TopRight"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="CoinLabel" type="Label" parent="Hud/TopRight/CoinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_type_variation = &"HudLabel"
+text = "0"
+
+[node name="Icon" type="TextureRect" parent="Hud/TopRight/CoinRow"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("15")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KillRow" type="HBoxContainer" parent="Hud/TopRight"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="KillLabel" type="Label" parent="Hud/TopRight/KillRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_type_variation = &"HudLabel"
+text = "0"
+
+[node name="Icon" type="TextureRect" parent="Hud/TopRight/KillRow"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("16")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DebugLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -90.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Hint" type="Label" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -52.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"HudLabel"
+text = "Move with WASD or the arrow keys. Your cards cast themselves."
+horizontal_alignment = 1
+
+[node name="BottomLeft" type="HBoxContainer" parent="Hud"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -260.0
+offset_right = 300.0
+offset_bottom = -18.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="LastCard" parent="Hud/BottomLeft" instance=ExtResource("17")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+hover_lift = false
+
+[node name="DrawInfo" type="VBoxContainer" parent="Hud/BottomLeft"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="EchoLabel" type="Label" parent="Hud/BottomLeft/DrawInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_override_colors/font_color = Color(1, 0.6157, 0.9529, 1)
+theme_type_variation = &"HudLabel"
+text = "Echo x3"
+
+[node name="TimerRing" type="TextureProgressBar" parent="Hud/BottomLeft/DrawInfo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+max_value = 2.0
+step = 0.0
+value = 1.2
+fill_mode = 4
+nine_patch_stretch = false
+texture_under = ExtResource("18")
+texture_progress = ExtResource("18")
+tint_under = Color(0.0706, 0.0824, 0.1137, 0.75)
+tint_progress = Color(0.949, 0.7569, 0.3059, 1)
+
+[node name="TimerLabel" type="Label" parent="Hud/BottomLeft/DrawInfo/TimerRing"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HudLabel"
+text = "1.2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PileLabel" type="Label" parent="Hud/BottomLeft/DrawInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_type_variation = &"HudLabel"
+text = "Draw pile 12
+Discard 0"
+
+[node name="PauseMenu" type="Control" parent="Hud"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19")
+
+[node name="Dim" type="ColorRect" parent="Hud/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.051, 0.0627, 0.0863, 0.7)
+
+[node name="Center" type="CenterContainer" parent="Hud/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Hud/PauseMenu/Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="Hud/PauseMenu/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Hud/PauseMenu/Center/Panel/Layout"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"HeadingLabel"
+text = "Paused"
+
+[node name="ResumeButton" type="Button" parent="Hud/PauseMenu/Center/Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+theme_type_variation = &"PrimaryButton"
+text = "Resume"
+
+[node name="EndButton" type="Button" parent="Hud/PauseMenu/Center/Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "End run"

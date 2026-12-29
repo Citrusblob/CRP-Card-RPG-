@@ -1,0 +1,54 @@
+class_name WaveTable
+extends Resource
+## How the horde grows over a run.
+
+@export var entries: Array[SpawnEntry] = []
+## Spawning pauses while this many enemies are alive.
+@export var max_alive: int = 600
+
+@export_group("Spawn rate")
+## Enemies per second at the start.
+@export var base_spawn_rate: float = 1.2
+## Added per minute.
+@export var spawn_rate_per_minute: float = 1.4
+## Extra growth with the square of the minutes played.
+@export var spawn_rate_per_minute_squared: float = 0.35
+
+@export_group("Strength")
+## +0.3 means 30% more HP per minute.
+@export var hp_growth_per_minute: float = 0.3
+@export var damage_growth_per_minute: float = 0.12
+
+@export_group("Boss")
+@export var boss: EnemyData
+## Seconds between bosses. 0 = no bosses.
+@export var boss_interval: float = 120.0
+
+
+func spawn_rate(time: float) -> float:
+	var minutes := time / 60.0
+	return base_spawn_rate + spawn_rate_per_minute * minutes \
+			+ spawn_rate_per_minute_squared * minutes * minutes
+
+
+func hp_multiplier(time: float) -> float:
+	return 1.0 + hp_growth_per_minute * time / 60.0
+
+
+func damage_multiplier(time: float) -> float:
+	return 1.0 + damage_growth_per_minute * time / 60.0
+
+
+func pick_enemy(time: float, rng: RandomNumberGenerator) -> EnemyData:
+	var total := 0.0
+	for entry: SpawnEntry in entries:
+		if entry.is_active(time):
+			total += entry.weight
+	var roll := rng.randf() * total
+	for entry: SpawnEntry in entries:
+		if not entry.is_active(time):
+			continue
+		roll -= entry.weight
+		if roll < 0.0:
+			return entry.enemy
+	return null

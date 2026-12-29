@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://tq3gci6ueoxh"]
+
+[ext_resource type="Texture2D" uid="uid://081s8qrfk4fq" path="res://assets/world/coin.svg" id="1"]
+[ext_resource type="Script" uid="uid://cv432o5bglesq" path="res://run/pickups/coin.gd" id="2"]
+
+[node name="Coin" type="Sprite2D"]
+texture = ExtResource("1")
+scale = Vector2(0.27, 0.27)
+script = ExtResource("2")

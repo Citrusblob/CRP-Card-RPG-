@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ca3me2s3aotre"]
+
+[ext_resource type="Script" uid="uid://efxrk8v6a8m5" path="res://ui/deck_row.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://doyu7nv5y5jhd" path="res://assets/cards/ember_bolt.svg" id="2"]
+[ext_resource type="FontVariation" uid="uid://bk4gl1pjm7nwo" path="res://ui/bold_font.tres" id="3"]
+
+[node name="DeckRow" type="Button"]
+custom_minimum_size = Vector2(0, 40)
+offset_right = 300.0
+offset_bottom = 40.0
+tooltip_text = "Remove one copy"
+script = ExtResource("1")
+
+[node name="Layout" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -14.0
+offset_bottom = -4.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardName" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ember Bolt"
+
+[node name="Count" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+text = "x3"

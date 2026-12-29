@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="DeckRules" format=3 uid="uid://dsaphu3eeowu4"]
+
+[ext_resource type="Script" uid="uid://co8ph2fulp508" path="res://data_types/deck_rules.gd" id="1"]
+[ext_resource type="Script" uid="uid://cqeancn8gklqr" path="res://data_types/deck_entry.gd" id="2"]
+[ext_resource type="Resource" uid="uid://kt5sa0s16w2q" path="res://data/cards/ember_bolt.tres" id="3"]
+[ext_resource type="Resource" uid="uid://btyhoe5r2wihh" path="res://data/cards/knife_fan.tres" id="4"]
+[ext_resource type="Resource" uid="uid://c2ke24yo6tvho" path="res://data/cards/frost_nova.tres" id="5"]
+[ext_resource type="Resource" uid="uid://dn8ntdu5bjsq7" path="res://data/cards/returning_axe.tres" id="6"]
+[ext_resource type="Resource" uid="uid://can3jvxfrjn5t" path="res://data/cards/spike_trap.tres" id="7"]
+[ext_resource type="Resource" uid="uid://cxyvyqbjov03m" path="res://data/cards/stone_ward.tres" id="8"]
+[ext_resource type="Resource" uid="uid://32lli5u1hml8" path="res://data/cards/mend.tres" id="9"]
+
+[sub_resource type="Resource" id="starter_ember_bolt"]
+script = ExtResource("2")
+card = ExtResource("3")
+count = 3
+
+[sub_resource type="Resource" id="starter_knife_fan"]
+script = ExtResource("2")
+card = ExtResource("4")
+count = 2
+
+[sub_resource type="Resource" id="starter_frost_nova"]
+script = ExtResource("2")
+card = ExtResource("5")
+count = 2
+
+[sub_resource type="Resource" id="starter_returning_axe"]
+script = ExtResource("2")
+card = ExtResource("6")
+count = 2
+
+[sub_resource type="Resource" id="starter_spike_trap"]
+script = ExtResource("2")
+card = ExtResource("7")
+
+[sub_resource type="Resource" id="starter_stone_ward"]
+script = ExtResource("2")
+card = ExtResource("8")
+
+[sub_resource type="Resource" id="starter_mend"]
+script = ExtResource("2")
+card = ExtResource("9")
+
+[resource]
+script = ExtResource("1")
+starter_deck = Array[ExtResource("2")]([SubResource("starter_ember_bolt"), SubResource("starter_knife_fan"), SubResource("starter_frost_nova"), SubResource("starter_returning_axe"), SubResource("starter_spike_trap"), SubResource("starter_stone_ward"), SubResource("starter_mend")])
