@@ -66,9 +66,12 @@ func setup(enemy_data: EnemyData, new_serial: int, at: Vector2, hp_multiplier: f
 	show()
 
 
-func apply_slow(amount: float, duration: float) -> void:
+func apply_slow(amount: float, duration: float, extend: bool = false) -> void:
 	slow = maxf(slow, amount) if slow_time > 0.0 else amount
-	slow_time = maxf(slow_time, duration)
+	if extend and slow_time > 0.0:
+		slow_time += duration
+	else:
+		slow_time = maxf(slow_time, duration)
 
 
 func set_look(look: Look) -> void:

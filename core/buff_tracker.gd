@@ -1,7 +1,8 @@
 class_name BuffTracker
 extends RefCounted
 ## Timed player buffs. The same buff from the same card refreshes instead of
-## stacking; buffs from different cards add up.
+## stacking; buffs from different cards add up. An echo stacks, so the second
+## cast counts while both are running.
 
 enum Stat {
 	MOVE_SPEED, ## +0.5 = 50% faster.
@@ -24,16 +25,22 @@ class Buff:
 var active: Array[Buff] = []
 
 
-func add(source: String, stat: Stat, amount: float, duration: float) -> void:
-	var buff := _find(source, stat)
-	if buff == null:
-		buff = Buff.new()
-		buff.source = source
-		buff.stat = stat
-		active.append(buff)
-	buff.amount = amount
-	buff.duration = duration
-	buff.remaining = maxf(buff.remaining, duration)
+func add(source: String, stat: Stat, amount: float, duration: float,
+		stack: bool = false) -> void:
+	if not stack:
+		var buff := _find(source, stat)
+		if buff != null:
+			buff.amount = amount
+			buff.duration = duration
+			buff.remaining = maxf(buff.remaining, duration)
+			return
+	var created := Buff.new()
+	created.source = source
+	created.stat = stat
+	created.amount = amount
+	created.duration = duration
+	created.remaining = duration
+	active.append(created)
 
 
 func total(stat: Stat) -> float:

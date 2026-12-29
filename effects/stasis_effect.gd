@@ -8,4 +8,4 @@ extends CardEffect
 
 
 func cast(run: Run, _card: CardData) -> void:
-	run.horde.freeze(duration, bonus_damage)
+	run.horde.freeze(duration, bonus_damage, run.casting_echo)

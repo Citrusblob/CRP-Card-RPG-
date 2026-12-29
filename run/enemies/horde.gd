@@ -45,7 +45,11 @@ func is_frozen() -> bool:
 	return freeze_time > 0.0
 
 
-func freeze(duration: float, bonus_damage: float) -> void:
+func freeze(duration: float, bonus_damage: float, stack: bool = false) -> void:
+	if stack and freeze_time > 0.0:
+		freeze_time += duration
+		frozen_bonus_damage += bonus_damage
+		return
 	freeze_time = maxf(freeze_time, duration)
 	frozen_bonus_damage = bonus_damage
 

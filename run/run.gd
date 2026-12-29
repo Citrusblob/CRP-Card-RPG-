@@ -36,6 +36,8 @@ var kills: int = 0
 var coins: int = 0
 ## Casts left that get an echo.
 var echo_charges: int = 0
+## True while an echo is resolving, so lasting effects can stack.
+var casting_echo: bool = false
 var draw_timer: float = 0.0
 ## Seconds that cards added to the current wait.
 var draw_delay: float = 0.0
@@ -157,6 +159,8 @@ func choose_upgrade(id: String) -> void:
 ## An echo is a second full cast, with the drawbacks of the card. It is not a card
 ## from the deck, so it is never echoed again and no copy leaves the deck for it.
 func play_card(card: CardData, is_echo: bool = false) -> void:
+	var previous_echo := casting_echo
+	casting_echo = is_echo
 	card = equipment.change_card(self, card, is_echo)
 	card_played.emit(card, is_echo)
 	# Before the effects, because they can play further cards.
@@ -167,6 +171,7 @@ func play_card(card: CardData, is_echo: bool = false) -> void:
 	for effect: CardEffect in card.effects:
 		effect.cast(self, card)
 	equipment.on_cast(self, card, is_echo)
+	casting_echo = previous_echo
 
 
 ## Seconds between timed draws. The time saved by equipment and by cards is added up.
@@ -213,15 +218,12 @@ func spawn(scene: PackedScene, at: Vector2) -> Ability:
 	return ability
 
 
-## Thornmail answers a hit on the player. Overlapping casts use the strongest one.
+## Thornmail answers a hit on the player. Overlapping casts all strike.
 func retaliate_thorns() -> void:
-	var best: Thornmail = null
 	for ability: Ability in _abilities:
 		var mail := ability as Thornmail
-		if mail != null and (best == null or mail.damage() > best.damage()):
-			best = mail
-	if best != null:
-		best.retaliate()
+		if mail != null:
+			mail.retaliate()
 
 
 func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void:

@@ -10,12 +10,15 @@ const FADE_TIME := 0.25
 var _effect: NovaEffect
 var _age: float
 var _hits: Dictionary[int, bool] = {}
+## Remembered at launch: the ring hits later, after the cast has finished.
+var _from_echo: bool = false
 
 
 func launch(effect: NovaEffect) -> void:
 	_effect = effect
 	_age = 0.0
 	_hits.clear()
+	_from_echo = run.casting_echo
 	modulate = effect.color
 	_update_look(0.0)
 
@@ -35,7 +38,7 @@ func tick(delta: float) -> bool:
 
 func _affect(enemy: Enemy) -> void:
 	if _effect.slow > 0.0:
-		enemy.apply_slow(_effect.slow, _effect.slow_duration)
+		enemy.apply_slow(_effect.slow, _effect.slow_duration, _from_echo)
 	var push := (enemy.position - position).normalized() * _effect.knockback
 	run.hit(enemy, _effect.damage, push)
 
