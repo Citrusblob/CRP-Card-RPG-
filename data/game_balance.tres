@@ -5,3 +5,5 @@
 [resource]
 script = ExtResource("1")
 pickup_radius = 120.0
+magnet_chance_normal = 0.00125
+magnet_chance_boss = 0.4

@@ -30,6 +30,9 @@
 [ext_resource type="PackedScene" uid="uid://c1b4qanmx4r8g" path="res://run/hud/equipment_toast.tscn" id="53"]
 [ext_resource type="PackedScene" path="res://run/hud/boss_bar.tscn" id="54"]
 [ext_resource type="PackedScene" path="res://ui/dps_meter.tscn" id="55"]
+[ext_resource type="Script" path="res://run/pickups/magnet_drop_field.gd" id="56"]
+[ext_resource type="PackedScene" path="res://run/pickups/magnet_drop.tscn" id="57"]
+[ext_resource type="Texture2D" path="res://assets/world/magnet.svg" id="58"]
 
 [sub_resource type="Resource" id="revive_nova"]
 script = ExtResource("1")
@@ -94,6 +97,11 @@ script = ExtResource("sounds")
 unique_name_in_owner = true
 script = ExtResource("50")
 drop_scene = ExtResource("51")
+
+[node name="Magnets" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("56")
+drop_scene = ExtResource("57")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 script = ExtResource("13")
@@ -267,10 +275,10 @@ horizontal_alignment = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -140.0
+offset_left = -180.0
 offset_top = 24.0
 offset_right = -20.0
-offset_bottom = 100.0
+offset_bottom = 140.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_constants/separation = 4
@@ -314,6 +322,29 @@ custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("16")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MagnetRow" type="HBoxContainer" parent="Hud/TopRight"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="MagnetLabel" type="Label" parent="Hud/TopRight/MagnetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"HudLabel"
+text = "x1  Space"
+
+[node name="Icon" type="TextureRect" parent="Hud/TopRight/MagnetRow"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("58")
 expand_mode = 1
 stretch_mode = 5
 

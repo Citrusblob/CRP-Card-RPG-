@@ -44,6 +44,12 @@ extends Resource
 ## Most HP per second that lifesteal can restore.
 @export var lifesteal_cap_per_second: float = 8.0
 
+@export_group("Magnet")
+## Chance that a normal enemy drops a magnet. 1/800 = 0.125%.
+@export_range(0.0, 1.0, 0.0001) var magnet_chance_normal: float = 0.00125
+## Chance that a boss drops a magnet.
+@export_range(0.0, 1.0, 0.0001) var magnet_chance_boss: float = 0.4
+
 
 func xp_for_next_level(level: int) -> int:
 	var gained := level - 1

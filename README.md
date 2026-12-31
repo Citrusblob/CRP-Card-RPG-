@@ -20,6 +20,7 @@ From a terminal: `godot --path .`
 | Key | Action |
 | --- | --- |
 | WASD or arrow keys | Move |
+| Space | Use a held magnet |
 | Mouse, or 1, 2 and 3 | Choose an upgrade after a level-up |
 | Esc | Pause, or go back |
 | F3 | Show FPS and enemy count |
@@ -83,6 +84,13 @@ with 75% common, 20% rare, 4.3% super rare and 0.7% mythic. The player walks ove
 piece to pick it up. It is saved right away, so it stays after a death. Equipment
 is changed in the main menu under **Equipment** and counts from the next run on.
 
+## Magnet
+
+A rare consumable. Normal enemies drop one in 800 kills. Bosses drop one 40% of
+the time. Walk over it to hold it, then press **Space** to collect every XP gem
+and coin currently on the map. The XP and gold are granted the same way as
+walking over those pickups, including level-ups. Magnets last only for the run.
+
 To add a piece, duplicate a file in `data/equipment/` and change it in the Inspector:
 
 - **Id**: unique, and never changed later, because saves refer to it. Use the file name.
@@ -117,7 +125,7 @@ How equipment adds up with everything else:
 
 | File | Contents |
 | --- | --- |
-| `data/game_balance.tres` | Draw interval, XP per level, player HP and speed, pickup radius, limits |
+| `data/game_balance.tres` | Draw interval, XP per level, player HP and speed, pickup radius, magnet drop chances, limits |
 | `data/wave_table.tres` | Which enemies spawn when, spawn rate, growth, bosses |
 | `data/enemies/*.tres` | HP, speed, damage, XP and coins per enemy |
 | `data/deck_rules.tres` | Deck size, copy limit, starter deck |
