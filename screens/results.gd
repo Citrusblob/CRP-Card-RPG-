@@ -13,6 +13,8 @@ const MAX_DETAILED := 2
 @onready var _earned_label: Label = %EarnedLabel
 @onready var _total_label: Label = %TotalLabel
 @onready var _found: HFlowContainer = %Found
+@onready var _dps_panel: VBoxContainer = %DpsPanel
+@onready var _dps_meter: DpsMeter = %DpsMeter
 @onready var _again_button: Button = %AgainButton
 @onready var _shop_button: Button = %ShopButton
 @onready var _deck_button: Button = %DeckButton
@@ -33,6 +35,9 @@ func _ready() -> void:
 	_kill_label.text = str(summary.kills)
 	_earned_label.text = "+%d" % summary.coins
 	_show_found(summary.equipment)
+	_dps_meter.compact = false
+	_dps_meter.show_rows(summary.damage, summary.time)
+	_dps_panel.visible = not summary.damage.is_empty()
 	_again_button.grab_focus()
 	Sfx.play(&"results_record" if summary.is_best_time else &"results")
 	var before := Game.profile.coins - summary.coins

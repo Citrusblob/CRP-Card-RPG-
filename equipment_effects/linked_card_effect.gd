@@ -19,5 +19,8 @@ func on_cast(run: Run, card: CardData, _is_echo: bool) -> void:
 	if _casts % every != 0:
 		return
 	var second := run.upgrades.get_card(casts.id)
+	# The linked card is the damage source, not the equipment that cast it.
+	run.push_card_damage(second)
 	for effect: CardEffect in second.effects:
 		effect.cast(run, second)
+	run.pop_damage_source()

@@ -8,6 +8,9 @@ var bonus_damage: float = 0.0
 
 var _totals: Dictionary[EquipmentStat.Type, float]
 var _effects: Array[EquipmentEffect] = []
+var _effect_ids: Array[String] = []
+var _effect_names: Array[String] = []
+var _effect_icons: Array[Texture2D] = []
 
 
 func _init(items: Array[EquipmentItem], rules: EquipmentRules) -> void:
@@ -15,6 +18,9 @@ func _init(items: Array[EquipmentItem], rules: EquipmentRules) -> void:
 	for item: EquipmentItem in items:
 		if item.data.effect != null:
 			_effects.append(item.data.effect.duplicate() as EquipmentEffect)
+			_effect_ids.append(item.data.id)
+			_effect_names.append(item.data.display_name)
+			_effect_icons.append(item.data.icon)
 
 
 func stat(type: EquipmentStat.Type) -> float:
@@ -32,25 +38,39 @@ func gives_echo(run: Run) -> bool:
 
 
 func on_cast(run: Run, card: CardData, is_echo: bool) -> void:
-	for effect: EquipmentEffect in _effects:
-		effect.on_cast(run, card, is_echo)
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].on_cast(run, card, is_echo)
+		run.pop_damage_source()
 
 
 func on_impact(run: Run, card_effect: CardEffect, at: Vector2) -> void:
-	for effect: EquipmentEffect in _effects:
-		effect.on_impact(run, card_effect, at)
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].on_impact(run, card_effect, at)
+		run.pop_damage_source()
 
 
 func on_enemy_died(run: Run, enemy: Enemy) -> void:
-	for effect: EquipmentEffect in _effects:
-		effect.on_enemy_died(run, enemy)
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].on_enemy_died(run, enemy)
+		run.pop_damage_source()
 
 
 func on_shield_hit(run: Run, absorbed: float) -> void:
-	for effect: EquipmentEffect in _effects:
-		effect.on_shield_hit(run, absorbed)
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].on_shield_hit(run, absorbed)
+		run.pop_damage_source()
 
 
 func tick(run: Run, delta: float) -> void:
-	for effect: EquipmentEffect in _effects:
-		effect.tick(run, delta)
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].tick(run, delta)
+		run.pop_damage_source()
+
+
+func _begin_damage(run: Run, index: int) -> void:
+	run.push_equipment_damage(_effect_ids[index], _effect_names[index], _effect_icons[index])

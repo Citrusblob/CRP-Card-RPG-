@@ -28,6 +28,13 @@ While a boss is alive, a wide health bar at the top of the screen shows its name
 and remaining HP. The bar flashes when the boss is hit and goes away when it dies.
 If two bosses are alive, both bars are shown.
 
+During a run, a damage meter on the left lists every card and equipment effect
+that has dealt damage. Each row shows damage per second (total damage divided by
+the time of the run) and the total. Echoes add to the card that was cast.
+Equipment that deals damage itself, such as shatter or a shield burst, has its
+own row. The same list is on the results screen. Cards and equipment that deal
+no damage stay off the meter.
+
 Bosses rotate: The Warden charges, The Anvil slams a marked circle, The Broodmother
 calls gnats, and The Prism fires a spread. Each one shows a warning on the ground
 before the hit. Later appearances are tougher, because enemy strength grows with time.
@@ -142,7 +149,7 @@ Two more tools in the same folder:
 | --- | --- |
 | `data/` | Cards, equipment, enemies and balance as `.tres` files |
 | `data_types/` | The Resource scripts behind those files |
-| `core/` | Deck, XP, upgrades, packs, equipment, profile, saving, waves. No scene nodes, covered by tests. |
+| `core/` | Deck, XP, upgrades, packs, equipment, damage tracking, profile, saving, waves. No scene nodes, covered by tests. |
 | `effects/` | What cards do |
 | `equipment_effects/` | What super rare and mythic equipment does |
 | `run/` | The run: player, horde, abilities, pickups, HUD |

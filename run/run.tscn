@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://cjdwd8aeu5nfv" path="res://run/hud/equipment_toasts.gd" id="52"]
 [ext_resource type="PackedScene" uid="uid://c1b4qanmx4r8g" path="res://run/hud/equipment_toast.tscn" id="53"]
 [ext_resource type="PackedScene" path="res://run/hud/boss_bar.tscn" id="54"]
+[ext_resource type="PackedScene" path="res://ui/dps_meter.tscn" id="55"]
 
 [sub_resource type="Resource" id="revive_nova"]
 script = ExtResource("1")
@@ -179,6 +180,32 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
+
+[node name="DpsPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(340, 0)
+offset_left = 20.0
+offset_top = 148.0
+offset_right = 360.0
+offset_bottom = 320.0
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="Hud/DpsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Hud/DpsPanel/Layout"]
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 14
+text = "Damage"
+
+[node name="DpsMeter" parent="Hud/DpsPanel/Layout" instance=ExtResource("55")]
+unique_name_in_owner = true
+layout_mode = 2
+compact = true
 
 [node name="BossBars" type="VBoxContainer" parent="Hud"]
 unique_name_in_owner = true
