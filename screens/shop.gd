@@ -84,6 +84,7 @@ func _open_pack() -> void:
 	for view: CardView in views:
 		Sfx.play(REVEAL_SOUNDS[view.card.rarity])
 		await view.flip_up()
+		view.highlight_pull()
 		if not owned_before.has(view.card.id):
 			view.set_badge("NEW")
 			owned_before[view.card.id] = 1

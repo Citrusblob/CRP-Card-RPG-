@@ -4,6 +4,7 @@
 [ext_resource type="FontVariation" uid="uid://bk4gl1pjm7nwo" path="res://ui/bold_font.tres" id="3"]
 [ext_resource type="Texture2D" uid="uid://doyu7nv5y5jhd" path="res://assets/cards/ember_bolt.svg" id="4"]
 [ext_resource type="Texture2D" uid="uid://bf8qoq6hh3iom" path="res://assets/ui/card_back.svg" id="5"]
+[ext_resource type="Script" uid="uid://d1fju0gjlpiea" path="res://ui/pull_highlight.gd" id="6"]
 
 [sub_resource type="StyleBoxFlat" id="frame_common"]
 bg_color = Color(0.1059, 0.1294, 0.1882, 1)
@@ -89,6 +90,22 @@ offset_bottom = 240.0
 theme_type_variation = &"CardButton"
 script = ExtResource("2")
 frame_styles = Array[StyleBox]([SubResource("frame_common"), SubResource("frame_rare"), SubResource("frame_super_rare"), SubResource("frame_mythic")])
+
+[node name="PullHighlight" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6")
 
 [node name="Visual" type="Control" parent="."]
 unique_name_in_owner = true
@@ -235,3 +252,22 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("badge")
 text = "NEW"
 horizontal_alignment = 1
+
+[node name="PullBanner" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.0
+offset_top = -28.0
+offset_right = 62.0
+offset_bottom = -8.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.12, 0.04, 0.16, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 11
+text = "SUPER RARE"
+horizontal_alignment = 1
+vertical_alignment = 1
