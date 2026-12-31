@@ -23,6 +23,10 @@ extends Resource
 @export var damage_growth_per_minute: float = 0.0
 @export var damage_growth_per_minute_squared: float = 0.035
 
+@export_group("Elite")
+## Spawned on its own timer, only at the edge of the screen. Empty = no elites.
+@export var elite: EnemyData
+
 @export_group("Boss")
 ## First boss, kept so older references still find a boss. The roster rotates.
 @export var boss: EnemyData

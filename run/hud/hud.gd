@@ -48,6 +48,9 @@ func _ready() -> void:
 	await _run.ready
 	_run.card_played.connect(_on_card_played)
 	_run.boss_spawned.connect(_on_boss_spawned)
+	_run.elite_spawned.connect(_on_elite_spawned)
+	_run.shrine_spawned.connect(_on_shrine_spawned)
+	_run.shrine_field.claimed.connect(_on_shrine_claimed)
 	_run.player.damaged.connect(_on_player_damaged)
 	_run.player.revived.connect(announce.bind("Reborn from the ashes!"))
 	_run.magnet_field.dropped.connect(func() -> void: announce("A magnet dropped!"))
@@ -119,7 +122,7 @@ func _refresh_buffs() -> void:
 		var icon := _buffs.get_child(i) as BuffIcon
 		icon.visible = i < active.size()
 		if icon.visible:
-			icon.show_buff(Game.cards.get_card(active[i].source).icon, active[i].remaining)
+			icon.show_buff(_buff_icon(active[i].source), active[i].remaining)
 
 
 func _on_card_played(card: CardData, is_echo: bool) -> void:
@@ -201,8 +204,33 @@ func _refresh_boss_bars() -> void:
 	_announcement.offset_bottom = _announcement_home.y + shift
 
 
+func _buff_icon(source: String) -> Texture2D:
+	if source == "shrine":
+		return preload("res://assets/world/shrine.svg")
+	var card := Game.cards.get_card(source)
+	return card.icon if card != null else preload("res://assets/world/shrine.svg")
+
+
 func _on_boss_spawned(data: EnemyData) -> void:
 	announce("%s approaches!" % data.display_name)
+
+
+func _on_elite_spawned(data: EnemyData) -> void:
+	announce("%s at the edge!" % data.display_name)
+
+
+func _on_shrine_spawned(shrine: Shrine) -> void:
+	announce("A shrine: %s" % shrine.reward_label.text)
+
+
+func _on_shrine_claimed(reward: Shrine.Reward) -> void:
+	match reward:
+		Shrine.Reward.COINS:
+			announce("Shrine: %d coins" % _run.balance.shrine_coins)
+		Shrine.Reward.CARD:
+			announce("Shrine: a card")
+		Shrine.Reward.BUFF:
+			announce("Shrine: damage buff")
 
 
 func _on_player_damaged() -> void:

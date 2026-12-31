@@ -62,6 +62,7 @@ func setup(enemy_data: EnemyData, new_serial: int, at: Vector2, hp_multiplier: f
 	boss_hit_player = false
 	texture = data.texture
 	scale = Vector2.ONE * data.sprite_size / data.texture.get_width()
+	_look = Look.HIT
 	set_look(Look.NORMAL)
 	show()
 
@@ -78,3 +79,5 @@ func set_look(look: Look) -> void:
 	if look != _look:
 		_look = look
 		modulate = _LOOK_COLORS[look]
+		if look == Look.NORMAL and data != null and data.is_elite:
+			modulate = Color(1.35, 1.18, 0.55)

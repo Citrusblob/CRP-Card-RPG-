@@ -13,5 +13,5 @@ speed = 72.0
 radius = 17.0
 sprite_size = 46.0
 death_color = Color(0.498, 0.7608, 0.3529, 1)
-coin_chance = 0.5
+coin_chance = 0.25
 equipment_drops = ExtResource("equipment_drops")

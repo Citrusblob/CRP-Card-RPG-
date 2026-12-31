@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://run/shrines/shrine.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/shrine.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/fx/glow.svg" id="3"]
+[ext_resource type="Material" path="res://assets/fx/additive.tres" id="4"]
+
+[node name="Shrine" type="Node2D" node_paths=PackedStringArray("body", "glow", "reward_label", "timer_label")]
+script = ExtResource("1")
+body = NodePath("Body")
+glow = NodePath("Glow")
+reward_label = NodePath("RewardLabel")
+timer_label = NodePath("TimerLabel")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = ExtResource("4")
+modulate = Color(0.95, 0.78, 0.28, 0.7)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("2")
+
+[node name="RewardLabel" type="Label" parent="."]
+offset_left = -70.0
+offset_top = -78.0
+offset_right = 70.0
+offset_bottom = -54.0
+theme_override_colors/font_color = Color(1, 0.9255, 0.6235, 1)
+theme_override_colors/font_outline_color = Color(0.0706, 0.0824, 0.1137, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "12 coins"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="."]
+offset_left = -50.0
+offset_top = 28.0
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.949, 0.7569, 0.3059, 1)
+theme_override_colors/font_outline_color = Color(0.0706, 0.0824, 0.1137, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+text = "14.0 s"
+horizontal_alignment = 1

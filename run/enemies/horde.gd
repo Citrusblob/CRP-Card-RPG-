@@ -122,6 +122,15 @@ func living_bosses() -> Array[Enemy]:
 	return found
 
 
+## Living elites, oldest first.
+func living_elites() -> Array[Enemy]:
+	var found: Array[Enemy] = []
+	for enemy: Enemy in _active:
+		if enemy.alive and enemy.data.is_elite:
+			found.append(enemy)
+	return found
+
+
 func nearest(from: Vector2, max_distance: float,
 		excluded: Dictionary[int, bool] = {}) -> Enemy:
 	var best: Enemy = null
@@ -205,7 +214,8 @@ func _move_all(delta: float) -> void:
 		var to_player := player_position - at
 		var distance := to_player.length()
 		if distance > leash and enemy.boss_phase == 0:
-			enemy.position = run.random_spawn_point()
+			enemy.position = run.screen_edge_spawn_point() if data.is_elite \
+					else run.random_spawn_point()
 			continue
 		if (i + _frame) % SEPARATION_FRAMES == 0:
 			enemy.push = _separation(i, enemy, at)
