@@ -7,6 +7,8 @@ var kills: int = 0
 var coins: int = 0
 ## Pieces picked up in the run. They are already in the profile.
 var equipment: Array[EquipmentItem] = []
+## Damaging cards and equipment effects, highest total first.
+var damage: Array[DamageTracker.Entry] = []
 var is_best_time: bool = false
 
 

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://o3iyr8fq0nlb" path="res://ui/background.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cxneehfk363xt" path="res://ui/equipment_info.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://br7dolx2xtvbp" path="res://ui/equipment_tile.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/dps_meter.tscn" id="5"]
 
 [node name="Results" type="Control"]
 layout_mode = 3
@@ -28,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(520, 0)
+custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 
 [node name="Layout" type="VBoxContainer" parent="Center/Panel"]
@@ -97,6 +98,22 @@ layout_mode = 2
 horizontal_alignment = 2
 theme_type_variation = &"HeadingLabel"
 text = "0"
+
+[node name="DpsPanel" type="VBoxContainer" parent="Center/Panel/Layout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DpsTitle" type="Label" parent="Center/Panel/Layout/DpsPanel"]
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "Damage"
+
+[node name="DpsMeter" parent="Center/Panel/Layout/DpsPanel" instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 2
+compact = false
 
 [node name="Found" type="HFlowContainer" parent="Center/Panel/Layout"]
 unique_name_in_owner = true

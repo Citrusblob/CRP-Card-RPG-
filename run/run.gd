@@ -29,6 +29,7 @@ var rng := RandomNumberGenerator.new()
 var pile: DrawPile
 var experience: Experience
 var upgrades: RunUpgrades
+var damage := DamageTracker.new()
 ## Pieces picked up so far.
 var found_equipment: Array[EquipmentItem] = []
 var elapsed: float = 0.0
@@ -55,6 +56,10 @@ var _abilities: Array[Ability] = []
 var _ability_pools: Dictionary[PackedScene, Array] = {}
 var _echoes: Array[CardData] = []
 var _echo_timer: float = 0.0
+var _damage_ids: Array[String] = []
+var _damage_names: Array[String] = []
+var _damage_kinds: Array[DamageTracker.Kind] = []
+var _damage_icons: Array[Texture2D] = []
 
 @onready var balance: GameBalance = Game.balance
 @onready var waves: WaveTable = Game.wave_table
@@ -132,6 +137,7 @@ func finish() -> void:
 	summary.kills = kills
 	summary.coins = coins
 	summary.equipment = found_equipment
+	summary.damage = damage.snapshot()
 	Game.finish_run(summary)
 	finished.emit(summary)
 	if leave_when_finished:
@@ -162,6 +168,8 @@ func play_card(card: CardData, is_echo: bool = false) -> void:
 	var previous_echo := casting_echo
 	casting_echo = is_echo
 	card = equipment.change_card(self, card, is_echo)
+	# Echoes and extra casts of the same card add to that card's row.
+	push_card_damage(card)
 	card_played.emit(card, is_echo)
 	# Before the effects, because they can play further cards.
 	if not is_echo and not _is_echo_card(card) and _takes_echo():
@@ -171,6 +179,7 @@ func play_card(card: CardData, is_echo: bool = false) -> void:
 	for effect: CardEffect in card.effects:
 		effect.cast(self, card)
 	equipment.on_cast(self, card, is_echo)
+	pop_damage_source()
 	casting_echo = previous_echo
 
 
@@ -214,6 +223,7 @@ func spawn(scene: PackedScene, at: Vector2) -> Ability:
 	ability.position = at
 	ability.rotation = 0.0
 	ability.show()
+	_stamp_damage_source(ability)
 	_abilities.append(ability)
 	return ability
 
@@ -223,7 +233,9 @@ func retaliate_thorns() -> void:
 	for ability: Ability in _abilities:
 		var mail := ability as Thornmail
 		if mail != null:
+			_push_ability_damage(mail)
 			mail.retaliate()
+			pop_damage_source()
 
 
 func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void:
@@ -233,8 +245,26 @@ func hit(enemy: Enemy, amount: float, knockback: Vector2 = Vector2.ZERO) -> void
 	var total := amount * damage_multiplier()
 	var dealt := horde.damage(enemy, total, knockback)
 	if dealt > 0.0:
+		_record_damage(dealt)
 		fx.number(enemy.position + Vector2(0.0, -enemy.radius), total)
 		player.on_damage_dealt(dealt)
+
+
+func push_card_damage(card: CardData) -> void:
+	_push_damage(card.id, card.display_name, DamageTracker.Kind.CARD, card.icon)
+
+
+func push_equipment_damage(id: String, display_name: String, icon: Texture2D) -> void:
+	_push_damage(id, display_name, DamageTracker.Kind.EQUIPMENT, icon)
+
+
+func pop_damage_source() -> void:
+	if _damage_ids.is_empty():
+		return
+	_damage_ids.pop_back()
+	_damage_names.pop_back()
+	_damage_kinds.pop_back()
+	_damage_icons.pop_back()
 
 
 ## Applies to all damage the player deals. The bonuses are added up.
@@ -329,7 +359,10 @@ func _offer_level_up() -> void:
 func _tick_abilities(delta: float) -> void:
 	for i: int in range(_abilities.size() - 1, -1, -1):
 		var ability := _abilities[i]
-		if ability.tick(delta):
+		_push_ability_damage(ability)
+		var still_going := ability.tick(delta)
+		pop_damage_source()
+		if still_going:
 			continue
 		ability.hide()
 		(ability.get_meta(&"pool") as Array).append(ability)
@@ -387,5 +420,39 @@ func _on_equipment_collected(item: EquipmentItem) -> void:
 
 
 func _on_player_revived() -> void:
+	var phoenix := upgrades.get_card("phoenix_soul")
+	if phoenix != null:
+		push_card_damage(phoenix)
 	(spawn(revive_effect.scene, player.position) as Nova).launch(revive_effect)
+	if phoenix != null:
+		pop_damage_source()
 	shake(10.0)
+
+
+func _push_damage(id: String, display_name: String, kind: DamageTracker.Kind,
+		icon: Texture2D) -> void:
+	_damage_ids.append(id)
+	_damage_names.append(display_name)
+	_damage_kinds.append(kind)
+	_damage_icons.append(icon)
+
+
+func _stamp_damage_source(ability: Ability) -> void:
+	if _damage_ids.is_empty():
+		ability.clear_damage_source()
+		return
+	ability.remember_damage_source(_damage_ids[-1], _damage_names[-1], _damage_kinds[-1],
+			_damage_icons[-1])
+
+
+func _push_ability_damage(ability: Ability) -> void:
+	if ability.damage_id.is_empty():
+		_push_damage("", "", DamageTracker.Kind.CARD, null)
+		return
+	_push_damage(ability.damage_id, ability.damage_name, ability.damage_kind, ability.damage_icon)
+
+
+func _record_damage(dealt: float) -> void:
+	if _damage_ids.is_empty() or _damage_ids[-1].is_empty():
+		return
+	damage.record(_damage_ids[-1], _damage_names[-1], _damage_kinds[-1], _damage_icons[-1], dealt)

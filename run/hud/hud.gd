@@ -35,6 +35,8 @@ var _last_was_echo: bool = false
 @onready var _debug_label: Label = %DebugLabel
 @onready var _hint: Label = %Hint
 @onready var _boss_bars: VBoxContainer = %BossBars
+@onready var _dps_panel: PanelContainer = %DpsPanel
+@onready var _dps_meter: DpsMeter = %DpsMeter
 @onready var _time_label_home := Vector2(_time_label.offset_top, _time_label.offset_bottom)
 @onready var _level_label_home := Vector2(_level_label.offset_top, _level_label.offset_bottom)
 @onready var _announcement_home := Vector2(_announcement.offset_top, _announcement.offset_bottom)
@@ -96,6 +98,7 @@ func _refresh() -> void:
 	_stasis_tint.visible = _run.horde.is_frozen()
 	_refresh_buffs()
 	_refresh_boss_bars()
+	_refresh_dps()
 	if _debug_label.visible:
 		_debug_label.text = "%d FPS\n%d enemies" % [
 				Engine.get_frames_per_second(), _run.horde.alive_count()]
@@ -149,6 +152,10 @@ func _show_card(view: CardView, card: CardData, is_echo: bool) -> void:
 	view.set_badge(" ".join(badges))
 
 
+func shown_dps_names() -> PackedStringArray:
+	return _dps_meter.shown_names() if _dps_meter != null else PackedStringArray()
+
+
 func shown_boss_bars() -> Array[BossBar]:
 	var bars: Array[BossBar] = []
 	for child: Node in _boss_bars.get_children():
@@ -156,6 +163,13 @@ func shown_boss_bars() -> Array[BossBar]:
 		if bar != null and bar.visible:
 			bars.append(bar)
 	return bars
+
+
+func _refresh_dps() -> void:
+	_dps_meter.show_rows(_run.damage.rows(), _run.elapsed)
+	_dps_panel.visible = _dps_meter.visible
+	if _dps_panel.visible:
+		_dps_panel.size = Vector2(340.0, _dps_panel.get_combined_minimum_size().y)
 
 
 func _refresh_boss_bars() -> void:
