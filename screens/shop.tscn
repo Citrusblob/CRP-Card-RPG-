@@ -131,10 +131,10 @@ theme_override_constants/separation = 26
 
 [node name="Cards" type="HBoxContainer" parent="Page/Content/RevealPanel/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 240)
+custom_minimum_size = Vector2(0, 276)
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 10
+theme_override_constants/separation = 18
 
 [node name="Message" type="Label" parent="Page/Content/RevealPanel/Layout"]
 unique_name_in_owner = true
