@@ -8,6 +8,8 @@ signal boss_spawned(data: EnemyData)
 ## The run stands still until choose_upgrade() is called with one of the ids.
 signal level_up_offered(ids: Array[String])
 signal equipment_found(item: EquipmentItem)
+signal magnet_found
+signal magnet_used
 signal finished(summary: RunSummary)
 
 ## Longer frames are cut to this, so a stutter slows the game down instead of
@@ -35,6 +37,8 @@ var found_equipment: Array[EquipmentItem] = []
 var elapsed: float = 0.0
 var kills: int = 0
 var coins: int = 0
+## Magnets held this run. Space uses one.
+var magnets: int = 0
 ## Casts left that get an echo.
 var echo_charges: int = 0
 ## True while an echo is resolving, so lasting effects can stack.
@@ -52,6 +56,8 @@ var _draw_seconds_saved: float = 0.0
 var _director: WaveDirector
 ## Apart from rng, so drops do not change how a seeded run plays out.
 var _drop_rng := RandomNumberGenerator.new()
+## Apart from the equipment drop rng, so magnet rolls leave those drops alone.
+var _magnet_rng := RandomNumberGenerator.new()
 var _abilities: Array[Ability] = []
 var _ability_pools: Dictionary[PackedScene, Array] = {}
 var _echoes: Array[CardData] = []
@@ -68,6 +74,7 @@ var _damage_icons: Array[Texture2D] = []
 @onready var coin_field: PickupField = %Coins
 @onready var gem_field: PickupField = %Gems
 @onready var drop_field: EquipmentDropField = %Drops
+@onready var magnet_field: MagnetDropField = %Magnets
 @onready var fx: Fx = %Fx
 @onready var _ground: Sprite2D = %Ground
 @onready var _ability_layer: Node2D = %Abilities
@@ -85,6 +92,7 @@ func _ready() -> void:
 	coin_field.run = self
 	gem_field.run = self
 	drop_field.run = self
+	magnet_field.run = self
 	player.start(self)
 	player.died.connect(finish)
 	player.revived.connect(_on_player_revived)
@@ -92,6 +100,7 @@ func _ready() -> void:
 	coin_field.collected.connect(func(value: int) -> void: coins += value)
 	gem_field.collected.connect(func(value: int) -> void: experience.add(value))
 	drop_field.collected.connect(_on_equipment_collected)
+	magnet_field.collected.connect(_on_magnet_collected)
 
 
 func _process(delta: float) -> void:
@@ -123,6 +132,7 @@ func step(delta: float, move: Vector2) -> void:
 	coin_field.tick(delta)
 	gem_field.tick(delta)
 	drop_field.tick(delta)
+	magnet_field.tick(delta)
 	fx.tick(delta)
 	_offer_level_up()
 
@@ -150,6 +160,26 @@ func finish() -> void:
 ## Ids of the cards in the current choice.
 func get_offered() -> Array[String]:
 	return _offered
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("use_magnet"):
+		if use_magnet():
+			get_viewport().set_input_as_handled()
+
+
+## Uses one held magnet. Collects every XP gem and coin currently on the map.
+func use_magnet() -> bool:
+	if magnets <= 0 or is_over or is_choosing:
+		return false
+	magnets -= 1
+	coin_field.collect_all()
+	gem_field.collect_all()
+	pulse(player.position, 220.0, Rarity.color(Rarity.Tier.RARE))
+	fx.sparks(player.position, Rarity.color(Rarity.Tier.RARE), 28)
+	magnet_used.emit()
+	_offer_level_up()
+	return true
 
 
 func choose_upgrade(id: String) -> void:
@@ -407,6 +437,9 @@ func _on_enemy_died(enemy: Enemy) -> void:
 		var item := data.equipment_drops.roll(Game.equipment, _drop_rng)
 		if item != null:
 			drop_field.drop(item, enemy.position)
+	var magnet_chance := balance.magnet_chance_boss if data.is_boss else balance.magnet_chance_normal
+	if _magnet_rng.randf() < magnet_chance:
+		magnet_field.drop(enemy.position)
 	if data.splits_into != null:
 		for i: int in data.split_count:
 			var offset := Vector2.from_angle(TAU * i / data.split_count) * enemy.radius
@@ -417,6 +450,11 @@ func _on_equipment_collected(item: EquipmentItem) -> void:
 	found_equipment.append(item)
 	Game.collect_equipment(item)
 	equipment_found.emit(item)
+
+
+func _on_magnet_collected() -> void:
+	magnets += 1
+	magnet_found.emit()
 
 
 func _on_player_revived() -> void:

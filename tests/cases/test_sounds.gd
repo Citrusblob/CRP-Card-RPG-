@@ -67,7 +67,8 @@ func test_sound_files_are_clean() -> void:
 
 
 func test_every_sound_of_the_list_exists() -> void:
-	for sound_name: StringName in [&"gem_pickup", &"level_up", &"upgrade_choose", &"pause"] as Array[StringName]:
+	for sound_name: StringName in [&"gem_pickup", &"level_up", &"upgrade_choose", &"pause",
+			&"magnet"] as Array[StringName]:
 		check(Sfx.get_sound(sound_name) != null, sound_name)
 
 
@@ -191,10 +192,15 @@ func test_events_of_a_run() -> void:
 	run.hit(enemy, 0.0, Vector2.RIGHT)
 	check(_heard.is_empty(), "a push without damage is silent")
 	run.hit(enemy, 10000.0)
-	check_equal(_heard, [&"enemy_death"] as Array[StringName], "death")
+	var death_sounds: Array[StringName] = []
+	if run.magnet_field.count() > 0:
+		death_sounds.append(&"reveal_rare")
+	death_sounds.append(&"enemy_death")
+	check_equal(_heard, death_sounds, "death")
 	_forget()
 	run.hit(run.horde.spawn(run.waves.boss, Vector2(2000, 0)), 100000.0)
-	check_equal(_heard.size(), 2, "death of the boss and its equipment drop")
+	var expected_boss_sounds := 3 if run.magnet_field.count() > 0 else 2
+	check_equal(_heard.size(), expected_boss_sounds, "death of the boss and its drops")
 	check_equal(_heard[-1], &"boss_death", "death of the boss")
 	check(String(_heard[0]).begins_with("reveal_"), "the drop is announced like a card")
 	_forget()

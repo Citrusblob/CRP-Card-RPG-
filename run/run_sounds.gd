@@ -19,6 +19,9 @@ func _ready() -> void:
 	_run.level_up_offered.connect(func(_ids: Array[String]) -> void: Sfx.play(&"level_up"))
 	_run.drop_field.dropped.connect(_on_equipment_dropped)
 	_run.equipment_found.connect(func(_item: EquipmentItem) -> void: Sfx.play(&"gem_pickup"))
+	_run.magnet_field.dropped.connect(func() -> void: Sfx.play(&"reveal_rare"))
+	_run.magnet_found.connect(func() -> void: Sfx.play(&"magnet"))
+	_run.magnet_used.connect(func() -> void: Sfx.play(&"magnet"))
 
 
 const REVEAL_SOUNDS: Array[StringName] = [&"reveal_common", &"reveal_rare", &"reveal_super_rare",

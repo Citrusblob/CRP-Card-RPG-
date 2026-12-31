@@ -22,6 +22,8 @@ var _last_was_echo: bool = false
 @onready var _level_label: Label = %LevelLabel
 @onready var _coin_label: Label = %CoinLabel
 @onready var _kill_label: Label = %KillLabel
+@onready var _magnet_row: HBoxContainer = %MagnetRow
+@onready var _magnet_label: Label = %MagnetLabel
 @onready var _last_card: CardView = %LastCard
 @onready var _earlier_cards: HBoxContainer = %EarlierCards
 @onready var _echo_label: Label = %EchoLabel
@@ -48,6 +50,9 @@ func _ready() -> void:
 	_run.boss_spawned.connect(_on_boss_spawned)
 	_run.player.damaged.connect(_on_player_damaged)
 	_run.player.revived.connect(announce.bind("Reborn from the ashes!"))
+	_run.magnet_field.dropped.connect(func() -> void: announce("A magnet dropped!"))
+	_run.magnet_found.connect(func() -> void: announce("Magnet ready. Press Space."))
+	_run.magnet_used.connect(func() -> void: announce("The magnet collected the loot!"))
 	_run.finished.connect(_on_run_finished)
 	_last_card.set_face_down(true)
 	create_tween().tween_property(_hint, "modulate:a", 0.0, 1.0).set_delay(5.0)
@@ -81,6 +86,8 @@ func _refresh() -> void:
 	_level_label.text = "Level %d" % _run.experience.level
 	_coin_label.text = str(_run.coins)
 	_kill_label.text = str(_run.kills)
+	_magnet_row.visible = _run.magnets > 0
+	_magnet_label.text = "x%d  Space" % _run.magnets
 	if floori(_run.elapsed) != _shown_seconds:
 		_shown_seconds = floori(_run.elapsed)
 		_time_label.text = RunSummary.format_time(_run.elapsed)
