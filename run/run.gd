@@ -5,6 +5,8 @@ extends Node2D
 
 signal card_played(card: CardData, is_echo: bool)
 signal boss_spawned(data: EnemyData)
+signal elite_spawned(data: EnemyData)
+signal shrine_spawned(shrine: Shrine)
 ## The run stands still until choose_upgrade() is called with one of the ids.
 signal level_up_offered(ids: Array[String])
 signal equipment_found(item: EquipmentItem)
@@ -62,6 +64,8 @@ var _abilities: Array[Ability] = []
 var _ability_pools: Dictionary[PackedScene, Array] = {}
 var _echoes: Array[CardData] = []
 var _echo_timer: float = 0.0
+var _next_shrine: float = 0.0
+var _next_elite: float = 0.0
 var _damage_ids: Array[String] = []
 var _damage_names: Array[String] = []
 var _damage_kinds: Array[DamageTracker.Kind] = []
@@ -75,6 +79,7 @@ var _damage_icons: Array[Texture2D] = []
 @onready var gem_field: PickupField = %Gems
 @onready var drop_field: EquipmentDropField = %Drops
 @onready var magnet_field: MagnetDropField = %Magnets
+@onready var shrine_field: ShrineField = %Shrines
 @onready var fx: Fx = %Fx
 @onready var _ground: Sprite2D = %Ground
 @onready var _ability_layer: Node2D = %Abilities
@@ -88,11 +93,14 @@ func _ready() -> void:
 		equipment = RunEquipment.new(Game.profile.equipment.worn(), Game.equipment_rules)
 	_director = WaveDirector.new(waves, rng)
 	draw_timer = balance.first_draw_delay
+	_next_shrine = balance.shrine_first_delay
+	_next_elite = balance.elite_first_delay
 	horde.run = self
 	coin_field.run = self
 	gem_field.run = self
 	drop_field.run = self
 	magnet_field.run = self
+	shrine_field.run = self
 	player.start(self)
 	player.died.connect(finish)
 	player.revived.connect(_on_player_revived)
@@ -123,6 +131,8 @@ func step(delta: float, move: Vector2) -> void:
 	player.tick(delta, move)
 	_ground.position = player.position.snapped(_ground.texture.get_size())
 	_spawn_enemies(delta)
+	_spawn_elites()
+	_spawn_shrines()
 	horde.tick(delta)
 	if is_over:
 		return
@@ -133,6 +143,7 @@ func step(delta: float, move: Vector2) -> void:
 	gem_field.tick(delta)
 	drop_field.tick(delta)
 	magnet_field.tick(delta)
+	shrine_field.tick(delta)
 	fx.tick(delta)
 	_offer_level_up()
 
@@ -236,6 +247,11 @@ func draw_instantly() -> void:
 	if instant_draws >= balance.max_instant_draws:
 		return
 	instant_draws += 1
+	_draw_card()
+
+
+## A shrine card is a bonus draw. It does not count toward the Inner Sight cap.
+func grant_bonus_card() -> void:
 	_draw_card()
 
 
@@ -350,6 +366,43 @@ func random_spawn_point() -> Vector2:
 	return player.position + Vector2.from_angle(rng.randf() * TAU) * spawn_distance()
 
 
+## Distance from the player to the visible edge of the screen in this direction.
+func screen_edge_distance(direction: Vector2) -> float:
+	var half := get_viewport_rect().size * 0.5
+	var dir := direction.normalized()
+	var along_x := INF if is_zero_approx(dir.x) else half.x / absf(dir.x)
+	var along_y := INF if is_zero_approx(dir.y) else half.y / absf(dir.y)
+	return minf(along_x, along_y)
+
+
+## On the visible edge of the screen, inset so the sprite stays readable.
+func screen_edge_spawn_point() -> Vector2:
+	var direction := Vector2.from_angle(rng.randf() * TAU)
+	var inset := 36.0
+	return player.position + direction * maxf(screen_edge_distance(direction) - inset, 80.0)
+
+
+## Away from the player, usually still on screen.
+func shrine_spawn_point() -> Vector2:
+	return player.position + Vector2.from_angle(rng.randf() * TAU) * balance.shrine_distance
+
+
+func spawn_shrine(reward: Shrine.Reward = Shrine.Reward.COINS, at: Vector2 = Vector2.INF) -> Shrine:
+	var place := shrine_spawn_point() if at == Vector2.INF else at
+	var shrine := shrine_field.spawn(reward, place)
+	shrine_spawned.emit(shrine)
+	return shrine
+
+
+func spawn_elite(at: Vector2 = Vector2.INF) -> Enemy:
+	if waves.elite == null:
+		return null
+	var place := screen_edge_spawn_point() if at == Vector2.INF else at
+	var enemy := horde.spawn(waves.elite, place)
+	elite_spawned.emit(waves.elite)
+	return enemy
+
+
 func _tick_cards(delta: float) -> void:
 	if not _echoes.is_empty():
 		_echo_timer -= delta
@@ -405,6 +458,29 @@ func _spawn_enemies(delta: float) -> void:
 		horde.spawn(data, random_spawn_point())
 		if data.is_boss:
 			boss_spawned.emit(data)
+
+
+func _spawn_elites() -> void:
+	if waves.elite == null:
+		return
+	var spawned := false
+	while elapsed >= _next_elite:
+		_next_elite += balance.elite_interval
+		if spawned or horde.alive_count() >= waves.max_alive:
+			continue
+		spawn_elite()
+		spawned = true
+
+
+func _spawn_shrines() -> void:
+	var due := false
+	while elapsed >= _next_shrine:
+		_next_shrine += balance.shrine_interval
+		due = true
+	if not due or shrine_field.count() > 0:
+		return
+	var reward := rng.randi_range(0, 2) as Shrine.Reward
+	spawn_shrine(reward)
 
 
 ## An echo from equipment comes first, so it does not use up a charge.

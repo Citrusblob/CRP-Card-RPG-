@@ -50,6 +50,28 @@ extends Resource
 ## Chance that a boss drops a magnet.
 @export_range(0.0, 1.0, 0.0001) var magnet_chance_boss: float = 0.4
 
+@export_group("Shrines")
+## Seconds until the first shrine of a run.
+@export var shrine_first_delay: float = 12.0
+## Seconds between shrines after the first.
+@export var shrine_interval: float = 24.0
+## Seconds a shrine stays before it fades.
+@export var shrine_lifetime: float = 14.0
+## How far from the player a shrine appears.
+@export var shrine_distance: float = 340.0
+## Coins paid by a coin shrine.
+@export var shrine_coins: int = 12
+## Damage bonus of a buff shrine. 0.4 = 40% more damage.
+@export var shrine_buff_amount: float = 0.4
+## Seconds a shrine buff lasts.
+@export var shrine_buff_duration: float = 6.0
+
+@export_group("Elites")
+## Seconds until the first elite of a run.
+@export var elite_first_delay: float = 18.0
+## Seconds between elites after the first.
+@export var elite_interval: float = 32.0
+
 
 func xp_for_next_level(level: int) -> int:
 	var gained := level - 1

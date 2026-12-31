@@ -43,6 +43,10 @@ enum Behavior {
 @export var splits_into: EnemyData
 @export var split_count: int = 0
 
+@export_group("Elite")
+## Tougher than a normal enemy. Elites spawn only at the edge of the screen.
+@export var is_elite: bool = false
+
 @export_group("Boss")
 @export var is_boss: bool = false
 

@@ -33,6 +33,7 @@
 [ext_resource type="Script" path="res://run/pickups/magnet_drop_field.gd" id="56"]
 [ext_resource type="PackedScene" path="res://run/pickups/magnet_drop.tscn" id="57"]
 [ext_resource type="Texture2D" path="res://assets/world/magnet.svg" id="58"]
+[ext_resource type="Script" path="res://run/shrines/shrine_field.gd" id="59"]
 
 [sub_resource type="Resource" id="revive_nova"]
 script = ExtResource("1")
@@ -102,6 +103,10 @@ drop_scene = ExtResource("51")
 unique_name_in_owner = true
 script = ExtResource("56")
 drop_scene = ExtResource("57")
+
+[node name="Shrines" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("59")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 script = ExtResource("13")

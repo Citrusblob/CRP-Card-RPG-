@@ -29,6 +29,17 @@ While a boss is alive, a wide health bar at the top of the screen shows its name
 and remaining HP. The bar flashes when the boss is hit and goes away when it dies.
 If two bosses are alive, both bars are shown.
 
+A shrine appears away from you 12 seconds into a run, then every 24 seconds. It
+shows its reward and a countdown, and stays for 14 seconds. Walk onto it before
+it fades to take coins, a card, or a short damage buff. If it fades first, it
+pays nothing.
+
+Elites appear at the edge of the screen, first at 18 seconds and then every 32
+seconds. They are tougher than normal enemies and drop more XP and gold. Normal
+enemies now drop less gold: husk 50% → 25% chance of 1 coin, gnat 35% → 18%,
+brute always 4 → 2 coins, hexer 80% → 40% chance of 2 coins, ooze 50% → 25%,
+oozeling 20% → 10%. Boss gold is unchanged.
+
 During a run, a damage meter on the left lists every card and equipment effect
 that has dealt damage. Each row shows damage per second (total damage divided by
 the time of the run) and the total. Echoes add to the card that was cast.
@@ -125,8 +136,8 @@ How equipment adds up with everything else:
 
 | File | Contents |
 | --- | --- |
-| `data/game_balance.tres` | Draw interval, XP per level, player HP and speed, pickup radius, magnet drop chances, limits |
-| `data/wave_table.tres` | Which enemies spawn when, spawn rate, growth, bosses |
+| `data/game_balance.tres` | Draw interval, XP per level, player HP and speed, pickup radius, magnet drop chances, shrines, elites, limits |
+| `data/wave_table.tres` | Which enemies spawn when, spawn rate, growth, elites, bosses |
 | `data/enemies/*.tres` | HP, speed, damage, XP and coins per enemy |
 | `data/deck_rules.tres` | Deck size, copy limit, starter deck |
 | `data/equipment_drops/*.tres` | Drop chance and rarity odds for bosses and other enemies |
@@ -160,7 +171,7 @@ Two more tools in the same folder:
 | `core/` | Deck, XP, upgrades, packs, equipment, damage tracking, profile, saving, waves. No scene nodes, covered by tests. |
 | `effects/` | What cards do |
 | `equipment_effects/` | What super rare and mythic equipment does |
-| `run/` | The run: player, horde, abilities, pickups, HUD |
+| `run/` | The run: player, horde, abilities, pickups, magnets, shrines, HUD |
 | `screens/`, `ui/` | Menu, shop, deck editor, results, and shared UI |
 | `autoload/` | `Game` holds data and profile, `Screens` switches scenes |
 
