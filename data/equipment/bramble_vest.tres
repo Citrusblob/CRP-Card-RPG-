@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://blt5xjq0qvkgu" path="res://assets/equipment/bramble_vest.svg" id="3"]
+[ext_resource type="Script" uid="uid://cvdaj8vhikgyi" path="res://equipment_effects/lasting_thorns_effect.gd" id="4"]
+[ext_resource type="Resource" path="res://data/cards/thornmail.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+card = ExtResource("5")
+duration_multiplier = 2.0
+radius_multiplier = 1.3
+card_description = "For {duration} seconds, a hit on you deals {damage} damage to enemies within {radius}."
+description = "Thornmail lasts {duration_multiplier} times as long and reaches {radius_multiplier} times as far."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+minimum = 6
+maximum = 8
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 4
+minimum = 0.015
+maximum = 0.02
+
+[resource]
+script = ExtResource("1")
+id = "bramble_vest"
+display_name = "Bramble Vest"
+slot = 1
+rarity = 2
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])
+effect = SubResource("effect")

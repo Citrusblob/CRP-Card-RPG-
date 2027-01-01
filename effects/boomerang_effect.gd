@@ -3,6 +3,7 @@ extends CardEffect
 ## Throws a weapon that cuts through everything on the way out and back.
 
 @export var scene: PackedScene
+@export var count: int = 1
 @export var damage: float = 14.0
 @export var reach: float = 330.0
 @export var speed: float = 620.0
@@ -11,5 +12,6 @@ extends CardEffect
 
 
 func cast(run: Run, _card: CardData) -> void:
-	var boomerang := run.spawn(scene, run.player.position) as Boomerang
-	boomerang.launch(self)
+	for i: int in count:
+		var boomerang := run.spawn(scene, run.player.position) as Boomerang
+		boomerang.launch(self, TAU * i / count)

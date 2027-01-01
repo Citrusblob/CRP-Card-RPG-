@@ -165,6 +165,26 @@ func test_called_meteors_belong_to_the_gauntlets() -> void:
 	await end_run(run)
 
 
+func test_phoenix_mantle_blast_belongs_to_the_mantle() -> void:
+	var run := _start({"mend": 5}, ["phoenix_mantle"])
+	_play(run, "phoenix_soul")
+	_wait(run, 0.6)
+	var enemy := _tank(run, Vector2(80, 0))
+	var hp := enemy.hp
+	var phoenix_before := run.damage.total_of(DamageTracker.Kind.CARD, "phoenix_soul")
+	run.player.vitals.hp = 1.0
+	run.player.vitals.invulnerable_time = 0.0
+	run.player.take_hit(1000.0)
+	_wait(run, 0.6)
+	var dealt := hp - enemy.hp
+	var mantle := run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "phoenix_mantle")
+	var phoenix := run.damage.total_of(DamageTracker.Kind.CARD, "phoenix_soul") - phoenix_before
+	check(mantle > 0.0, "mantle blast")
+	check(phoenix > 0.0, "revive blast stays on Phoenix Soul")
+	check_near(mantle + phoenix, dealt, 0.1, "revive damage splits between card and mantle")
+	await end_run(run)
+
+
 func test_mine_clouds_belong_to_the_breeches() -> void:
 	var run := _start({"mend": 5}, ["trapper_breeches"])
 	_play(run, "spike_trap")

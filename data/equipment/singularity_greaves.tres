@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://couadcvaghfo1" path="res://assets/equipment/singularity_greaves.svg" id="3"]
+[ext_resource type="Script" uid="uid://cr5uu7avromal" path="res://equipment_effects/lingering_well_effect.gd" id="4"]
+[ext_resource type="Resource" uid="uid://bkpj3nms0iy4f" path="res://data/cards/gravity_well.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+card = ExtResource("5")
+radius_bonus = 90.0
+extra_seconds = 0.6
+slow = 0.5
+slow_duration = 2.5
+card_description = "Drags a crowd together from {pull_radius} away, then implodes for {damage} damage and slows survivors by {slow%}% for {slow_duration} seconds."
+description = "Gravity Well pulls from {radius_bonus} further, lasts {extra_seconds} seconds longer, and the implosion slows survivors by {slow%}% for {slow_duration} seconds."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 4
+minimum = 0.025
+maximum = 0.035
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+minimum = 4.0
+maximum = 6.0
+
+[sub_resource type="Resource" id="stat_3"]
+script = ExtResource("2")
+type = 2
+minimum = 0.01
+maximum = 0.02
+
+[resource]
+script = ExtResource("1")
+id = "singularity_greaves"
+display_name = "Singularity Greaves"
+slot = 3
+rarity = 3
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2"), SubResource("stat_3")])
+effect = SubResource("effect")

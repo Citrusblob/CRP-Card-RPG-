@@ -25,4 +25,8 @@ func tick(delta: float) -> bool:
 	if _age < _effect.duration:
 		return true
 	run.explode(position, _effect.blast_radius, _effect.damage, Color("b48cff"))
+	if _effect.slow > 0.0:
+		for enemy: Enemy in run.horde.in_radius(position, _effect.blast_radius):
+			if enemy.alive:
+				enemy.apply_slow(_effect.slow, _effect.slow_duration)
 	return false

@@ -40,6 +40,11 @@ func on_shield_hit(_run: Run, _absorbed: float) -> void:
 	pass
 
 
+## After Phoenix Soul brings the player back. Do damage in tick().
+func on_revive(_run: Run) -> void:
+	pass
+
+
 func tick(_run: Run, _delta: float) -> void:
 	pass
 

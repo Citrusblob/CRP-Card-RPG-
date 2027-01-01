@@ -308,6 +308,148 @@ func test_wolves_stay_and_the_pack_has_a_limit() -> void:
 	await end_run(run)
 
 
+func test_mend_grants_a_shield() -> void:
+	var run := _start(["mending_circlet"])
+	_play(run, "mend")
+	check_near(run.player.vitals.shield, 14.0, 0.001, "shield from Mend")
+	_wait(run, 4.1)
+	check_near(run.player.vitals.shield, 0.0, 0.001, "shield ends")
+	await end_run(run)
+
+
+func test_thornmail_lasts_longer_and_reaches_further() -> void:
+	var run := _start(["bramble_vest"])
+	# Base Thornmail reaches 100 + the Warden's 48. The vest grows that to 130 + 48.
+	var near := run.horde.spawn(WARDEN, Vector2(160, 0))
+	run.step(STEP, Vector2.ZERO)
+	_play(run, "thornmail")
+	var worn := run.equipment.change_card(run, run.upgrades.get_card("thornmail"), false)
+	check_near((worn.effects[0] as ThornmailEffect).duration, 10.0, 0.001, "twice as long")
+	check_near((worn.effects[0] as ThornmailEffect).radius, 130.0, 0.001, "wider ring")
+	check_near((run.upgrades.get_card("thornmail").effects[0] as ThornmailEffect).duration, 5.0,
+			0.001, "the card itself is unchanged")
+	_wait(run, 5.2)
+	check_equal(_active(run, "res://run/abilities/thornmail.tscn"), 1, "still up after 5 seconds")
+	var hp := near.hp
+	run.player.vitals.invulnerable_time = 0.0
+	run.player.take_hit(10.0)
+	run.step(STEP, Vector2.ZERO)
+	check(near.hp < hp, "the wider ring still hits")
+	run.player.vitals.invulnerable_time = 100000.0
+	_wait(run, 5.0)
+	check_equal(_active(run, "res://run/abilities/thornmail.tscn"), 0, "ends after twice as long")
+	await end_run(run)
+
+
+func test_returning_axe_throws_the_other_way() -> void:
+	var run := _start(["twinthrow_gloves"])
+	var front := run.horde.spawn(WARDEN, Vector2(180, 0))
+	var back := run.horde.spawn(WARDEN, Vector2(-180, 0))
+	run.step(STEP, Vector2.ZERO)
+	var front_hp := front.hp
+	var back_hp := back.hp
+	_play(run, "returning_axe")
+	check_equal(_active(run, "res://run/abilities/boomerang.tscn"), 2, "two axes")
+	_wait(run, 1.2)
+	check(front.hp < front_hp, "front enemy")
+	check(back.hp < back_hp, "enemy behind")
+	check_equal((Game.cards.get_card("returning_axe").effects[0] as BoomerangEffect).count, 1,
+			"the card itself is unchanged")
+	await end_run(run)
+
+
+func test_flamethrower_burns_slow() -> void:
+	var run := _start(["cinder_treads"])
+	var enemy := run.horde.spawn(WARDEN, Vector2(120, 0))
+	run.step(STEP, Vector2.ZERO)
+	_play(run, "flamethrower")
+	_wait(run, 0.3)
+	check(enemy.slow_time > 0.0, "burned enemy is slowed")
+	check_near(enemy.slow, 0.35, 0.001, "slow amount")
+	check_equal((Game.cards.get_card("flamethrower").effects[0] as ConeEffect).slow, 0.0,
+			"the card itself is unchanged")
+	await end_run(run)
+
+
+func test_solar_beam_sweeps_a_cross() -> void:
+	var run := _start(["helios_circlet"])
+	var along := run.horde.spawn(WARDEN, Vector2(200, 0))
+	var across := run.horde.spawn(WARDEN, Vector2(0, 200))
+	run.step(STEP, Vector2.ZERO)
+	var along_hp := along.hp
+	var across_hp := across.hp
+	_play(run, "solar_beam")
+	_wait(run, 0.4)
+	check(along.hp < along_hp, "beam along the aim")
+	check(across.hp < across_hp, "beam across the aim")
+	check_equal((Game.cards.get_card("solar_beam").effects[0] as BeamEffect).beam_count, 2,
+			"the card itself is unchanged")
+	await end_run(run)
+	run = _start([])
+	across = run.horde.spawn(WARDEN, Vector2(0, 220))
+	run.horde.spawn(WARDEN, Vector2(140, 0))
+	run.step(STEP, Vector2.ZERO)
+	across_hp = across.hp
+	_play(run, "solar_beam")
+	_wait(run, 0.4)
+	check_near(across.hp, across_hp, 0.001, "without the circlet the side enemy is safe")
+	await end_run(run)
+
+
+func test_phoenix_revive_is_full_and_blasts() -> void:
+	var run := _start(["phoenix_mantle"], {"mend": 5})
+	run.play_card(run.upgrades.get_card("phoenix_soul"))
+	_wait(run, 0.5)
+	var buff := run.upgrades.get_card("phoenix_soul").effects[1] as BuffEffect
+	check_near(buff.amount, 0.6, 0.001, "the card itself is unchanged")
+	check_near(run.player.buffs.total(BuffTracker.Stat.REVIVE), 1.0, 0.001, "full HP revive")
+	var enemy := run.horde.spawn(WARDEN, Vector2(80, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
+	var hp := enemy.hp
+	run.player.vitals.hp = 1.0
+	run.player.vitals.invulnerable_time = 0.0
+	run.player.take_hit(1000.0)
+	check(not run.is_over, "revived")
+	check_near(run.player.vitals.hp, run.player.vitals.max_hp, 0.001, "revived at full HP")
+	_wait(run, 0.6)
+	check(enemy.hp < hp, "revive and mantle hit")
+	await end_run(run)
+
+
+func test_gravity_well_pulls_further_and_slows() -> void:
+	var run := _start(["singularity_greaves"])
+	var well := run.upgrades.get_card("gravity_well").effects[0] as GravityWellEffect
+	check_near(well.pull_radius, 230.0, 0.001, "the card itself is unchanged")
+	var changed := run.equipment.change_card(run, run.upgrades.get_card("gravity_well"), false)
+	var boosted := changed.effects[0] as GravityWellEffect
+	check_near(boosted.pull_radius, 320.0, 0.001, "pull radius")
+	check_near(boosted.duration, 2.4, 0.001, "duration")
+	var enemy := run.horde.spawn(WARDEN, Vector2(80, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
+	_play(run, "gravity_well")
+	_wait(run, 2.6)
+	check(enemy.slow_time > 0.0, "implosion slows survivors")
+	check_near(enemy.slow, 0.5, 0.001, "slow amount")
+	await end_run(run)
+
+
+func test_sentry_places_two_longer_turrets() -> void:
+	var run := _start(["twin_sentry_boots"])
+	_play(run, "sentry")
+	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 2, "two turrets")
+	_wait(run, 8.2)
+	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 2, "still up after 8 seconds")
+	_wait(run, 3.2)
+	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 0, "ends after 1.4 times as long")
+	check_equal((Game.cards.get_card("sentry").effects[0] as SentryEffect).count, 1,
+			"the card itself is unchanged")
+	await end_run(run)
+
+
 func test_every_card_casts_with_every_effect() -> void:
 	var pieces: Array[String] = []
 	for piece: EquipmentData in Game.equipment.all:

@@ -15,9 +15,9 @@ var _return_speed: float
 var _hits: Dictionary[int, bool] = {}
 
 
-func launch(effect: BoomerangEffect) -> void:
+func launch(effect: BoomerangEffect, angle_offset: float = 0.0) -> void:
 	_effect = effect
-	_direction = run.aim_direction(position)
+	_direction = run.aim_direction(position).rotated(angle_offset)
 	_travelled = 0.0
 	_returning = false
 	_return_speed = 0.0

@@ -10,9 +10,11 @@ func _write(text: String) -> void:
 
 
 func test_there_is_a_piece_for_every_slot_and_rarity() -> void:
-	check_equal(Game.equipment.all.size(), 20, "pieces")
+	check_equal(Game.equipment.all.size(), 28, "pieces")
 	var found: Dictionary[Vector2i, bool] = {}
 	var effects: Dictionary[Script, bool] = {}
+	var super_rare := 0
+	var mythic := 0
 	for piece: EquipmentData in Game.equipment.all:
 		found[Vector2i(piece.slot, piece.rarity)] = true
 		check_equal(piece.get_problems().size(), 0, piece.id)
@@ -23,8 +25,14 @@ func test_there_is_a_piece_for_every_slot_and_rarity() -> void:
 				"%s has a special effect" % piece.id)
 		if piece.effect != null:
 			effects[piece.effect.get_script()] = true
+		if piece.rarity == Rarity.Tier.SUPER_RARE:
+			super_rare += 1
+		elif piece.rarity == Rarity.Tier.MYTHIC:
+			mythic += 1
 	check_equal(found.size(), 20, "slot and rarity combinations")
-	check_equal(effects.size(), 10, "different special effects")
+	check_equal(super_rare, 9, "super rare pieces")
+	check_equal(mythic, 9, "mythic pieces")
+	check_equal(effects.size(), 18, "different special effects")
 
 
 func test_rolls_stay_in_range_and_differ() -> void:
@@ -65,7 +73,7 @@ func test_boss_always_drops_one_piece_at_the_listed_odds() -> void:
 	for tier: Rarity.Tier in Rarity.TIERS:
 		check_near(float(counts.get(tier, 0)) / rolls, drops.odds.chance(tier), 0.01,
 				Rarity.label(tier))
-	check_equal(ids.size(), 15, "every rare or better piece can drop")
+	check_equal(ids.size(), 23, "every rare or better piece can drop")
 
 
 func test_normal_enemies_drop_very_rarely() -> void:
@@ -117,8 +125,16 @@ func test_totals_add_up_and_have_limits() -> void:
 func test_full_sets_stay_slight() -> void:
 	for tier: Rarity.Tier in Rarity.TIERS:
 		var items: Array[EquipmentItem] = []
-		for piece: EquipmentData in Game.equipment.with_rarity(tier):
-			items.append(make_item(piece.id, 100))
+		for slot: EquipmentData.Slot in EquipmentData.SLOTS:
+			var best: EquipmentData
+			for piece: EquipmentData in Game.equipment.with_rarity(tier):
+				if piece.slot != slot:
+					continue
+				if best == null or _slot_power(piece) > _slot_power(best):
+					best = piece
+			check(best != null, "%s has a %s" % [EquipmentData.slot_label(slot), Rarity.label(tier)])
+			if best != null:
+				items.append(make_item(best.id, 100))
 		var totals := Game.equipment_rules.totals(items)
 		check(totals[T.DAMAGE] <= 0.15, "%s damage" % Rarity.label(tier))
 		check(totals[T.MAX_HP] <= 25.0, "%s max HP" % Rarity.label(tier))
@@ -126,6 +142,12 @@ func test_full_sets_stay_slight() -> void:
 				% Rarity.label(tier))
 		check(totals[T.PROTECTION] < Game.equipment_rules.max_protection, "%s protection"
 				% Rarity.label(tier))
+
+
+func _slot_power(piece: EquipmentData) -> float:
+	var item := make_item(piece.id, 100)
+	return item.stat(T.DAMAGE) + item.stat(T.MAX_HP) / 100.0 + item.stat(T.DRAW_TIME) \
+			+ item.stat(T.MOVE_SPEED) + item.stat(T.PROTECTION) + item.stat(T.PICKUP_RANGE)
 
 
 func test_text_shows_the_sign_that_helps() -> void:

@@ -9,6 +9,8 @@ extends CardEffect
 @export var width: float = 46.0
 @export var turns: float = 1.5
 @export var duration: float = 5.0
+## Two opposite beams, or four in a cross.
+@export_range(2, 4, 2) var beam_count: int = 2
 
 
 func cast(run: Run, _card: CardData) -> void:

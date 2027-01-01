@@ -540,6 +540,7 @@ func _on_player_revived() -> void:
 	(spawn(revive_effect.scene, player.position) as Nova).launch(revive_effect)
 	if phoenix != null:
 		pop_damage_source()
+	equipment.on_revive(self)
 	shake(10.0)
 
 

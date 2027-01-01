@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://ct0bnk3eg5m4h" path="res://assets/equipment/cinder_treads.svg" id="3"]
+[ext_resource type="Script" uid="uid://cvfloj6elpev8" path="res://equipment_effects/searing_flame_effect.gd" id="4"]
+[ext_resource type="Resource" path="res://data/cards/flamethrower.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+card = ExtResource("5")
+slow = 0.35
+slow_duration = 1.2
+card_description = "A cone of fire toward the nearest enemy burns for {damage} damage every {tick_interval} seconds and slows by {slow%}% for {slow_duration} seconds. Lasts {duration} seconds."
+description = "Flamethrower burns slow enemies by {slow%}% for {slow_duration} seconds."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 3
+minimum = 0.025
+maximum = 0.035
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+minimum = 3.0
+maximum = 5.0
+
+[resource]
+script = ExtResource("1")
+id = "cinder_treads"
+display_name = "Cinder Treads"
+slot = 4
+rarity = 2
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2")])
+effect = SubResource("effect")
