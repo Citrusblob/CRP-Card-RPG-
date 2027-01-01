@@ -2,7 +2,7 @@ class_name EchoEffect
 extends CardEffect
 ## The next cards are cast twice. Does not apply to other echo cards.
 
-@export var count: int = 3
+@export var count: int = 1
 
 
 func cast(run: Run, _card: CardData) -> void:

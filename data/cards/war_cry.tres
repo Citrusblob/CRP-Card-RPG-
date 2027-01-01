@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bkox1u8x45dag"]
 
 [ext_resource type="Script" uid="uid://ci6ghrcq66axi" path="res://data_types/card_data.gd" id="1"]
-[ext_resource type="Resource" uid="uid://d4aear2w2ndjd" path="res://data/sounds/war_cry.tres" id="sound"]
 [ext_resource type="PackedScene" uid="uid://cea0ksj5wei17" path="res://run/abilities/nova.tscn" id="2"]
 [ext_resource type="Script" uid="uid://cmxc3h7uy8ms1" path="res://effects/nova_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://dunxa8lhk8mu1" path="res://effects/buff_effect.gd" id="4"]
 [ext_resource type="Script" uid="uid://c0d653nmdt3bs" path="res://data_types/card_effect.gd" id="5"]
 [ext_resource type="Texture2D" uid="uid://cy7heb70js5j7" path="res://assets/cards/war_cry.svg" id="6"]
 [ext_resource type="Script" uid="uid://dl01yvr4uvd0b" path="res://data_types/card_upgrade.gd" id="7_xwwj3"]
+[ext_resource type="Resource" uid="uid://d4aear2w2ndjd" path="res://data/sounds/war_cry.tres" id="sound"]
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("3")
@@ -20,8 +20,6 @@ color = Color(1, 0.702, 0.3608, 1)
 
 [sub_resource type="Resource" id="effect_2"]
 script = ExtResource("4")
-amount = 0.6
-duration = 10.0
 
 [sub_resource type="Resource" id="upgrade_1"]
 script = ExtResource("7_xwwj3")

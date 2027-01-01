@@ -11,9 +11,9 @@ extends Resource
 @export var min_draw_interval: float = 1.0
 ## Cards that can be drawn instantly between two timed draws. This is what stops
 ## Inner Sight when it keeps drawing itself.
-@export var max_instant_draws: int = 5
+@export var max_instant_draws: int = 50
 ## Seconds between a cast and its echo.
-@export var echo_delay: float = 0.35
+@export var echo_delay: float = 0.2
 ## Enemies further away than this are not targeted.
 @export var targeting_range: float = 620.0
 

@@ -5,7 +5,7 @@ extends CardEffect
 
 @export var stat: BuffTracker.Stat = BuffTracker.Stat.DAMAGE
 ## A share: 0.5 means 50%.
-@export var amount: float = 0.5
+@export var amount: float = 0.4
 @export var duration: float = 8.0
 
 
