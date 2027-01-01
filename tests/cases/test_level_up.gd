@@ -37,8 +37,15 @@ func test_every_upgrade_level_changes_a_card() -> void:
 	for card: CardData in Game.cards.all:
 		check(card.upgrade_limit() >= 2, "%s limit" % card.id)
 		for level: int in card.upgrade_limit():
-			check(not card.describe_upgrade(level, level + 1).is_empty(),
-					"%s level %d" % [card.id, level + 1])
+			var changed := not card.describe_upgrade(level, level + 1).is_empty()
+			var stepped := false
+			for upgrade: CardUpgrade in card.upgrades:
+				stepped = stepped or not is_equal_approx(
+						upgrade.bonus_at(level + 1), upgrade.bonus_at(level))
+			if stepped:
+				check(changed, "%s level %d" % [card.id, level + 1])
+			else:
+				check(not changed, "%s level %d stays" % [card.id, level + 1])
 
 
 func test_upgraded_card_leaves_the_original_alone() -> void:

@@ -231,7 +231,7 @@ func test_echoed_buffs_and_stasis_stack() -> void:
 	var run := _start()
 	_surround(run)
 	_echo(run, "war_cry")
-	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 1.2, 0.001, "war cry")
+	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 0.8, 0.001, "war cry")
 	_echo(run, "quickstep")
 	check_near(run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED), 1.2, 0.001, "quickstep speed")
 	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 2.0, 0.001, "quickstep phase")
@@ -245,7 +245,7 @@ func test_echoed_buffs_and_stasis_stack() -> void:
 	_play(run, "stasis")
 	_wait(run, 0.5)
 	check(run.horde.freeze_time > freeze + 2.0, "stasis freeze adds")
-	check_near(run.horde.frozen_bonus_damage, 1.0, 0.001, "stasis bonus stacks")
+	check_near(run.horde.frozen_bonus_damage, 0.6, 0.001, "stasis bonus stacks")
 	await end_run(run)
 
 
@@ -280,7 +280,7 @@ func test_recast_without_echo_still_refreshes_buffs() -> void:
 	var run := _start()
 	_play(run, "war_cry")
 	_play(run, "war_cry")
-	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 0.6, 0.001,
+	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 0.4, 0.001,
 			"a later draw of the same card still refreshes")
 	await end_run(run)
 

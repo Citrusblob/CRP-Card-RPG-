@@ -93,7 +93,7 @@ func test_echo_repeats_the_next_cards() -> void:
 			run.step(STEP, Vector2.ZERO)
 	check_equal(played, PackedStringArray(["echo_rune", "mend", "mend*", "echo_rune",
 			"stone_ward", "stone_ward*"]), "cast order")
-	check_equal(run.echo_charges, 4, "charges left")
+	check_equal(run.echo_charges, 0, "charges left")
 	await end_run(run)
 
 

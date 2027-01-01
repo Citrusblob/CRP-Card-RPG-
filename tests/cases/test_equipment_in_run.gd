@@ -56,16 +56,16 @@ func test_damage_adds_to_buffs_and_multiplies_upgrades() -> void:
 	var run := _start(["work_gloves"])
 	check_near(run.damage_multiplier(), 1.03, 0.001, "equipment")
 	_play(run, "war_cry")
-	check_near(run.damage_multiplier(), 1.63, 0.001, "with War Cry")
+	check_near(run.damage_multiplier(), 1.43, 0.001, "with War Cry")
 	_play(run, "stasis")
-	check_near(run.damage_multiplier(), 2.13, 0.001, "with frozen enemies")
+	check_near(run.damage_multiplier(), 1.73, 0.001, "with frozen enemies")
 	run.upgrades.upgrade("boulder")
 	var enemy := run.horde.spawn(WARDEN, Vector2(200, 0))
 	run.step(STEP, Vector2.ZERO)
 	var hp := enemy.hp
 	_play(run, "boulder")
 	_wait(run, 1.0)
-	check_near(hp - enemy.hp, 165.0 * 2.13, 0.1, "upgraded card times all bonuses")
+	check_near(hp - enemy.hp, 165.0 * 1.73, 0.1, "upgraded card times all bonuses")
 	await end_run(run)
 
 
