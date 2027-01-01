@@ -15,12 +15,6 @@ duration = 2.5
 
 [sub_resource type="Resource" id="effect_2"]
 script = ExtResource("2")
-stat = 3
-amount = 1.0
-duration = 2.5
-
-[sub_resource type="Resource" id="effect_3"]
-script = ExtResource("2")
 stat = 2
 amount = 0.1
 duration = 2.5
@@ -43,9 +37,9 @@ as_percent = true
 script = ExtResource("1")
 id = "quickstep"
 display_name = "Vampiric Step"
-description = "Move {amount%}% faster and take no damage for {duration} seconds. During this time, {2.amount%}% of the damage you deal restores HP."
+description = "Move {amount%}% faster for {duration} seconds. During this time, {1.amount%}% of the damage you deal restores HP."
 icon = ExtResource("4")
 tint = Color(0.3373, 0.102, 0.1569, 1)
 cast_sound = ExtResource("sound")
-effects = Array[ExtResource("3")]([SubResource("effect_1"), SubResource("effect_2"), SubResource("effect_3")])
+effects = Array[ExtResource("3")]([SubResource("effect_1"), SubResource("effect_2")])
 upgrades = Array[ExtResource("5_ylti5")]([SubResource("upgrade_1"), SubResource("upgrade_2")])

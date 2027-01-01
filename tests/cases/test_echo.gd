@@ -137,8 +137,7 @@ func _stronger(id: String, once: Dictionary, echoed: Dictionary) -> bool:
 		"stone_ward":
 			return echoed["shield"] > once["shield"]
 		"quickstep":
-			return echoed["speed"] > once["speed"] and echoed["phase"] > once["phase"] \
-					and echoed["lifesteal"] > once["lifesteal"]
+			return echoed["speed"] > once["speed"] and echoed["lifesteal"] > once["lifesteal"]
 		"war_cry":
 			return echoed["damage_buff"] > once["damage_buff"]
 		"crimson_pact":
@@ -236,7 +235,7 @@ func test_echoed_buffs_and_stasis_stack() -> void:
 	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 0.8, 0.001, "war cry")
 	_echo(run, "quickstep")
 	check_near(run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED), 1.2, 0.001, "vampiric step speed")
-	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 2.0, 0.001, "vampiric step phase")
+	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 0.0, 0.001, "vampiric step has no phase")
 	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.2, 0.001, "vampiric step lifesteal")
 	_echo(run, "crimson_pact")
 	check_near(run.player.buffs.total(BuffTracker.Stat.KILL_MAX_HP), 2.0, 0.001, "crimson pact")

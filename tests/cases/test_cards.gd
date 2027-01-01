@@ -102,12 +102,17 @@ func test_vampiric_step_keeps_the_old_buff_and_adds_lifesteal() -> void:
 	check_equal(card.id, "quickstep", "id stays stable for saves and decks")
 	check_equal(card.display_name, "Vampiric Step", "player-facing name")
 	check(card.get_description().contains("10%"), "card text names the lifesteal percent")
+	check(not card.get_description().contains("take no damage"), "card text no longer promises immunity")
 	var run := start_run({"mend": 1})
 	run.draw_timer = 1000.0
 	run.play_card(card)
 	check_near(run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED), 0.6, 0.001, "speed buff")
-	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 1.0, 0.001, "phase buff")
+	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 0.0, 0.001, "no phase buff")
 	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.1, 0.001, "lifesteal")
+	run.player.vitals.invulnerable_time = 0.0
+	var hp := run.player.vitals.hp
+	run.player.take_hit(10.0)
+	check(run.player.vitals.hp < hp, "Vampiric Step no longer blocks damage")
 	await end_run(run)
 
 

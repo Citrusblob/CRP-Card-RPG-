@@ -99,10 +99,8 @@ func test_phase_strike_belongs_to_the_boots_not_quickstep() -> void:
 	var hp := enemy.hp
 	_play(run, "quickstep")
 	run.step(STEP, Vector2.ZERO)
-	var dealt := hp - enemy.hp
-	check(dealt > 0.0, "boots hit")
-	check_near(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "windrunner_boots"), dealt, 0.01,
-			"boots total")
+	check_near(enemy.hp, hp, 0.001, "boots do not hit without the phase buff")
+	check(not run.damage.has(DamageTracker.Kind.EQUIPMENT, "windrunner_boots"), "boots stay off")
 	check(not run.damage.has(DamageTracker.Kind.CARD, "quickstep"), "quickstep stays off")
 	await end_run(run)
 

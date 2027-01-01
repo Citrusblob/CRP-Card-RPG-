@@ -172,9 +172,9 @@ func test_quickstep_hurts_what_the_player_touches() -> void:
 	run.upgrades.upgrade("quickstep")
 	_play(run, "quickstep")
 	run.step(STEP, Vector2.ZERO)
-	check_near(hp - enemy.hp, 60.0, 0.01, "40 damage and 20 for the upgrade")
+	check_near(enemy.hp, hp, 0.001, "boots do not strike without the phase buff")
 	_wait(run, 0.2)
-	check_near(hp - enemy.hp, 60.0, 0.01, "not every frame")
+	check_near(enemy.hp, hp, 0.001, "still no strike")
 	await end_run(run)
 
 
