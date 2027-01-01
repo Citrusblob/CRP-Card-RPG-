@@ -306,33 +306,20 @@ func test_echoed_inner_sight_respects_the_instant_draw_limit() -> void:
 	await end_run(run)
 
 
-func test_crown_echo_keeps_its_own_rules() -> void:
-	var run := _start({"healthy_sacrifice": 5, "inner_sight": 5, "boulder": 5},
+func test_crown_recast_keeps_echo_drawbacks() -> void:
+	var run := _start({"healthy_sacrifice": 5, "boulder": 5, "mend": 5},
 			["crown_of_echoes"])
 	var played := PackedStringArray()
 	run.card_played.connect(func(card: CardData, is_echo: bool) -> void:
 		played.append(card.id + ("*" if is_echo else "")))
-	for i: int in 7:
-		_play(run, "mend")
 	var max_hp := run.player.vitals.max_hp
 	_play(run, "healthy_sacrifice")
-	_wait(run, 0.5)
-	check_equal(played[-1], "healthy_sacrifice*", "crown echo")
-	check_near(max_hp - run.player.vitals.max_hp, 40.0, 0.001, "echoed sacrifice still costs HP")
-	check_near(run.draw_delay, 0.0, 0.001, "crown echo of sacrifice does not delay")
-	for i: int in 7:
-		_play(run, "mend")
+	_play(run, "boulder")
+	_wait(run, 0.4)
+	check(played.has("healthy_sacrifice*"), "crown recast")
+	check_near(max_hp - run.player.vitals.max_hp, 40.0, 0.001, "recast sacrifice still costs HP")
 	played.clear()
-	_play(run, "inner_sight")
+	_play(run, "mend")
 	_wait(run, 0.5)
-	check(played.has("inner_sight*"), "inner sight was echoed")
-	check_equal(played.count("inner_sight*"), 1, "one echo")
-	var drawn_after_echo := 0
-	var saw_echo := false
-	for id: String in played:
-		if id == "inner_sight*":
-			saw_echo = true
-		elif saw_echo and not id.ends_with("*"):
-			drawn_after_echo += 1
-	check_equal(drawn_after_echo, 0, "crown echo of Inner Sight draws no extra card")
+	check(played.has("boulder*"), "boulder was recast")
 	await end_run(run)

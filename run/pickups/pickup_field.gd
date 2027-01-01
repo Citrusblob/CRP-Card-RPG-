@@ -63,6 +63,27 @@ func tick(delta: float) -> void:
 			_collect_at(i)
 
 
+## Pulls pickups that the player is not already drawing in toward a point.
+func drift_toward(toward: Vector2, radius: float, speed: float, delta: float) -> void:
+	var reach := radius * radius
+	for pickup: Pickup in _active:
+		if pickup.attracted:
+			continue
+		if pickup.position.distance_squared_to(toward) < reach:
+			pickup.position = pickup.position.move_toward(toward, speed * delta)
+
+
+## Collects pickups closer than `radius` to a point. Returns how many were taken.
+func collect_within(at: Vector2, radius: float) -> int:
+	var taken := 0
+	var reach := radius * radius
+	for i: int in range(_active.size() - 1, -1, -1):
+		if _active[i].position.distance_squared_to(at) < reach:
+			_collect_at(i)
+			taken += 1
+	return taken
+
+
 ## Takes every pickup on the field at once, as if the player had walked over each.
 func collect_all() -> void:
 	for i: int in range(_active.size() - 1, -1, -1):

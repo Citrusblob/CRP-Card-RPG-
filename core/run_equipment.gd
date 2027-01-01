@@ -72,6 +72,13 @@ func on_revive(run: Run) -> void:
 		run.pop_damage_source()
 
 
+func on_player_hit(run: Run, lost: float) -> void:
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].on_player_hit(run, lost)
+		run.pop_damage_source()
+
+
 func tick(run: Run, delta: float) -> void:
 	for i: int in _effects.size():
 		_begin_damage(run, i)

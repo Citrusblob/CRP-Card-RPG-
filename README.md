@@ -119,17 +119,15 @@ overrides the hooks it needs, such as `on_cast()` or `on_enemy_died()`.
 How equipment adds up with everything else:
 
 - **Damage**: the card's number with its upgrades, times 1 plus all bonuses added
-  together: equipment, Martyr's Heart, War Cry and Stasis.
+  together: equipment, War Cry and Stasis.
 - **Time between draws**: 2 seconds, minus Healthy Sacrifice, minus equipment.
   Equipment takes off 0.3 seconds at most, and the limit of 1 second always holds.
 - **Maximum HP**: equipment adds to it at the start of the run. Healthy Sacrifice takes
   from the total, down to 10.
 - **Damage taken**: the reduction applies before a shield and ends at 25%.
-- **Echoes**: an echo triggers equipment effects like a normal cast. The free echo of
-  Crown of Echoes uses no Echo Rune charge, and a card never gets two echoes. While the crown is worn, an echoed Boulder or Healthy Sacrifice does
-  not delay the next draw. An echoed Healthy Sacrifice still costs max HP, and an echoed Inner Sight draws no extra card. Martyr's Heart counts only
-  Healthy Sacrifices that were not echoes. While the
-  crown is worn, no echo has drawbacks.
+- **Echoes**: an echo triggers equipment effects like a normal cast. A card never
+  gets two echoes. Crown of Echoes recasts the first of two different cards in a
+  row; that recast is an echo and keeps the card's drawbacks.
 - A card cast by equipment is not drawn. It uses no echo and stays in the deck.
 
 ## Change the balance

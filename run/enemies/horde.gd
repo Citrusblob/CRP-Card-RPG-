@@ -131,6 +131,20 @@ func living_elites() -> Array[Enemy]:
 	return found
 
 
+## Living enemy farthest from a point, or null when the horde is empty.
+func farthest(from: Vector2) -> Enemy:
+	var best: Enemy = null
+	var best_distance := -1.0
+	for enemy: Enemy in _active:
+		if not enemy.alive:
+			continue
+		var distance := enemy.position.distance_squared_to(from)
+		if distance > best_distance:
+			best_distance = distance
+			best = enemy
+	return best
+
+
 func nearest(from: Vector2, max_distance: float,
 		excluded: Dictionary[int, bool] = {}) -> Enemy:
 	var best: Enemy = null

@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://cidqvr55da4y6" path="res://assets/equipment/helios_circlet.svg" id="3"]
-[ext_resource type="Script" uid="uid://d6pey7tpv3xv" path="res://equipment_effects/solar_cross_effect.gd" id="4"]
+[ext_resource type="Script" path="res://equipment_effects/solar_brand_effect.gd" id="4"]
 [ext_resource type="Resource" uid="uid://eb0oweakiriu" path="res://data/cards/solar_beam.tres" id="5"]
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
 card = ExtResource("5")
-beam_count = 4
-card_description = "For {duration} seconds, four beams sweep around you. Each hit burns for {damage} damage."
-description = "Solar Beam sweeps {beam_count} beams instead of two."
+damage = 24.0
+linger = 4.0
+description = "Solar Beam brands enemies it crosses. The next card you play detonates every brand for {damage} damage."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")

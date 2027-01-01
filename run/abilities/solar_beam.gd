@@ -35,7 +35,11 @@ func tick(delta: float) -> bool:
 	return _age < _effect.duration
 
 
-func _burn() -> void:
+## Enemies the beams currently cross.
+func enemies_in_beams() -> Array[Enemy]:
+	var found: Array[Enemy] = []
+	if _effect == null:
+		return found
 	var axes := 1 if _effect.beam_count <= 2 else 2
 	var struck: Dictionary[int, bool] = {}
 	for axis: int in axes:
@@ -46,4 +50,10 @@ func _burn() -> void:
 			var distance := absf((enemy.position - position).cross(direction))
 			if distance < _effect.width * 0.5 + enemy.radius:
 				struck[enemy.serial] = true
-				run.hit(enemy, _effect.damage)
+				found.append(enemy)
+	return found
+
+
+func _burn() -> void:
+	for enemy: Enemy in enemies_in_beams():
+		run.hit(enemy, _effect.damage)

@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://b2umagt5qiddp" path="res://assets/equipment/martyrs_heart.svg" id="3"]
-[ext_resource type="Script" uid="uid://bvbucso0ve3k0" path="res://equipment_effects/sacrifice_power_effect.gd" id="4"]
+[ext_resource type="Script" path="res://equipment_effects/blood_debt_effect.gd" id="4"]
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-damage_bonus = 0.06
-limit = 5
-description = "Each Healthy Sacrifice gives +{damage_bonus%} damage until the run ends, up to {limit} times. Echoes do not count."
+cap = 50.0
+radius = 160.0
+description = "HP lost to hits is stored, up to {cap}. The next card you play spends that store as a blast around you."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
