@@ -121,10 +121,24 @@ func _get_upgrade_problems() -> PackedStringArray:
 			is_used = is_used or upgrade.applies_to(i, effects[i])
 		if not is_used:
 			problems.append("no effect has the upgrade property '%s'" % upgrade.property)
+	var changed := false
 	for level: int in range(1, upgrade_limit() + 1):
 		if describe_upgrade(level - 1, level).is_empty():
-			problems.append("upgrade level %d changes nothing" % level)
+			if _upgrade_steps_at(level):
+				problems.append("upgrade level %d changes nothing" % level)
+		else:
+			changed = true
+	if upgrade_limit() > 0 and not changed:
+		problems.append("upgrades change nothing")
 	return problems
+
+
+## True when at least one upgrade adds its bonus on this level.
+func _upgrade_steps_at(level: int) -> bool:
+	for upgrade: CardUpgrade in upgrades:
+		if not is_equal_approx(upgrade.bonus_at(level), upgrade.bonus_at(level - 1)):
+			return true
+	return false
 
 
 func _upgraded_value(upgrade: CardUpgrade, effect: CardEffect, level: int) -> float:

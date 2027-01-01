@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://bn4k745exr6kj" path="res://assets/equipment/packleader_boots.svg" id="3"]
-[ext_resource type="Script" uid="uid://bh1n3emytbsmn" path="res://equipment_effects/lasting_pack_effect.gd" id="4"]
+[ext_resource type="Script" path="res://equipment_effects/fetch_pack_effect.gd" id="4"]
 [ext_resource type="Resource" uid="uid://dxn0q4kec6ihp" path="res://data/cards/spirit_wolves.tres" id="5"]
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-pack_size = 3
 card = ExtResource("5")
-card_description = "Summons {count} wolves that hunt until the run ends. Each bite deals {damage} damage."
-description = "Spirit Wolves stay until the run ends. Your pack holds up to {pack_size}, and new wolves replace the oldest."
+fetch_radius = 170.0
+fetch_speed = 280.0
+collect_radius = 22.0
+bite_range = 260.0
+description = "While Spirit Wolves are alive, nearby coins and gems drift to the pack. A pickup that reaches a wolf is collected, and that wolf bites the nearest enemy."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")

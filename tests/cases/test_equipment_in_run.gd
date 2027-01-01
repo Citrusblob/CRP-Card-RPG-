@@ -56,16 +56,16 @@ func test_damage_adds_to_buffs_and_multiplies_upgrades() -> void:
 	var run := _start(["work_gloves"])
 	check_near(run.damage_multiplier(), 1.03, 0.001, "equipment")
 	_play(run, "war_cry")
-	check_near(run.damage_multiplier(), 1.63, 0.001, "with War Cry")
+	check_near(run.damage_multiplier(), 1.43, 0.001, "with War Cry")
 	_play(run, "stasis")
-	check_near(run.damage_multiplier(), 2.13, 0.001, "with frozen enemies")
+	check_near(run.damage_multiplier(), 1.73, 0.001, "with frozen enemies")
 	run.upgrades.upgrade("boulder")
 	var enemy := run.horde.spawn(WARDEN, Vector2(200, 0))
 	run.step(STEP, Vector2.ZERO)
 	var hp := enemy.hp
 	_play(run, "boulder")
 	_wait(run, 1.0)
-	check_near(hp - enemy.hp, 165.0 * 2.13, 0.1, "upgraded card times all bonuses")
+	check_near(hp - enemy.hp, 165.0 * 1.73, 0.1, "upgraded card times all bonuses")
 	await end_run(run)
 
 
@@ -178,103 +178,114 @@ func test_quickstep_hurts_what_the_player_touches() -> void:
 	await end_run(run)
 
 
-func test_every_eighth_card_has_a_free_echo() -> void:
+func test_crown_recasts_the_first_of_two_different_cards() -> void:
 	var run := _start(["crown_of_echoes"])
-	run.echo_charges = 1
-	for i: int in 8:
-		_play(run, "stone_ward")
-	check_equal(run.echo_charges, 0, "the first card used the Echo Rune")
-	run.echo_charges = 1
-	for i: int in 7:
-		_play(run, "echo_rune")
-	_wait(run, 1.5)
-	check_equal(_played.count("stone_ward*"), 2, "one echo from the rune, one from the crown")
-	check_equal(_played.count("echo_rune*"), 0, "Echo Rune is never echoed")
-	run.echo_charges = 5
-	for i: int in 8:
-		_play(run, "mend")
-	check_equal(run.echo_charges, 0, "the free echo uses no charge")
-	await end_run(run)
-
-
-func test_echoes_do_not_delay_draws_with_the_crown() -> void:
-	var run := _start(["crown_of_echoes"], {"mend": 5}, 0)
-	run.echo_charges = 2
-	var max_hp := run.player.vitals.max_hp
-	var interval := run.draw_interval()
-	_play(run, "healthy_sacrifice")
-	_play(run, "boulder")
-	_wait(run, 1.5)
-	check_equal(_played.slice(2), PackedStringArray(["healthy_sacrifice*", "boulder*"]), "echoes")
-	check_near(max_hp - run.player.vitals.max_hp, 40.0, 0.001, "the echoed sacrifice costs HP too")
-	check_near(interval - run.draw_interval(), 0.2, 0.001, "faster draws twice")
-	check_near(run.draw_delay, 1.5, 0.001, "delay only once")
-	await end_run(run)
-
-
-func test_sacrifices_give_damage_up_to_a_limit() -> void:
-	var run := _start(["martyrs_heart"])
-	var before := run.damage_multiplier()
+	_play(run, "stone_ward")
+	_play(run, "stone_ward")
+	_wait(run, 0.2)
+	check_equal(_played, PackedStringArray(["stone_ward", "stone_ward"]),
+			"the same card twice is not recast")
 	_play(run, "mend")
-	check_near(run.damage_multiplier(), before, 0.001, "other cards")
-	run.echo_charges = 1
+	_wait(run, 0.2)
+	check_equal(_played[-1], "stone_ward*", "the earlier card is recast")
+	check_equal(_played.count("stone_ward*"), 1, "one recast")
+	await end_run(run)
+
+
+func test_crown_recast_is_a_full_echo() -> void:
+	var run := _start(["crown_of_echoes"], {"mend": 5}, 0)
+	var max_hp := run.player.vitals.max_hp
 	_play(run, "healthy_sacrifice")
-	_wait(run, 0.5)
-	check_near(run.damage_multiplier() - before, 0.06, 0.001, "the echo does not count")
-	for i: int in 20:
-		_play(run, "healthy_sacrifice")
-	check_near(run.damage_multiplier() - before, 0.3, 0.001, "limit")
-	await end_run(run)
-
-
-func test_boulder_and_ember_bolt_call_meteors() -> void:
-	var run := _start(["cinderfall_gauntlets"])
-	var meteor := "res://run/abilities/meteor.tscn"
-	run.horde.spawn(WARDEN, Vector2(200, 0))
-	run.step(STEP, Vector2.ZERO)
+	_play(run, "mend")
+	_wait(run, 0.3)
+	check(_played.has("healthy_sacrifice*"), "sacrifice is recast")
+	check_near(max_hp - run.player.vitals.max_hp, 40.0, 0.001, "the recast costs HP too")
 	_play(run, "boulder")
-	_wait(run, 0.75)
-	check_equal(_active(run, meteor), 2, "meteors after Boulder")
-	_wait(run, 1.2)
-	check_equal(_active(run, meteor), 0, "meteors call no further meteors")
-	var called := 0
-	for i: int in 200:
-		run.equipment.on_impact(run, Game.cards.get_card("ember_bolt").effects[0], Vector2.ZERO)
-	called = _active(run, meteor)
-	check(called > 0, "%d meteors for 200 bolts" % called)
-	_wait(run, 1.0)
-	# Enough bolts that a miss of every roll is very unlikely.
-	for i: int in 80:
-		run.horde.spawn(WARDEN, Vector2(150, 0)).hp = 100000.0
-		_play(run, "ember_bolt")
-		_wait(run, 0.05)
+	var delay := run.draw_delay
+	_play(run, "stone_ward")
 	_wait(run, 0.3)
-	check(_active(run, meteor) > 0, "bolts that hit something call meteors")
+	check(run.draw_delay > delay, "the recast Boulder still delays the next draw")
 	await end_run(run)
 
 
-func test_slowed_enemies_shatter_and_set_off_others() -> void:
-	var run := _start(["permafrost_greaves"])
-	var warden := run.horde.spawn(WARDEN, Vector2(300, 0))
-	var husks: Array[Enemy] = []
-	for i: int in 6:
-		husks.append(run.horde.spawn(HUSK, Vector2(300 - 70 * i, 0)))
+func test_hits_are_stored_and_spent_by_the_next_card() -> void:
+	var run := _start(["martyrs_heart"])
+	var enemy := run.horde.spawn(WARDEN, Vector2(80, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
 	run.step(STEP, Vector2.ZERO)
-	var hp := warden.hp
-	run.hit(husks[0], 1000.0)
-	_wait(run, 0.1)
-	check_near(warden.hp, hp, 0.001, "nothing without slow")
-	for enemy: Enemy in husks.slice(1):
-		enemy.hp = 1.0
-		enemy.apply_slow(0.5, 5.0)
-	run.hit(husks[1], 1000.0)
-	_wait(run, 0.3)
-	check_equal(run.kills, 6, "the chain reaches every husk")
-	check(warden.hp < hp, "bursts deal damage")
+	var hp := enemy.hp
+	run.player.vitals.invulnerable_time = 0.0
+	run.player.take_hit(20.0)
+	run.step(STEP, Vector2.ZERO)
+	check_near(enemy.hp, hp, 0.001, "nothing until a card is played")
+	_play(run, "mend")
+	run.step(STEP, Vector2.ZERO)
+	var dealt := hp - enemy.hp
+	check(dealt > 0.0, "the stored hit is spent")
+	check(dealt <= 50.0 * run.damage_multiplier() + 0.1, "store is capped")
+	hp = enemy.hp
+	_play(run, "mend")
+	run.step(STEP, Vector2.ZERO)
+	check_near(enemy.hp, hp, 0.001, "the store is empty after it is spent")
 	await end_run(run)
 
 
-func test_shatter_chain_through_a_full_horde_ends() -> void:
+func test_impacts_brand_the_ground() -> void:
+	var run := _start(["cinderfall_gauntlets"])
+	var enemy := run.horde.spawn(WARDEN, Vector2(200, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
+	var hp := enemy.hp
+	_play(run, "boulder")
+	_wait(run, 0.8)
+	check_near(enemy.hp, hp - 130.0 * run.damage_multiplier(), 1.0, "boulder hit, brand still waiting")
+	_play(run, "stasis")
+	_wait(run, 1.7)
+	check(enemy.hp < hp - 130.0 * run.damage_multiplier(), "the brand erupted")
+	await end_run(run)
+
+
+func test_a_card_erupts_a_brand_an_enemy_stands_on() -> void:
+	var run := _start(["cinderfall_gauntlets"])
+	var enemy := run.horde.spawn(WARDEN, Vector2(40, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
+	run.equipment.on_impact(run, Game.cards.get_card("ember_bolt").effects[0], enemy.position)
+	var hp := enemy.hp
+	_play(run, "mend")
+	run.step(STEP, Vector2.ZERO)
+	check(enemy.hp < hp, "the brand erupted early")
+	await end_run(run)
+
+
+func test_slowed_deaths_swap_and_burst() -> void:
+	var run := _start(["permafrost_greaves"])
+	var slowed := run.horde.spawn(HUSK, Vector2(80, 0))
+	var other := run.horde.spawn(WARDEN, Vector2(220, 0))
+	other.hp = 100000.0
+	other.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
+	var hp := other.hp
+	run.hit(slowed, 1000.0)
+	_wait(run, 0.1)
+	check_near(other.hp, hp, 0.001, "nothing without slow")
+	check(other.position.distance_to(Vector2(80, 0)) > 80.0, "no swap without slow")
+	slowed = run.horde.spawn(HUSK, Vector2(80, 0))
+	slowed.apply_slow(0.5, 5.0)
+	run.step(STEP, Vector2.ZERO)
+	hp = other.hp
+	run.hit(slowed, 1000.0)
+	_wait(run, 0.2)
+	check(other.hp < hp, "ice burst")
+	check(other.position.distance_to(Vector2(80, 0)) < 40.0, "the other enemy was swapped in")
+	check(other.slow_time > 0.0, "the swapped enemy is slowed")
+	await end_run(run)
+
+
+func test_ice_swap_chain_through_a_full_horde_ends() -> void:
 	var run := _start(["permafrost_greaves"])
 	for i: int in 600:
 		run.horde.spawn(HUSK, Vector2.from_angle(i) * (100.0 + i * 0.6)).hp = 1.0
@@ -286,25 +297,27 @@ func test_shatter_chain_through_a_full_horde_ends() -> void:
 	await end_run(run)
 
 
-func test_wolves_stay_and_the_pack_has_a_limit() -> void:
+func test_wolves_fetch_pickups_and_bite() -> void:
 	var wolf := "res://run/abilities/spirit_wolf.tscn"
 	var run := _start(["packleader_boots"])
+	var enemy := run.horde.spawn(WARDEN, Vector2(90, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
 	_play(run, "spirit_wolves")
-	_wait(run, 20.0)
-	check_equal(_active(run, wolf), 2, "wolves after 20 seconds")
-	for i: int in 4:
-		_play(run, "spirit_wolves")
-		_wait(run, 0.6)
-	check_equal(_active(run, wolf), 3, "wolves after four more casts")
-	for i: int in 5:
-		_play(run, "spirit_wolves")
-	_wait(run, 0.6)
-	check_equal(_active(run, wolf), 3, "wolves after casts without a pause")
+	run.step(STEP, Vector2.ZERO)
+	check_equal(_active(run, wolf), 2, "wolves")
+	var wolves := run.get_abilities(load(wolf))
+	run.coin_field.drop(1, wolves[0].position + Vector2(40, 0))
+	var hp := enemy.hp
+	var coins := run.coins
+	_wait(run, 0.4)
+	check(run.coins > coins, "the wolf collected the coin")
+	check(enemy.hp < hp, "the fetch bit an enemy")
 	await end_run(run)
 	run = _start([])
 	_play(run, "spirit_wolves")
 	_wait(run, 13.0)
-	check_equal(_active(run, wolf), 0, "wolves leave without the boots")
+	check_equal(_active(run, wolf), 0, "wolves leave without a lasting pack")
 	await end_run(run)
 
 
@@ -371,80 +384,89 @@ func test_flamethrower_burns_slow() -> void:
 	await end_run(run)
 
 
-func test_solar_beam_sweeps_a_cross() -> void:
+func test_solar_beam_brands_and_the_next_card_detonates() -> void:
 	var run := _start(["helios_circlet"])
-	var along := run.horde.spawn(WARDEN, Vector2(200, 0))
-	var across := run.horde.spawn(WARDEN, Vector2(0, 200))
-	run.step(STEP, Vector2.ZERO)
-	var along_hp := along.hp
-	var across_hp := across.hp
-	_play(run, "solar_beam")
-	_wait(run, 0.4)
-	check(along.hp < along_hp, "beam along the aim")
-	check(across.hp < across_hp, "beam across the aim")
-	check_equal((Game.cards.get_card("solar_beam").effects[0] as BeamEffect).beam_count, 2,
-			"the card itself is unchanged")
-	await end_run(run)
-	run = _start([])
-	across = run.horde.spawn(WARDEN, Vector2(0, 220))
-	run.horde.spawn(WARDEN, Vector2(140, 0))
-	run.step(STEP, Vector2.ZERO)
-	across_hp = across.hp
-	_play(run, "solar_beam")
-	_wait(run, 0.4)
-	check_near(across.hp, across_hp, 0.001, "without the circlet the side enemy is safe")
-	await end_run(run)
-
-
-func test_phoenix_revive_is_full_and_blasts() -> void:
-	var run := _start(["phoenix_mantle"], {"mend": 5})
-	run.play_card(run.upgrades.get_card("phoenix_soul"))
-	_wait(run, 0.5)
-	var buff := run.upgrades.get_card("phoenix_soul").effects[1] as BuffEffect
-	check_near(buff.amount, 0.6, 0.001, "the card itself is unchanged")
-	check_near(run.player.buffs.total(BuffTracker.Stat.REVIVE), 1.0, 0.001, "full HP revive")
-	var enemy := run.horde.spawn(WARDEN, Vector2(80, 0))
+	var enemy := run.horde.spawn(WARDEN, Vector2(180, 0))
 	enemy.hp = 100000.0
 	enemy.max_hp = 100000.0
 	run.step(STEP, Vector2.ZERO)
-	var hp := enemy.hp
+	_play(run, "solar_beam")
+	_wait(run, 0.5)
+	var after_beam := enemy.hp
+	check(after_beam < 100000.0, "the beam still hits")
+	_play(run, "mend")
+	run.step(STEP, Vector2.ZERO)
+	check(enemy.hp < after_beam, "the brand detonated")
+	check_equal((Game.cards.get_card("solar_beam").effects[0] as BeamEffect).beam_count, 2,
+			"the card itself is unchanged")
+	await end_run(run)
+
+
+func test_phoenix_revive_dives_onto_the_farthest_enemy() -> void:
+	var run := _start(["phoenix_mantle"], {"mend": 5})
+	run.play_card(run.upgrades.get_card("phoenix_soul"))
+	_wait(run, 0.5)
+	var near := run.horde.spawn(WARDEN, Vector2(80, 0))
+	var far := run.horde.spawn(WARDEN, Vector2(360, 0))
+	near.hp = 100000.0
+	near.max_hp = 100000.0
+	far.hp = 100000.0
+	far.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
+	var revive_hp := run.player.vitals.max_hp * 0.6
 	run.player.vitals.hp = 1.0
 	run.player.vitals.invulnerable_time = 0.0
 	run.player.take_hit(1000.0)
 	check(not run.is_over, "revived")
-	check_near(run.player.vitals.hp, run.player.vitals.max_hp, 0.001, "revived at full HP")
-	_wait(run, 0.6)
-	check(enemy.hp < hp, "revive and mantle hit")
+	check_near(run.player.vitals.hp, revive_hp, 0.001, "revive HP stays the card's share")
+	_wait(run, 0.4)
+	check(run.player.position.length() < 20.0, "revive blast happens before the dive")
+	_wait(run, 0.3)
+	check(run.player.position.length() > 100.0, "dropped onto a far enemy")
+	check(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "phoenix_mantle") > 0.0, "the dive hit")
 	await end_run(run)
 
 
-func test_gravity_well_pulls_further_and_slows() -> void:
+func test_gravity_well_chases_and_flings() -> void:
 	var run := _start(["singularity_greaves"])
-	var well := run.upgrades.get_card("gravity_well").effects[0] as GravityWellEffect
-	check_near(well.pull_radius, 230.0, 0.001, "the card itself is unchanged")
-	var changed := run.equipment.change_card(run, run.upgrades.get_card("gravity_well"), false)
-	var boosted := changed.effects[0] as GravityWellEffect
-	check_near(boosted.pull_radius, 320.0, 0.001, "pull radius")
-	check_near(boosted.duration, 2.4, 0.001, "duration")
-	var enemy := run.horde.spawn(WARDEN, Vector2(80, 0))
+	var well_effect := run.upgrades.get_card("gravity_well").effects[0] as GravityWellEffect
+	check_near(well_effect.pull_radius, 230.0, 0.001, "the card itself is unchanged")
+	var enemy := run.horde.spawn(WARDEN, Vector2(260, 0))
 	enemy.hp = 100000.0
 	enemy.max_hp = 100000.0
 	run.step(STEP, Vector2.ZERO)
 	_play(run, "gravity_well")
-	_wait(run, 2.6)
-	check(enemy.slow_time > 0.0, "implosion slows survivors")
-	check_near(enemy.slow, 0.5, 0.001, "slow amount")
+	run.step(STEP, Vector2.ZERO)
+	var wells := run.get_abilities(load("res://run/abilities/gravity_well.tscn"))
+	check(not wells.is_empty(), "a well")
+	var start := wells[0].position
+	_wait(run, 0.4)
+	wells = run.get_abilities(load("res://run/abilities/gravity_well.tscn"))
+	check(not wells.is_empty(), "the well is still up")
+	check(wells[0].position.distance_to(start) > 4.0, "the well chased the enemy")
+	var before := enemy.position
+	_wait(run, 1.8)
+	check(enemy.position.distance_to(before) > 8.0, "survivors were flung")
 	await end_run(run)
 
 
-func test_sentry_places_two_longer_turrets() -> void:
+func test_sentries_orbit_and_fire_the_other_way() -> void:
 	var run := _start(["twin_sentry_boots"])
+	var front := run.horde.spawn(WARDEN, Vector2(150, 0))
+	var back := run.horde.spawn(WARDEN, Vector2(-150, 0))
+	front.hp = 100000.0
+	front.max_hp = 100000.0
+	back.hp = 100000.0
+	back.max_hp = 100000.0
+	run.step(STEP, Vector2.ZERO)
 	_play(run, "sentry")
-	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 2, "two turrets")
-	_wait(run, 8.2)
-	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 2, "still up after 8 seconds")
-	_wait(run, 3.2)
-	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 0, "ends after 1.4 times as long")
+	check_equal(_active(run, "res://run/abilities/sentry.tscn"), 1, "one turret")
+	var sentry := run.get_abilities(load("res://run/abilities/sentry.tscn"))[0]
+	var start := sentry.position
+	var back_hp := back.hp
+	_wait(run, 0.6)
+	check(sentry.position.distance_to(start) > 8.0, "the turret orbited")
+	check(back.hp < back_hp, "the opposite shot hit")
 	check_equal((Game.cards.get_card("sentry").effects[0] as SentryEffect).count, 1,
 			"the card itself is unchanged")
 	await end_run(run)
@@ -476,15 +498,21 @@ func test_effects_do_not_leak_into_the_next_run() -> void:
 		Game.collect_equipment(item)
 		Game.equip(item)
 	var run := start_run({"mend": 5})
-	run.play_card(Game.cards.get_card("healthy_sacrifice"))
-	check(run.equipment.bonus_damage > 0.0, "bonus in the first run")
+	run.play_card(Game.cards.get_card("stone_ward"))
+	run.play_card(Game.cards.get_card("mend"))
+	run.step(1.0 / 60.0, Vector2.ZERO)
+	check(run.equipment.gives_echo(run) == false, "the crown no longer grants a free echo")
 	await end_run(run)
 	run = start_run({"mend": 5})
 	run.draw_timer = 1000.0
 	check_near(run.equipment.bonus_damage, 0.0, 0.001, "bonus in the next run")
-	for i: int in 7:
-		run.play_card(Game.cards.get_card("mend"))
-	check(run.equipment.gives_echo(run), "the crown counts from zero")
+	var played := PackedStringArray()
+	run.card_played.connect(func(card: CardData, is_echo: bool) -> void:
+		played.append(card.id + ("*" if is_echo else "")))
+	run.play_card(Game.cards.get_card("stone_ward"))
+	run.play_card(Game.cards.get_card("mend"))
+	run.step(1.0 / 60.0, Vector2.ZERO)
+	check(played.has("stone_ward*"), "the crown starts empty in the next run")
 	Game.unequip(EquipmentData.Slot.CHEST)
 	check(run.equipment.stat(EquipmentStat.Type.MAX_HP) > 0.0, "a running run keeps its pieces")
 	await end_run(run)

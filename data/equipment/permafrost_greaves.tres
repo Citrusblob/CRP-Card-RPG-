@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://dfbt6y2gxgkxi" path="res://assets/equipment/permafrost_greaves.svg" id="3"]
-[ext_resource type="Script" uid="uid://bh52uuafr5oad" path="res://equipment_effects/shatter_effect.gd" id="4"]
+[ext_resource type="Script" path="res://equipment_effects/ice_swap_effect.gd" id="4"]
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-hp_share = 0.15
-description = "Enemies that die while slowed by Frost Nova or frozen by Stasis shatter. The ice deals {hp_share%}% of their max HP to everything nearby."
+damage = 28.0
+radius = 80.0
+slow = 0.45
+slow_duration = 2.0
+description = "An enemy that dies while slowed or frozen swaps places with the nearest unslowed enemy. Ice deals {damage} damage at both spots, and the swapped enemy is slowed by {slow%}% for {slow_duration} seconds."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")

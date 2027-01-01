@@ -45,6 +45,11 @@ func on_revive(_run: Run) -> void:
 	pass
 
 
+## After a hit takes HP from the player. `lost` is the HP that was removed.
+func on_player_hit(_run: Run, _lost: float) -> void:
+	pass
+
+
 func tick(_run: Run, _delta: float) -> void:
 	pass
 

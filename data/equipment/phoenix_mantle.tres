@@ -3,17 +3,14 @@
 [ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://5nllgq3owpm3" path="res://assets/equipment/phoenix_mantle.svg" id="3"]
-[ext_resource type="Script" uid="uid://ca7b0x7vjwoyr" path="res://equipment_effects/phoenix_rebirth_effect.gd" id="4"]
-[ext_resource type="Resource" uid="uid://de1nb2jr0awig" path="res://data/cards/phoenix_soul.tres" id="5"]
+[ext_resource type="Script" path="res://equipment_effects/phoenix_dive_effect.gd" id="4"]
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-card = ExtResource("5")
-revive_hp = 1.0
-window_multiplier = 1.5
-blast_damage = 80.0
-blast_radius = 220.0
-description = "Phoenix Soul revives you at full HP, and the revive window lasts {window_multiplier} times as long. Reviving also deals {blast_damage} damage to everything nearby."
+damage = 70.0
+radius = 90.0
+delay = 0.45
+description = "If Phoenix Soul revives you, you drop onto the farthest enemy after {delay} seconds and deal {damage} damage there."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")

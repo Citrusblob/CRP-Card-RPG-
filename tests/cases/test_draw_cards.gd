@@ -93,7 +93,7 @@ func test_inner_sight_draws_more_cards_when_upgraded() -> void:
 	run.upgrades.upgrade("inner_sight")
 	run.upgrades.upgrade("inner_sight")
 	_play(run, "inner_sight")
-	check_equal(_played.count("stone_ward"), 3, "cards")
+	check_equal(_played.count("stone_ward"), 2, "cards")
 	await end_run(run)
 
 

@@ -3,12 +3,11 @@
 [ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://wfnyy8qmtne7" path="res://assets/equipment/crown_of_echoes.svg" id="3"]
-[ext_resource type="Script" uid="uid://dg0q252hqyd04" path="res://equipment_effects/free_echo_effect.gd" id="4"]
+[ext_resource type="Script" path="res://equipment_effects/memory_echo_effect.gd" id="4"]
 
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
-every = 8
-description = "Every {every}th card is cast twice without an Echo Rune. Echoes of Boulder and Healthy Sacrifice do not delay the next draw."
+description = "After you play two different cards in a row, the first of those two is cast again. Playing the same card twice does nothing extra."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")

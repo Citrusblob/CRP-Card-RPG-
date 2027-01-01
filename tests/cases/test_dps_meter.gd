@@ -123,7 +123,7 @@ func test_shield_burst_belongs_to_the_plate() -> void:
 	await end_run(run)
 
 
-func test_shatter_belongs_to_the_greaves() -> void:
+func test_ice_swap_belongs_to_the_greaves() -> void:
 	var run := _start({"mend": 5}, ["permafrost_greaves"])
 	var warden := _tank(run, Vector2(80, 0))
 	var husk := run.horde.spawn(preload("res://data/enemies/husk.tres"), Vector2(40, 0))
@@ -133,7 +133,7 @@ func test_shatter_belongs_to_the_greaves() -> void:
 	run.hit(husk, 1000.0)
 	_wait(run, 0.2)
 	var dealt := hp - warden.hp
-	check(dealt > 0.0, "shatter hit")
+	check(dealt > 0.0, "ice swap hit")
 	check_near(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "permafrost_greaves"), dealt, 0.05,
 			"greaves total")
 	await end_run(run)
@@ -151,21 +151,22 @@ func test_linked_lightning_belongs_to_the_card() -> void:
 	await end_run(run)
 
 
-func test_called_meteors_belong_to_the_gauntlets() -> void:
+func test_brands_belong_to_the_gauntlets() -> void:
 	var run := _start({"mend": 5}, ["cinderfall_gauntlets"])
 	for i: int in 8:
 		_tank(run, Vector2.from_angle(TAU * i / 8.0) * 180.0)
 	_play(run, "boulder")
-	_wait(run, 2.0)
+	_play(run, "stasis")
+	_wait(run, 2.6)
 	check(run.damage.total_of(DamageTracker.Kind.CARD, "boulder") > 0.0, "boulder")
 	check(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "cinderfall_gauntlets") > 0.0,
-			"called meteors")
+			"brand eruptions")
 	check(not run.damage.has(DamageTracker.Kind.CARD, "meteor_storm"),
 			"meteor storm was not cast")
 	await end_run(run)
 
 
-func test_phoenix_mantle_blast_belongs_to_the_mantle() -> void:
+func test_phoenix_mantle_dive_belongs_to_the_mantle() -> void:
 	var run := _start({"mend": 5}, ["phoenix_mantle"])
 	_play(run, "phoenix_soul")
 	_wait(run, 0.6)
@@ -175,13 +176,71 @@ func test_phoenix_mantle_blast_belongs_to_the_mantle() -> void:
 	run.player.vitals.hp = 1.0
 	run.player.vitals.invulnerable_time = 0.0
 	run.player.take_hit(1000.0)
-	_wait(run, 0.6)
-	var dealt := hp - enemy.hp
-	var mantle := run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "phoenix_mantle")
+	_wait(run, 0.5)
 	var phoenix := run.damage.total_of(DamageTracker.Kind.CARD, "phoenix_soul") - phoenix_before
-	check(mantle > 0.0, "mantle blast")
 	check(phoenix > 0.0, "revive blast stays on Phoenix Soul")
-	check_near(mantle + phoenix, dealt, 0.1, "revive damage splits between card and mantle")
+	check(enemy.hp < hp, "revive blast hit the nearby tank")
+	_wait(run, 0.3)
+	var mantle := run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "phoenix_mantle")
+	check(mantle > 0.0, "mantle dive")
+	await end_run(run)
+
+
+func test_blood_debt_belongs_to_martyrs_heart() -> void:
+	var run := _start({"mend": 5}, ["martyrs_heart"])
+	var enemy := _tank(run, Vector2(80, 0))
+	run.player.vitals.invulnerable_time = 0.0
+	run.player.take_hit(20.0)
+	_play(run, "mend")
+	run.step(STEP, Vector2.ZERO)
+	var dealt := 100000.0 - enemy.hp
+	check(dealt > 0.0, "debt blast")
+	check_near(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "martyrs_heart"), dealt, 0.05,
+			"heart total")
+	await end_run(run)
+
+
+func test_solar_brand_belongs_to_the_circlet() -> void:
+	var run := _start({"mend": 5}, ["helios_circlet"])
+	var enemy := _tank(run, Vector2(160, 0))
+	_play(run, "solar_beam")
+	_wait(run, 0.5)
+	var before := enemy.hp
+	_play(run, "mend")
+	run.step(STEP, Vector2.ZERO)
+	var dealt := before - enemy.hp
+	check(dealt > 0.0, "brand detonated")
+	check_near(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "helios_circlet"), dealt, 0.05,
+			"circlet total")
+	await end_run(run)
+
+
+func test_fetch_bite_belongs_to_the_boots() -> void:
+	var run := _start({"mend": 5}, ["packleader_boots"])
+	var enemy := _tank(run, Vector2(90, 0))
+	_play(run, "spirit_wolves")
+	run.step(STEP, Vector2.ZERO)
+	var wolves := run.get_abilities(load("res://run/abilities/spirit_wolf.tscn"))
+	check(not wolves.is_empty(), "wolves")
+	run.coin_field.drop(1, wolves[0].position)
+	var before := enemy.hp
+	_wait(run, 0.3)
+	check(enemy.hp < before, "fetch bite")
+	check(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "packleader_boots") > 0.0,
+			"boots total")
+	await end_run(run)
+
+
+func test_opposite_sentry_shot_belongs_to_the_boots() -> void:
+	var run := _start({"mend": 5}, ["twin_sentry_boots"])
+	_tank(run, Vector2(150, 0))
+	var back := _tank(run, Vector2(-150, 0))
+	_play(run, "sentry")
+	_wait(run, 0.6)
+	check(run.damage.total_of(DamageTracker.Kind.CARD, "sentry") > 0.0, "sentry card")
+	check(run.damage.total_of(DamageTracker.Kind.EQUIPMENT, "twin_sentry_boots") > 0.0,
+			"opposite shot")
+	check(back.hp < 100000.0, "back enemy was hit")
 	await end_run(run)
 
 

@@ -48,11 +48,14 @@ func take_hit(amount: float) -> void:
 	if buffs.total(BuffTracker.Stat.PHASE) > 0.0:
 		return
 	var shield_before := vitals.shield
+	var hp_before := vitals.hp
 	var reduced := amount * (1.0 - run.equipment.stat(EquipmentStat.Type.PROTECTION))
 	if not vitals.take_hit(reduced, run.balance.hit_invulnerability):
 		return
 	if vitals.shield < shield_before:
 		run.equipment.on_shield_hit(run, shield_before - vitals.shield)
+	if vitals.hp < hp_before:
+		run.equipment.on_player_hit(run, hp_before - vitals.hp)
 	shake(5.0)
 	damaged.emit()
 	run.retaliate_thorns()
