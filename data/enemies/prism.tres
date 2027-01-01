@@ -8,7 +8,7 @@
 script = ExtResource("1")
 display_name = "The Prism"
 texture = ExtResource("2")
-max_hp = 620.0
+max_hp = 1240.0
 speed = 54.0
 contact_damage = 16.0
 radius = 46.0

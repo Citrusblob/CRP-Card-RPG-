@@ -9,7 +9,7 @@
 script = ExtResource("1")
 display_name = "Ooze"
 texture = ExtResource("2")
-max_hp = 42.0
+max_hp = 50.4
 speed = 60.0
 contact_damage = 10.0
 radius = 22.0

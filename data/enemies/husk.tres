@@ -8,7 +8,7 @@
 script = ExtResource("1")
 display_name = "Husk"
 texture = ExtResource("2")
-max_hp = 16.0
+max_hp = 19.2
 speed = 72.0
 radius = 17.0
 sprite_size = 46.0
