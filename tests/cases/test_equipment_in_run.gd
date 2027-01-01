@@ -168,7 +168,7 @@ func test_quickstep_hurts_what_the_player_touches() -> void:
 	_wait(run, 0.1)
 	var hp := enemy.hp
 	_wait(run, 0.1)
-	check_near(enemy.hp, hp, 0.001, "nothing without Quickstep")
+	check_near(enemy.hp, hp, 0.001, "nothing without Vampiric Step")
 	run.upgrades.upgrade("quickstep")
 	_play(run, "quickstep")
 	run.step(STEP, Vector2.ZERO)

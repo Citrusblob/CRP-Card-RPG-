@@ -43,6 +43,13 @@ func heal(amount: float) -> float:
 	return hp - before
 
 
+## Raises the maximum and current HP by the same amount, so the extra health is usable at once.
+func raise_max_hp(amount: float) -> void:
+	var gained := maxf(amount, 0.0)
+	max_hp += gained
+	hp += gained
+
+
 ## Lowers the maximum, but not below the floor. HP above the new maximum is lost.
 ## Returns how much the maximum went down.
 func lower_max_hp(amount: float, lowest: float) -> float:

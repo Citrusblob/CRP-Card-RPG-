@@ -97,6 +97,68 @@ func test_echo_repeats_the_next_cards() -> void:
 	await end_run(run)
 
 
+func test_vampiric_step_keeps_the_old_buff_and_adds_lifesteal() -> void:
+	var card := Game.cards.get_card("quickstep")
+	check_equal(card.id, "quickstep", "id stays stable for saves and decks")
+	check_equal(card.display_name, "Vampiric Step", "player-facing name")
+	check(card.get_description().contains("10%"), "card text names the lifesteal percent")
+	var run := start_run({"mend": 1})
+	run.draw_timer = 1000.0
+	run.play_card(card)
+	check_near(run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED), 0.6, 0.001, "speed buff")
+	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 1.0, 0.001, "phase buff")
+	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.1, 0.001, "lifesteal")
+	await end_run(run)
+
+
+func test_vampiric_step_lifesteal_heals_only_while_the_buff_lasts() -> void:
+	var run := start_run({"mend": 1})
+	run.draw_timer = 1000.0
+	run.player.vitals.invulnerable_time = 1000.0
+	run.player.vitals.hp = 40.0
+	var enemy := run.horde.spawn(preload("res://data/enemies/warden.tres"), Vector2(80, 0))
+	enemy.hp = 100000.0
+	enemy.max_hp = 100000.0
+	run.play_card(Game.cards.get_card("quickstep"))
+	for i: int in 60:
+		run.step(STEP, Vector2.ZERO)
+	var hp_before := run.player.vitals.hp
+	run.hit(enemy, 50.0)
+	check_near(run.player.vitals.hp, hp_before + 5.0, 0.05, "10% of 50 damage")
+	for i: int in 180:
+		run.step(STEP, Vector2.ZERO)
+	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.0, 0.001, "buff ended")
+	hp_before = run.player.vitals.hp
+	run.hit(enemy, 50.0)
+	check_near(run.player.vitals.hp, hp_before, 0.001, "no lifesteal after the buff")
+	await end_run(run)
+
+
+func test_crimson_pact_gives_max_health_per_kill_during_the_buff() -> void:
+	var card := Game.cards.get_card("crimson_pact")
+	check(card.get_description().contains("max health"), "card text describes max health")
+	check(not card.get_description().contains("restores HP"), "old lifesteal text is gone")
+	var run := start_run({"mend": 1})
+	run.draw_timer = 1000.0
+	run.player.vitals.invulnerable_time = 1000.0
+	run.player.vitals.hp = 40.0
+	run.play_card(card)
+	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.0, 0.001, "no lifesteal")
+	check_near(run.player.buffs.total(BuffTracker.Stat.KILL_MAX_HP), 1.0, 0.001, "pact is active")
+	var first := run.horde.spawn(preload("res://data/enemies/husk.tres"), Vector2(90, 0))
+	run.hit(first, 999.0)
+	check_near(run.player.vitals.max_hp, 101.0, 0.001, "one kill, one max HP")
+	check_near(run.player.vitals.hp, 41.0, 0.001, "current HP rises with the maximum")
+	for i: int in 60 * 11:
+		run.step(STEP, Vector2.ZERO)
+	check_near(run.player.buffs.total(BuffTracker.Stat.KILL_MAX_HP), 0.0, 0.001, "pact ended")
+	check_near(run.player.vitals.max_hp, 101.0, 0.001, "gained max HP stays")
+	var second := run.horde.spawn(preload("res://data/enemies/husk.tres"), Vector2(90, 0))
+	run.hit(second, 999.0)
+	check_near(run.player.vitals.max_hp, 101.0, 0.001, "kills after the buff give nothing")
+	await end_run(run)
+
+
 func test_phoenix_revives_once() -> void:
 	var run := start_run({"mend": 1})
 	run.draw_timer = 1000.0

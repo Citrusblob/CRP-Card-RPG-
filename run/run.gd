@@ -499,6 +499,7 @@ func _is_echo_card(card: CardData) -> bool:
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	kills += 1
+	player.gain_max_hp(player.buffs.total(BuffTracker.Stat.KILL_MAX_HP))
 	var data := enemy.data
 	fx.sparks(enemy.position, data.death_color, 5)
 	if data.xp > 0:

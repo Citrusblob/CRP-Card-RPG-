@@ -34,6 +34,14 @@ func test_healing_stops_at_maximum() -> void:
 	check_near(vitals.hp, 100.0, 0.001, "hp")
 
 
+func test_raising_maximum_hp_also_raises_current_hp() -> void:
+	var vitals := Vitals.new(100.0)
+	vitals.take_hit(40.0, 0.0)
+	vitals.raise_max_hp(1.0)
+	check_near(vitals.max_hp, 101.0, 0.001, "maximum HP")
+	check_near(vitals.hp, 61.0, 0.001, "current HP")
+
+
 func test_buffs_refresh_per_card_and_add_across_cards() -> void:
 	var buffs := BuffTracker.new()
 	buffs.add("war_cry", BuffTracker.Stat.DAMAGE, 0.5, 4.0)

@@ -9,8 +9,8 @@
 
 [sub_resource type="Resource" id="effect_1"]
 script = ExtResource("2")
-stat = 2
-amount = 0.06
+stat = 6
+amount = 1.0
 duration = 10.0
 
 [sub_resource type="Resource" id="upgrade_1"]
@@ -22,16 +22,15 @@ label = "Seconds"
 [sub_resource type="Resource" id="upgrade_2"]
 script = ExtResource("5_0mx30")
 property = "amount"
-amount = 0.01
-label = "Lifesteal"
-as_percent = true
+amount = 1.0
+label = "Max HP per kill"
 
 [resource]
 script = ExtResource("1")
 id = "crimson_pact"
 display_name = "Crimson Pact"
 rarity = 2
-description = "For {duration} seconds, {amount%}% of the damage you deal restores HP."
+description = "For {duration} seconds, each kill gives you {amount} max health. The extra maximum HP lasts until the run ends."
 icon = ExtResource("4")
 tint = Color(0.3373, 0.102, 0.1569, 1)
 cast_sound = ExtResource("sound")
