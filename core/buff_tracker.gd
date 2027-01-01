@@ -11,6 +11,7 @@ enum Stat {
 	PHASE, ## Any amount: immune to damage.
 	REVIVE, ## Survive death once with this share of max HP.
 	THORNS, ## Damage dealt to nearby enemies when the player is hit.
+	KILL_MAX_HP, ## Max HP gained for each kill. The gained maximum stays after the buff ends.
 }
 
 

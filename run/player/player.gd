@@ -82,6 +82,13 @@ func lose_max_hp(amount: float) -> void:
 		run.fx.number(position + Vector2(0, -30), lost, Color("ff5a6e"))
 
 
+func gain_max_hp(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	vitals.raise_max_hp(amount)
+	run.fx.number(position + Vector2(0, -30), amount, Color("ff8aa0"))
+
+
 func on_damage_dealt(amount: float) -> void:
 	var healed := minf(amount * buffs.total(BuffTracker.Stat.LIFESTEAL), _lifesteal_budget)
 	if healed > 0.0:
@@ -109,7 +116,8 @@ func _update_look(direction: Vector2) -> void:
 	aura.visible = true
 	if buffs.total(BuffTracker.Stat.REVIVE) > 0.0:
 		aura.modulate = Color(1.0, 0.6, 0.15, 0.75)
-	elif buffs.total(BuffTracker.Stat.LIFESTEAL) > 0.0:
+	elif buffs.total(BuffTracker.Stat.LIFESTEAL) > 0.0 \
+			or buffs.total(BuffTracker.Stat.KILL_MAX_HP) > 0.0:
 		aura.modulate = Color(1.0, 0.15, 0.3, 0.7)
 	elif buffs.total(BuffTracker.Stat.DAMAGE) > 0.0:
 		aura.modulate = Color(1.0, 0.45, 0.2, 0.6)

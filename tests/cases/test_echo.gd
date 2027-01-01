@@ -112,6 +112,7 @@ func _measure(id: String, echo: bool) -> Dictionary:
 		"speed": run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED),
 		"phase": run.player.buffs.total(BuffTracker.Stat.PHASE),
 		"lifesteal": run.player.buffs.total(BuffTracker.Stat.LIFESTEAL),
+		"kill_max_hp": run.player.buffs.total(BuffTracker.Stat.KILL_MAX_HP),
 		"thorns": run.player.buffs.total(BuffTracker.Stat.THORNS),
 		"revive": run.player.buffs.total(BuffTracker.Stat.REVIVE),
 		"charges": run.echo_charges,
@@ -136,11 +137,11 @@ func _stronger(id: String, once: Dictionary, echoed: Dictionary) -> bool:
 		"stone_ward":
 			return echoed["shield"] > once["shield"]
 		"quickstep":
-			return echoed["speed"] > once["speed"] and echoed["phase"] > once["phase"]
+			return echoed["speed"] > once["speed"] and echoed["lifesteal"] > once["lifesteal"]
 		"war_cry":
 			return echoed["damage_buff"] > once["damage_buff"]
 		"crimson_pact":
-			return echoed["lifesteal"] > once["lifesteal"]
+			return echoed["kill_max_hp"] > once["kill_max_hp"]
 		"stasis":
 			return echoed["freeze"] > once["freeze"] + 1.0 \
 					and echoed["frozen_bonus"] > once["frozen_bonus"]
@@ -233,10 +234,13 @@ func test_echoed_buffs_and_stasis_stack() -> void:
 	_echo(run, "war_cry")
 	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 0.8, 0.001, "war cry")
 	_echo(run, "quickstep")
-	check_near(run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED), 1.2, 0.001, "quickstep speed")
-	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 2.0, 0.001, "quickstep phase")
+	check_near(run.player.buffs.total(BuffTracker.Stat.MOVE_SPEED), 1.2, 0.001, "vampiric step speed")
+	check_near(run.player.buffs.total(BuffTracker.Stat.PHASE), 0.0, 0.001, "vampiric step has no phase")
+	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.2, 0.001, "vampiric step lifesteal")
 	_echo(run, "crimson_pact")
-	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.12, 0.001, "crimson pact")
+	check_near(run.player.buffs.total(BuffTracker.Stat.KILL_MAX_HP), 2.0, 0.001, "crimson pact")
+	check_near(run.player.buffs.total(BuffTracker.Stat.LIFESTEAL), 0.2, 0.001,
+			"crimson pact no longer grants lifesteal")
 	_echo(run, "phoenix_soul")
 	check_near(run.player.buffs.total(BuffTracker.Stat.REVIVE), 1.2, 0.001, "phoenix")
 	_play(run, "stasis")

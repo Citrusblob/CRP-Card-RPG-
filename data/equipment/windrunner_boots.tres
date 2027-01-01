@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="effect"]
 script = ExtResource("4")
 card = ExtResource("5")
-description = "During Quickstep you deal {damage} damage to every enemy you touch. Each upgrade of Quickstep adds {damage_per_upgrade}."
+description = "During Vampiric Step you deal {damage} damage to every enemy you touch. Each upgrade of Vampiric Step adds {damage_per_upgrade}."
 
 [sub_resource type="Resource" id="stat_1"]
 script = ExtResource("2")
