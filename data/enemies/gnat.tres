@@ -8,7 +8,7 @@
 script = ExtResource("1")
 display_name = "Gnat"
 texture = ExtResource("2")
-max_hp = 9.0
+max_hp = 10.8
 speed = 128.0
 contact_damage = 5.0
 radius = 12.0

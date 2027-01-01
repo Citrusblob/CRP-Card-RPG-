@@ -8,7 +8,7 @@
 script = ExtResource("1")
 display_name = "The Anvil"
 texture = ExtResource("2")
-max_hp = 760.0
+max_hp = 1520.0
 speed = 48.0
 contact_damage = 22.0
 radius = 52.0

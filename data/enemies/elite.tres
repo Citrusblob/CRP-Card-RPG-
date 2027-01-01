@@ -8,7 +8,7 @@
 script = ExtResource("1")
 display_name = "Elite"
 texture = ExtResource("2")
-max_hp = 140.0
+max_hp = 280.0
 speed = 64.0
 contact_damage = 18.0
 radius = 24.0
