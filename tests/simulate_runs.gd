@@ -59,10 +59,14 @@ func _compare_equipment(title: String, deck: Dictionary[String, int]) -> void:
 	_report(title + ", nothing worn", deck)
 	for tier: Rarity.Tier in Rarity.TIERS:
 		var items: Array[EquipmentItem] = []
-		for piece: EquipmentData in Game.equipment.with_rarity(tier):
-			var item := EquipmentItem.roll(piece, RandomNumberGenerator.new())
-			item.rolls.fill(50)
-			items.append(item)
+		for slot: EquipmentData.Slot in EquipmentData.SLOTS:
+			for piece: EquipmentData in Game.equipment.with_rarity(tier):
+				if piece.slot != slot:
+					continue
+				var item := EquipmentItem.roll(piece, RandomNumberGenerator.new())
+				item.rolls.fill(50)
+				items.append(item)
+				break
 		_report("%s, %s worn" % [title, Rarity.label(tier).to_lower()], deck, items)
 
 

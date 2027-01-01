@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://cyg8olgfl2m67" path="res://assets/equipment/twin_sentry_boots.svg" id="3"]
+[ext_resource type="Script" uid="uid://bui3iu5cwldpo" path="res://equipment_effects/twin_sentry_effect.gd" id="4"]
+[ext_resource type="Resource" path="res://data/cards/sentry.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+card = ExtResource("5")
+sentries = 2
+duration_multiplier = 1.4
+card_description = "{count} turrets stay where you stood and shoot the nearest enemy for {damage} damage. Lasts {duration} seconds."
+description = "Sentry places {sentries} turrets, and they last {duration_multiplier} times as long."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+type = 3
+minimum = 0.03
+maximum = 0.04
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 1
+minimum = 0.015
+maximum = 0.025
+
+[sub_resource type="Resource" id="stat_3"]
+script = ExtResource("2")
+type = 5
+minimum = 0.06
+maximum = 0.09
+
+[resource]
+script = ExtResource("1")
+id = "twin_sentry_boots"
+display_name = "Twin Sentry Boots"
+slot = 4
+rarity = 3
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2"), SubResource("stat_3")])
+effect = SubResource("effect")

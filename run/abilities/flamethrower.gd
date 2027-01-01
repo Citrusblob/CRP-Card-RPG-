@@ -68,6 +68,8 @@ func _burn() -> void:
 			allowance += atan(enemy.radius / distance)
 		if absf(_direction.angle_to(to_enemy)) <= allowance:
 			run.hit(enemy, _effect.damage)
+			if _effect.slow > 0.0:
+				enemy.apply_slow(_effect.slow, _effect.slow_duration)
 
 
 func _update_look(strength: float) -> void:

@@ -9,6 +9,9 @@ extends CardEffect
 @export var pull_speed: float = 210.0
 @export var blast_radius: float = 130.0
 @export var duration: float = 1.8
+## Share of speed that survivors of the implosion lose. 0 = no slow.
+@export_range(0.0, 0.95) var slow: float = 0.0
+@export var slow_duration: float = 0.0
 
 
 func cast(run: Run, _card: CardData) -> void:

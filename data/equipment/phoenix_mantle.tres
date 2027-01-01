@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cf0jv480qkb30" path="res://data_types/equipment_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbeahhc2webuv" path="res://data_types/equipment_stat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://5nllgq3owpm3" path="res://assets/equipment/phoenix_mantle.svg" id="3"]
+[ext_resource type="Script" uid="uid://ca7b0x7vjwoyr" path="res://equipment_effects/phoenix_rebirth_effect.gd" id="4"]
+[ext_resource type="Resource" uid="uid://de1nb2jr0awig" path="res://data/cards/phoenix_soul.tres" id="5"]
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("4")
+card = ExtResource("5")
+revive_hp = 1.0
+window_multiplier = 1.5
+blast_damage = 80.0
+blast_radius = 220.0
+description = "Phoenix Soul revives you at full HP, and the revive window lasts {window_multiplier} times as long. Reviving also deals {blast_damage} damage to everything nearby."
+
+[sub_resource type="Resource" id="stat_1"]
+script = ExtResource("2")
+minimum = 8
+maximum = 10
+
+[sub_resource type="Resource" id="stat_2"]
+script = ExtResource("2")
+type = 1
+minimum = 0.015
+maximum = 0.025
+
+[sub_resource type="Resource" id="stat_3"]
+script = ExtResource("2")
+type = 4
+minimum = 0.015
+maximum = 0.025
+
+[resource]
+script = ExtResource("1")
+id = "phoenix_mantle"
+display_name = "Phoenix Mantle"
+slot = 1
+rarity = 3
+icon = ExtResource("3")
+stats = Array[ExtResource("2")]([SubResource("stat_1"), SubResource("stat_2"), SubResource("stat_3")])
+effect = SubResource("effect")

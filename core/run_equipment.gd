@@ -65,6 +65,13 @@ func on_shield_hit(run: Run, absorbed: float) -> void:
 		run.pop_damage_source()
 
 
+func on_revive(run: Run) -> void:
+	for i: int in _effects.size():
+		_begin_damage(run, i)
+		_effects[i].on_revive(run)
+		run.pop_damage_source()
+
+
 func tick(run: Run, delta: float) -> void:
 	for i: int in _effects.size():
 		_begin_damage(run, i)
