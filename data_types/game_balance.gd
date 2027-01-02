@@ -59,6 +59,10 @@ extends Resource
 @export var shrine_lifetime: float = 14.0
 ## How far from the player a shrine appears.
 @export var shrine_distance: float = 340.0
+## Radius of the circle the player must stand in.
+@export var shrine_circle_radius: float = 64.0
+## Seconds the player must stay inside the circle to take the reward.
+@export var shrine_hold: float = 3.0
 ## Coins paid by a coin shrine.
 @export var shrine_coins: int = 12
 ## Damage bonus of a buff shrine. 0.4 = 40% more damage.

@@ -1,7 +1,7 @@
 class_name ShrineField
 extends Node2D
-## Spawns shrines away from the player and pays a reward when one is reached
-## before it fades.
+## Spawns shrines away from the player and pays a reward when the player
+## stands in the circle long enough, before the shrine fades.
 
 signal claimed(reward: Shrine.Reward)
 signal faded
@@ -31,7 +31,8 @@ func spawn(reward: Shrine.Reward, at: Vector2) -> Shrine:
 		add_child(shrine)
 	else:
 		shrine = _pool.pop_back()
-	shrine.setup(reward, at, run.balance.shrine_lifetime, run.balance.shrine_coins)
+	shrine.setup(reward, at, run.balance.shrine_lifetime, run.balance.shrine_coins,
+			run.balance.shrine_circle_radius, run.balance.shrine_hold)
 	_active = shrine
 	return shrine
 
@@ -39,13 +40,12 @@ func spawn(reward: Shrine.Reward, at: Vector2) -> Shrine:
 func tick(delta: float) -> void:
 	if _active == null or not _active.is_active():
 		return
-	_active.tick(delta)
+	_active.tick(delta, run.player.position)
 	if _active.faded:
 		faded.emit()
 		_retire(_active)
 		return
-	var reach := Shrine.CLAIM_RADIUS + run.balance.radius
-	if run.player.position.distance_to(_active.position) <= reach:
+	if _active.hold_complete():
 		_claim(_active)
 
 
