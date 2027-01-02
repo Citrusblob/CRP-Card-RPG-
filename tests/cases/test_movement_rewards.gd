@@ -127,6 +127,8 @@ func test_shrine_appears_away_from_the_player_with_timer_and_reward() -> void:
 	check(shrine.timer_label.text.contains("s"), "timer is visible")
 	check(shrine.remaining > 0.0, "timer is running")
 	check(shrine.visible, "shrine is on screen")
+	check_near(shrine.circle_radius, Game.balance.shrine_circle_radius, 0.01, "circle radius")
+	check(not shrine.contains(run.player.position), "player starts outside the circle")
 	await end_run(run)
 
 
@@ -135,6 +137,8 @@ func test_reaching_a_coin_shrine_pays_coins() -> void:
 	var shrine := run.spawn_shrine(Shrine.Reward.COINS, run.player.position)
 	check_equal(shrine.reward_label.text, "%d coins" % Game.balance.shrine_coins, "coin reward shown")
 	run.step(STEP, Vector2.ZERO)
+	check_equal(run.coins, 0, "touching the shrine pays nothing")
+	_wait(run, Game.balance.shrine_hold)
 	check_equal(run.coins, Game.balance.shrine_coins, "coins paid")
 	check_equal(run.shrine_field.count(), 0, "shrine is gone")
 	await end_run(run)
@@ -147,6 +151,8 @@ func test_reaching_a_card_shrine_draws_a_card() -> void:
 	run.card_played.connect(func(card: CardData, _echo: bool) -> void: played.append(card.id))
 	run.spawn_shrine(Shrine.Reward.CARD, run.player.position)
 	run.step(STEP, Vector2.ZERO)
+	check_equal(played.size(), 0, "no card before the hold finishes")
+	_wait(run, Game.balance.shrine_hold)
 	check_equal(played.size(), 1, "a card was played")
 	check_equal(run.pile.discard_count(), before + 1, "drawn from the deck")
 	check_equal(run.coins, 0, "no coins from a card shrine")
@@ -157,6 +163,8 @@ func test_reaching_a_buff_shrine_gives_a_short_buff() -> void:
 	var run := _quiet_run()
 	run.spawn_shrine(Shrine.Reward.BUFF, run.player.position)
 	run.step(STEP, Vector2.ZERO)
+	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), 0.0, 0.001, "no buff on arrival")
+	_wait(run, Game.balance.shrine_hold)
 	check_near(run.player.buffs.total(BuffTracker.Stat.DAMAGE), Game.balance.shrine_buff_amount,
 			0.001, "damage buff")
 	check(run.damage_multiplier() > 1.0, "buff raises damage")
@@ -183,11 +191,77 @@ func test_walking_to_a_shrine_before_it_fades_claims_it() -> void:
 	var shrine := run.spawn_shrine(Shrine.Reward.COINS,
 			run.player.position + Vector2(Game.balance.shrine_distance, 0.0))
 	var steps := 0
-	while run.shrine_field.count() > 0 and steps < 600:
+	while shrine.is_active() and not shrine.contains(run.player.position) and steps < 600:
 		run.step(STEP, Vector2.RIGHT)
 		steps += 1
+	check(shrine.contains(run.player.position), "walked into the circle")
+	check_equal(run.coins, 0, "no pay on arrival")
+	_wait(run, Game.balance.shrine_hold)
 	check(run.shrine_field.count() == 0, "claimed")
 	check_equal(run.coins, Game.balance.shrine_coins, "paid after walking")
 	check(shrine.claimed, "claimed flag")
 	check(not shrine.faded, "did not fade")
+	await end_run(run)
+
+
+func test_shrine_hold_progresses_only_while_inside() -> void:
+	var run := _quiet_run()
+	var shrine := run.spawn_shrine(Shrine.Reward.COINS, run.player.position)
+	_wait(run, 1.0)
+	check(shrine.hold_progress > 0.9, "hold advances while standing inside")
+	check(shrine.hold_progress < Game.balance.shrine_hold, "hold is not finished yet")
+	check_equal(run.coins, 0, "no reward during the hold")
+	run.player.position = shrine.position + Vector2(Game.balance.shrine_circle_radius + 24.0, 0.0)
+	run.step(STEP, Vector2.ZERO)
+	check_near(shrine.hold_progress, 0.0, 0.001, "leaving clears the hold")
+	_wait(run, 1.0)
+	check_near(shrine.hold_progress, 0.0, 0.001, "no progress while outside")
+	check_equal(run.coins, 0, "still unpaid outside")
+	await end_run(run)
+
+
+func test_leaving_the_shrine_circle_resets_the_hold() -> void:
+	var run := _quiet_run()
+	var shrine := run.spawn_shrine(Shrine.Reward.COINS, run.player.position)
+	_wait(run, Game.balance.shrine_hold - 0.4)
+	check(shrine.hold_progress > Game.balance.shrine_hold - 0.5, "almost finished")
+	check_equal(run.coins, 0, "not paid before leaving")
+	run.player.position = shrine.position + Vector2(Game.balance.shrine_circle_radius + 24.0, 0.0)
+	run.step(STEP, Vector2.ZERO)
+	check_near(shrine.hold_progress, 0.0, 0.001, "progress reset")
+	run.player.position = shrine.position
+	_wait(run, Game.balance.shrine_hold - 0.4)
+	check_equal(run.coins, 0, "re-entry starts the hold from zero")
+	check(shrine.is_active(), "shrine still waiting")
+	_wait(run, 0.5)
+	check_equal(run.coins, Game.balance.shrine_coins, "paid after a full new hold")
+	await end_run(run)
+
+
+func test_shrine_pays_only_after_a_full_hold() -> void:
+	var run := _quiet_run()
+	var shrine := run.spawn_shrine(Shrine.Reward.COINS, run.player.position)
+	_wait(run, Game.balance.shrine_hold - 0.15)
+	check_equal(run.coins, 0, "no coins before the hold finishes")
+	check(shrine.is_active(), "shrine still active")
+	check(shrine.hold_progress < Game.balance.shrine_hold, "hold still short")
+	_wait(run, 0.2)
+	check_equal(run.coins, Game.balance.shrine_coins, "coins after the full hold")
+	check_equal(run.shrine_field.count(), 0, "shrine claimed")
+	await end_run(run)
+
+
+func test_shrine_pays_nothing_if_it_fades_during_the_hold() -> void:
+	var run := _quiet_run()
+	var shrine := run.spawn_shrine(Shrine.Reward.COINS,
+			run.player.position + Vector2(Game.balance.shrine_distance, 0.0))
+	_wait(run, Game.balance.shrine_lifetime - Game.balance.shrine_hold + 0.4)
+	check(shrine.is_active(), "shrine still up")
+	check(shrine.remaining < Game.balance.shrine_hold, "not enough time left for a hold")
+	run.player.position = shrine.position
+	_wait(run, shrine.remaining + 0.1)
+	check_equal(run.shrine_field.count(), 0, "faded")
+	check(shrine.faded, "faded flag")
+	check(not shrine.claimed, "not claimed")
+	check_equal(run.coins, 0, "no coins after fading during the hold")
 	await end_run(run)

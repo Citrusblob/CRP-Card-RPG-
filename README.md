@@ -30,8 +30,9 @@ and remaining HP. The bar flashes when the boss is hit and goes away when it die
 If two bosses are alive, both bars are shown.
 
 A shrine appears away from you 12 seconds into a run, then every 24 seconds. It
-shows its reward and a countdown, and stays for 14 seconds. Walk onto it before
-it fades to take coins, a card, or a short damage buff. If it fades first, it
+shows its reward, a countdown, and a circle, and stays for 14 seconds. Stand
+inside the circle for 3 seconds before it fades to take coins, a card, or a
+short damage buff. Leaving the circle resets the hold. If it fades first, it
 pays nothing.
 
 Elites appear at the edge of the screen, first at 18 seconds and then every 32
